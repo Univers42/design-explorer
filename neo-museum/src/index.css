@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+/* ===========================================================================
+   NEO MUSEUM — RETRO-FUTURISM
+   80s sci-fi / synthwave / CRT. Deep space-black, neon magenta + cyan + violet,
+   chrome gradients, scanlines, grid-horizon, glitch. Display = Orbitron,
+   mono/HUD = Share Tech Mono, body = Space Mono.
+   ===========================================================================*/
+
+@theme {
+  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --font-hud: "Share Tech Mono", ui-monospace, monospace;
+  --font-body: "Space Mono", ui-monospace, monospace;
+
+  /* core palette */
+  --color-void:    #070417;
+  --color-void-2:  #0c0726;
+  --color-ink:     #100a33;
+  --color-panel:   #150d3a;
+
+  --color-neon-pink: #ff2e97;
+  --color-neon-cyan: #19e3ff;
+  --color-neon-violet: #8a4dff;
+  --color-neon-amber: #ffb627;
+  --color-neon-lime: #9dff5b;
+
+  --color-chrome-hi: #f3f0ff;
+  --color-chrome-mid: #c4c0e0;
+  --color-chrome-lo: #6b6790;
+
+  /* shadcn-ish tokens mapped to theme */
+  --color-background: #070417;
+  --color-foreground: #eae6ff;
+  --color-primary: #ff2e97;
+  --color-primary-foreground: #0a0420;
+  --color-secondary: #19e3ff;
+  --color-secondary-foreground: #04121a;
+  --color-accent: #8a4dff;
+  --color-accent-foreground: #f3f0ff;
+  --color-muted: #150d3a;
+  --color-muted-foreground: #9b93cf;
+  --color-card: #0c0726;
+  --color-card-foreground: #eae6ff;
+  --color-border: rgba(138, 77, 255, 0.32);
+  --color-input: rgba(25, 227, 255, 0.18);
+  --color-ring: #19e3ff;
+  --color-destructive: #ff2e97;
+
+  --radius: 2px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-void);
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(138,77,255,0.22), transparent 55%),
+      radial-gradient(90% 60% at 90% 110%, rgba(255,46,151,0.16), transparent 60%),
+      radial-gradient(80% 60% at 0% 120%, rgba(25,227,255,0.14), transparent 60%),
+      var(--color-void);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-neon-pink);
+    color: #0a0420;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  /* neon scrollbar */
+  ::-webkit-scrollbar { width: 11px; }
+  ::-webkit-scrollbar-track { background: #0a0625; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--color-neon-pink), var(--color-neon-violet));
+    border: 2px solid #0a0625;
+    border-radius: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon-cyan);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-hud { font-family: var(--font-hud); }
+  .font-body { font-family: var(--font-body); }
+
+  /* ---- NEON TEXT ---- */
+  .neon-pink {
+    color: #ffd6ec;
+    text-shadow:
+      0 0 4px #ff2e97, 0 0 12px #ff2e97, 0 0 32px rgba(255,46,151,0.7), 0 0 64px rgba(255,46,151,0.4);
+  }
+  .neon-cyan {
+    color: #d7fbff;
+    text-shadow:
+      0 0 4px #19e3ff, 0 0 12px #19e3ff, 0 0 32px rgba(25,227,255,0.7), 0 0 64px rgba(25,227,255,0.4);
+  }
+  .neon-violet {
+    color: #ece2ff;
+    text-shadow:
+      0 0 4px #8a4dff, 0 0 14px #8a4dff, 0 0 40px rgba(138,77,255,0.6);
+  }
+
+  /* ---- CHROME TEXT (Y2K liquid metal) ---- */
+  .text-chrome {
+    background: linear-gradient(180deg, #ffffff 0%, #cfc9ff 36%, #8a82c0 50%, #ffffff 64%, #bdb6e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(138,77,255,0.5));
+  }
+
+  /* sunset/synthwave gradient text */
+  .text-synth {
+    background: linear-gradient(90deg, #ff2e97 0%, #ffb627 50%, #19e3ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---- BORDERS + GLOW BOXES ---- */
+  .neon-border {
+    border: 1px solid rgba(25,227,255,0.55);
+    box-shadow:
+      0 0 0 1px rgba(25,227,255,0.15),
+      0 0 18px rgba(25,227,255,0.35),
+      inset 0 0 18px rgba(25,227,255,0.08);
+  }
+  .neon-border-pink {
+    border: 1px solid rgba(255,46,151,0.55);
+    box-shadow:
+      0 0 0 1px rgba(255,46,151,0.15),
+      0 0 18px rgba(255,46,151,0.4),
+      inset 0 0 18px rgba(255,46,151,0.08);
+  }
+  .panel {
+    background:
+      linear-gradient(160deg, rgba(21,13,58,0.92), rgba(10,5,32,0.86));
+    border: 1px solid var(--color-border);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.03), 0 24px 60px -20px rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ---- CRT SCANLINES (full-screen overlay) ---- */
+  .crt-scanlines::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.0) 0px,
+      rgba(0,0,0,0.0) 2px,
+      rgba(0,0,0,0.22) 3px,
+      rgba(0,0,0,0.22) 4px
+    );
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+  }
+  .crt-scanlines::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 61;
+    background: radial-gradient(120% 120% at 50% 50%, transparent 62%, rgba(0,0,0,0.55) 100%);
+  }
+
+  /* moving CRT flicker bar */
+  .crt-sweep {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 59;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+    background-size: 100% 14px;
+    animation: crt-roll 8s linear infinite;
+  }
+  @keyframes crt-roll {
+    0% { background-position: 0 -100vh; }
+    100% { background-position: 0 100vh; }
+  }
+
+  /* ---- GRID HORIZON (synthwave perspective floor) ---- */
+  .grid-horizon {
+    background-image:
+      linear-gradient(rgba(25,227,255,0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,46,151,0.45) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: perspective(420px) rotateX(68deg);
+    transform-origin: 50% 100%;
+    animation: grid-scroll 1.6s linear infinite;
+  }
+  @keyframes grid-scroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 56px; }
+  }
+
+  /* faint background dot/grid for sections */
+  .tech-grid {
+    background-image:
+      linear-gradient(rgba(138,77,255,0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(138,77,255,0.10) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* ---- GLITCH ---- */
+  .glitch { position: relative; }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glitch::before {
+    color: #19e3ff;
+    animation: glitch-x 3.2s infinite steps(2, end);
+    clip-path: inset(0 0 62% 0);
+    transform: translateX(-2px);
+    opacity: 0.85;
+  }
+  .glitch::after {
+    color: #ff2e97;
+    animation: glitch-x 2.4s infinite steps(2, end) reverse;
+    clip-path: inset(58% 0 0 0);
+    transform: translateX(2px);
+    opacity: 0.85;
+  }
+  @keyframes glitch-x {
+    0%, 92%, 100% { transform: translateX(0); }
+    93% { transform: translateX(-4px) skewX(6deg); }
+    96% { transform: translateX(4px) skewX(-4deg); }
+  }
+
+  /* ---- GLOSSY Y2K BUTTON SHEEN ---- */
+  .gloss::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 50% 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.35), transparent);
+    pointer-events: none;
+  }
+
+  /* flicker (neon sign) */
+  .flicker { animation: flicker 4.5s infinite; }
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 80%, 100% { opacity: 1; }
+    20%, 22% { opacity: 0.45; }
+    81% { opacity: 0.7; }
+  }
+
+  /* slow drift for stars */
+  .twinkle { animation: twinkle 3s ease-in-out infinite alternate; }
+  @keyframes twinkle {
+    from { opacity: 0.25; }
+    to { opacity: 1; }
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .marquee-track {
+    animation: marquee 26s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .accordion-down { overflow: hidden; }
+  .data-\[state\=open\]\:animate-accordion-down[data-state="open"] { animation: acc-down 0.25s ease-out; }
+  .data-\[state\=closed\]\:animate-accordion-up[data-state="closed"] { animation: acc-up 0.2s ease-out; }
+  @keyframes acc-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+  @keyframes acc-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grid-horizon { animation: none; }
+  .crt-sweep { display: none; }
+}

@@ -1,0 +1,284 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * MAISON ÉCLAT — Editorial Grid / Magazine.
+ * Style direction from ui-ux-pro-max "Editorial Grid / Magazine":
+ *   high-contrast ink-on-paper, strong asymmetric grid, serif display
+ *   (Playfair Display), pull quotes, drop caps, column rules, bylines,
+ *   print-inspired hierarchy, reveal-on-scroll. Single editorial accent.
+ */
+:root {
+  --radius: 0px; /* print is hard-edged — no rounded corners */
+
+  /* Paper + ink */
+  --paper: #faf8f4;        /* warm newsprint white */
+  --paper-deep: #f1ede4;   /* shaded paper panel */
+  --ink: #14110e;          /* near-black ink */
+  --ink-soft: #3a352e;     /* secondary ink */
+  --ink-faint: #8a8278;    /* captions / meta */
+  --rule: #1a1612;         /* hairline rules between columns/sections */
+  --rule-faint: #d9d3c7;   /* faint rules */
+
+  /* Single editorial accent — vermillion rouge (fashion-house red) */
+  --accent: #c4302b;
+  --accent-ink: #ffffff;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-faint);
+  --accent-color: var(--accent);
+  --accent-foreground: var(--accent-ink);
+  --destructive: #c4302b;
+  --border: var(--rule-faint);
+  --input: var(--rule);
+  --ring: var(--accent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-color);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-rule-faint: var(--rule-faint);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  /* Editorial type system — 100% serif display + clean sans meta + mono labels */
+  --font-display: "Playfair Display", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "onum";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* ---- Editorial primitives ---- */
+
+  /* Kicker / eyebrow label — mono, uppercase, tracked */
+  .eyebrow {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+  }
+
+  .eyebrow-accent {
+    color: var(--accent);
+  }
+
+  /* Section number tab (e.g. "№ 02") */
+  .folio {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* Display headline */
+  .display {
+    font-family: var(--font-display);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+
+  /* Drop cap — print first-letter, set into the body column */
+  .dropcap::first-letter {
+    font-family: var(--font-display);
+    font-weight: 800;
+    float: left;
+    font-size: 4.2em;
+    line-height: 0.74;
+    padding: 0.05em 0.12em 0 0;
+    color: var(--accent);
+  }
+
+  /* Multi-column body text (print column layout) */
+  .columns-editorial {
+    column-count: 2;
+    column-gap: 2.25rem;
+    column-rule: 1px solid var(--rule-faint);
+    text-align: justify;
+    hyphens: auto;
+  }
+  @media (max-width: 640px) {
+    .columns-editorial { column-count: 1; }
+  }
+
+  /* Pull quote */
+  .pullquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    line-height: 1.18;
+    color: var(--ink);
+  }
+
+  /* Hard hairline rule */
+  .rule-ink { border-top: 1px solid var(--rule); }
+  .rule-thick { border-top: 3px solid var(--ink); }
+
+  /* Editorial link underline that grows on hover */
+  .ed-link {
+    position: relative;
+    display: inline-block;
+  }
+  .ed-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 0;
+    background: currentColor;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ed-link:hover::after { width: 100%; }
+
+  /* Solid ink CTA — magazine masthead button */
+  .btn-ink {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+  .btn-ink:hover { background: var(--accent); color: #fff; }
+
+  .btn-outline-ink {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .btn-outline-ink:hover { background: var(--ink); color: var(--paper); }
+
+  /* The animated runway gradient fallback (covered by video once playing) */
+  .runway-fallback {
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgba(196,48,43,0.30), transparent 60%),
+      radial-gradient(120% 90% at 90% 100%, rgba(20,17,14,0.55), transparent 55%),
+      linear-gradient(135deg, #2a2420 0%, #1a1714 40%, #3a221f 100%);
+    background-size: 200% 200%;
+    animation: runwayShift 14s ease-in-out infinite;
+  }
+  @keyframes runwayShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Marquee for the masthead ticker */
+  .ticker {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: tickerScroll 32s linear infinite;
+  }
+  @keyframes tickerScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Reveal-on-scroll baseline */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Grid line backdrop (visible editorial grid) */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, var(--rule-faint) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

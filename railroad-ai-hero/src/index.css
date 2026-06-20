@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Railroad.ai — STYLE: "3D Product Preview"
+   Neutral studio canvas (Soft Grey #E8E8E8 / Pure White),
+   blue hotspots (#3B82F6), drag-to-spin orbit aesthetic,
+   studio lighting, depth shadows, material switching.
+   ============================================================ */
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: #eceef1;
+  --color-canvas-deep: #e1e4e8;
+  --color-surface: #ffffff;
+  --color-ink: #131820;
+  --color-ink-soft: #56606e;
+  --color-hotspot: #3b82f6;
+  --color-hotspot-deep: #1d4ed8;
+
+  --radius: 1.25rem;
+
+  --rotation-speed: 0.5;
+
+  /* depth / studio shadows */
+  --shadow-pop: 0 30px 60px -22px rgba(20, 28, 45, 0.35),
+    0 8px 18px -10px rgba(20, 28, 45, 0.2);
+}
+
+@layer base {
+  * {
+    border-color: rgba(20, 28, 45, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    /* studio sweep: soft radial light pooling on a neutral floor */
+    background-image: radial-gradient(
+        120% 70% at 50% -10%,
+        #ffffff 0%,
+        #eef0f3 38%,
+        #e3e6ea 70%,
+        #d8dce1 100%
+      );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-hotspot);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-hotspot);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* A floating, studio-lit product card — the core "preview" surface */
+  .preview-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f2f4f7 100%);
+    border-radius: 28px;
+    box-shadow: var(--shadow-pop), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* The circular "stage" that the 3D model sits on */
+  .product-stage {
+    background: radial-gradient(
+      60% 60% at 50% 42%,
+      #ffffff 0%,
+      #eef1f4 55%,
+      #dfe3e8 100%
+    );
+  }
+
+  /* Soft reflection / contact shadow under the floating product */
+  .contact-shadow {
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      rgba(20, 28, 45, 0.28) 0%,
+      rgba(20, 28, 45, 0) 70%
+    );
+    filter: blur(4px);
+  }
+
+  /* Blue interactive hotspot pulse */
+  .hotspot-ring {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55);
+    animation: hotspot-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Mono pill chip */
+  .spec-chip {
+    background: #ffffff;
+    border: 1px solid rgba(20, 28, 45, 0.08);
+    box-shadow: 0 6px 16px -10px rgba(20, 28, 45, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .grid-floor {
+    background-image: linear-gradient(
+        rgba(20, 28, 45, 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(20, 28, 45, 0.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+    -webkit-mask-image: radial-gradient(
+      70% 60% at 50% 50%,
+      #000 0%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(70% 60% at 50% 50%, #000 0%, transparent 78%);
+  }
+}
+
+@keyframes hotspot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+/* idle slow orbit drift for the product (paused while dragging) */
+@keyframes idle-orbit {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+/* accordion (radix) */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.28s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

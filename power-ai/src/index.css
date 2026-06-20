@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/*
+ * Power AI — STYLE: "Conversion-Optimized".
+ * ---------------------------------------------------------------------------
+ * The whole surface is engineered to push toward ONE primary action.
+ *  - High-contrast, mostly-light canvas so the single orange CTA screams.
+ *  - Trust blue (#2563EB) as brand, vivid orange (#EA580C) as the only CTA hue.
+ *  - Urgency colors (amber/red) reserved for time-limited / scarcity signals.
+ *  - 48px inputs, 3px brand focus rings, explicit success/error states.
+ *  - Sticky CTA bar, social-proof above the fold, trust badges, form-focused.
+ * Type: Plus Jakarta Sans (confident geometric sans) + JetBrains Mono labels.
+ */
+:root {
+  --radius: 0.875rem;
+
+  /* High-contrast light canvas */
+  --background: #f7f8fb;
+  --foreground: #0b1020; /* near-black ink */
+
+  --card: #ffffff;
+  --card-foreground: #0b1020;
+  --popover: #ffffff;
+  --popover-foreground: #0b1020;
+
+  /* Trust blue brand */
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+
+  /* The single conversion CTA color — vivid orange (high contrast on light) */
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-foreground: #ffffff;
+
+  --secondary: #eef2fb;
+  --secondary-foreground: #0b1020;
+  --muted: #eef1f7;
+  --muted-foreground: #5a6478;
+
+  /* Status / urgency */
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --urgency: #f59e0b; /* amber for limited-time */
+
+  --border: #e2e7f0;
+  --input: #d6deeb;
+  --ring: #2563eb; /* brand focus ring */
+
+  /* Dark hero band (used for the showpiece hero) */
+  --hero-ink: #0b1020;
+  --hero-fg: #f5f7ff;
+
+  --input-height: 48px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-urgency: var(--urgency);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-fg: var(--hero-fg);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Global visible focus for keyboard users on any interactive element */
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  /* Conversion-Optimized helpers */
+  .cta-glow {
+    box-shadow:
+      0 18px 50px -16px color-mix(in srgb, var(--accent) 65%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent) inset;
+  }
+  .trust-shadow {
+    box-shadow: 0 8px 30px -14px rgba(11, 16, 32, 0.18);
+  }
+  .grid-fade {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 75%);
+  }
+  .animate-scroll {
+    animation: scroll 32s linear infinite;
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2.2s ease-out infinite;
+  }
+  .animate-rise {
+    animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Live "X people signed up" pulse dot */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent); }
+  70% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--success) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 0%, transparent); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animated conversion-orange gradient used behind the hero badge / blobs */
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6%, -8%) scale(1.08); }
+  66% { transform: translate(-5%, 5%) scale(0.94); }
+}
+.animate-blob {
+  animation: blob-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scroll,
+  .animate-pulse-ring,
+  .animate-rise,
+  .animate-blob {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

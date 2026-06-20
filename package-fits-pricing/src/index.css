@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TILT — "What package fits you?"
+   STYLE: Conversion-Optimized
+   - high-contrast light surface, ONE loud accent CTA color
+   - trust signals, urgency band, social proof, single decisive CTA
+   - elegant editorial type (Playfair / Cormorant) over a calm
+     warm-paper canvas so the bright accent reads as THE action
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-border: var(--border);
+  --color-input: var(--input);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-price: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "Space Grotesk", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.25s ease-out;
+  --animate-marquee: marquee 28s linear infinite;
+}
+
+:root {
+  /* warm paper canvas — keeps focus on the accent */
+  --background: #f3f1ec;
+  --foreground: #16241d;
+
+  --card: #ffffff;
+  --card-foreground: #16241d;
+
+  --muted: #ebe8e1;
+  --muted-foreground: #5d6b62;
+
+  /* deep evergreen = trust / brand */
+  --primary: #0c2a1f;
+  --primary-foreground: #f6fff8;
+  --primary-glow: rgba(12, 42, 31, 0.45);
+
+  --secondary: #e7e3da;
+  --secondary-foreground: #16241d;
+
+  /* THE conversion accent — electric lime-green, single loud CTA color */
+  --accent: #b7f43a;
+  --accent-foreground: #0c2a1f;
+  --accent-glow: rgba(140, 214, 32, 0.55);
+
+  /* urgency / scarcity */
+  --urgency: #ff5a3c;
+  --success: #1faa59;
+  --destructive: #e23b3b;
+
+  --border: rgba(12, 42, 31, 0.1);
+  --input: rgba(12, 42, 31, 0.12);
+  --ring: #b7f43a;
+}
+
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 10px rgba(140, 214, 32, 0); }
+}
+@keyframes priceFlip {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* subtle grain/dot field on the paper canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(12, 42, 31, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* ----- reusable helpers ----- */
+.font-display { font-family: var(--font-display); }
+.font-price { font-family: var(--font-price); letter-spacing: -0.02em; }
+.font-grotesk { font-family: var(--font-mono); }
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.price-flip {
+  animation: priceFlip 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.live-dot {
+  animation: liveBlink 1.4s ease-in-out infinite;
+}
+
+.pulse-cta {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+/* container-ish */
+.shell {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fade-up { opacity: 1; }
+}

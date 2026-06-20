@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   EVERGREEN FINANCE — "Anti-Polish / Raw Aesthetic"
+   Paper texture, pencil/marker ink, kraft brown, hand-drawn marks,
+   tape & sticker overlays, jitter, sketch reveals. Nothing is glossy.
+   ===================================================================== */
+
+@theme {
+  --color-paper: #faf8f2;        /* paper white, slightly warm */
+  --color-paper-2: #f1ede1;      /* aged paper panel */
+  --color-pencil: #4a4a4a;       /* pencil grey */
+  --color-marker: #1a1a1a;       /* marker black */
+  --color-kraft: #c4a77d;        /* kraft brown */
+  --color-kraft-deep: #9c7d4f;   /* darker kraft */
+  --color-ink: #08150c;          /* deep forest ink (spec green) */
+  --color-ink-2: #1a2e1f;        /* hover ink */
+  --color-moss: #7a8c3e;         /* olive accent */
+  --color-clay: #c46b2d;         /* burnt orange marker */
+  --color-highlight: #f6e05e;    /* marker yellow */
+  --color-tape: #ece3c8;         /* masking tape */
+
+  --font-display: "Bricolage Grotesque", "Georgia", serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --radius-scrap: 2px;
+}
+
+@layer base {
+  * {
+    /* hard, instant by default — polish removed */
+    border-color: var(--color-marker);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-marker);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    /* PAPER TEXTURE: layered fibrous noise + faint ruled-grid */
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(74, 74, 74, 0.045) 27px,
+        rgba(74, 74, 74, 0.045) 28px
+      ),
+      radial-gradient(rgba(26, 26, 26, 0.035) 1px, transparent 1.4px),
+      radial-gradient(rgba(196, 167, 125, 0.05) 1px, transparent 1.4px);
+    background-size: 100% 28px, 5px 5px, 9px 9px;
+    background-position: 0 0, 0 0, 2px 3px;
+  }
+
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-marker);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-marker);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 3px dashed var(--color-clay);
+    outline-offset: 3px;
+  }
+
+  button, a, [role="button"], summary {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-hand { font-family: var(--font-hand); }
+  .font-mono-raw { font-family: var(--font-mono); }
+
+  /* ---- HAND-DRAWN INK BORDER (uneven radii = wobbly box) ---- */
+  .sketch-box {
+    border: 2.5px solid var(--color-marker);
+    border-radius: 255px 12px 225px 15px / 15px 225px 12px 255px;
+    background: var(--color-paper);
+    position: relative;
+  }
+  .sketch-box-2 {
+    border: 2.5px solid var(--color-marker);
+    border-radius: 12px 220px 18px 255px / 240px 14px 250px 16px;
+    background: var(--color-paper);
+  }
+
+  /* hard offset shadow like a stamped scrap */
+  .shadow-stamp { box-shadow: 6px 6px 0 0 var(--color-marker); }
+  .shadow-stamp-kraft { box-shadow: 5px 5px 0 0 var(--color-kraft-deep); }
+  .shadow-stamp-ink { box-shadow: 6px 6px 0 0 var(--color-ink); }
+  .shadow-stamp-clay { box-shadow: 5px 5px 0 0 var(--color-clay); }
+
+  /* ---- MASKING-TAPE STRIP ---- */
+  .tape::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 92px;
+    height: 26px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: var(--color-tape);
+    opacity: 0.85;
+    box-shadow: inset 0 0 0 1px rgba(26, 26, 26, 0.08);
+    mask-image: repeating-linear-gradient(
+      90deg, #000 0 4px, transparent 4px 5px);
+    -webkit-mask-image: repeating-linear-gradient(
+      90deg, #000 0 4px, transparent 4px 5px);
+  }
+
+  /* ---- MARKER HIGHLIGHT behind text ---- */
+  .marker {
+    background: linear-gradient(
+      104deg,
+      transparent 0.3em,
+      var(--color-highlight) 0.3em 90%,
+      transparent 92%
+    );
+    padding: 0 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .marker-clay {
+    background: linear-gradient(
+      102deg,
+      transparent 0.3em,
+      rgba(196, 107, 45, 0.42) 0.3em 92%,
+      transparent 94%
+    );
+    padding: 0 0.12em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* ---- SCRIBBLE UNDERLINE (hand-drawn SVG) ---- */
+  .scribble {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M2 7 C 20 2, 30 11, 50 6 S 90 2, 118 8' stroke='%23c46b2d' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 0.55em;
+    padding-bottom: 0.35em;
+  }
+
+  /* ---- RANDOM ROTATIONS (intentional imperfection) ---- */
+  .rot-1 { transform: rotate(-1.4deg); }
+  .rot-2 { transform: rotate(1.8deg); }
+  .rot-3 { transform: rotate(-2.6deg); }
+  .rot-4 { transform: rotate(2.4deg); }
+
+  /* ---- HALFTONE / PHOTOCOPY texture for panels ---- */
+  .kraft-panel {
+    background-color: var(--color-paper-2);
+    background-image:
+      radial-gradient(rgba(26, 26, 26, 0.06) 1px, transparent 1.3px);
+    background-size: 6px 6px;
+  }
+
+  /* hard, no-transition interactions by default */
+  .raw-btn {
+    transition: transform 0.04s steps(2, end);
+  }
+  .raw-btn:active { transform: translate(3px, 3px); }
+  .press:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 0 var(--color-marker) !important; }
+  .press-ink:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 0 var(--color-ink) !important; }
+}
+
+/* ---- JITTER / WOBBLE animations (no smooth easing) ---- */
+@keyframes jitter {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-0.6px, 0.5px) rotate(-0.3deg); }
+  50% { transform: translate(0.5px, -0.5px) rotate(0.3deg); }
+  75% { transform: translate(-0.4px, -0.4px) rotate(-0.2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+.animate-jitter:hover { animation: jitter 0.28s steps(2) infinite; }
+
+@keyframes wobble-in {
+  0% { opacity: 0; transform: translateY(14px) rotate(-2deg); }
+  60% { opacity: 1; transform: translateY(-2px) rotate(0.6deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+.animate-wobble-in { animation: wobble-in 0.5s steps(6, end) both; }
+
+/* sketch dash-draw for the underline svg in hero */
+@keyframes dash-draw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee-scroll 22s linear infinite; }
+
+/* accordion (radix) */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.18s steps(5, end); }
+.animate-accordion-up { animation: accordion-up 0.18s steps(5, end); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-jitter:hover { animation: none; }
+}

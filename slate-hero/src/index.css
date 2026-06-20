@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SLATE — "Motion-Driven" design system
+   Dark, cinematic, animation-heavy. Liquid-glass surfaces over a
+   generative video hero. Everything moves: scroll reveals, parallax,
+   per-char entrances, marquees, drifting gradients, micro-interactions.
+   ============================================================ */
+
+@theme {
+  /* Surface + ink */
+  --color-background: #070a12;
+  --color-foreground: #f2f5fa;
+
+  --color-card: #0c1120;
+  --color-card-foreground: #f2f5fa;
+  --color-popover: #0c1120;
+  --color-popover-foreground: #f2f5fa;
+
+  --color-muted: #131a2c;
+  --color-muted-foreground: #9aa6bd;
+
+  /* Motion accent — electric violet -> cyan, the "movement" colors */
+  --color-primary: #7c5cff;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #18213a;
+  --color-secondary-foreground: #e7ecf6;
+  --color-accent: #22d3ee;
+  --color-accent-foreground: #04121a;
+
+  --color-destructive: #ef4444;
+
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-input: rgba(255, 255, 255, 0.14);
+  --color-ring: #7c5cff;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  /* Motion-Driven tokens */
+  --ease-motion: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 320ms;
+
+  --animate-accordion-down: accordion-down 0.25s var(--ease-motion);
+  --animate-accordion-up: accordion-up 0.25s var(--ease-motion);
+}
+
+@layer base {
+  /* Spec: global thin Helvetica feel + antialiasing */
+  * {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 200;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: inherit;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(124, 92, 255, 0.35);
+    color: #fff;
+  }
+
+  /* Slim, motion-themed scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #070a12; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#7c5cff, #22d3ee);
+    border-radius: 999px;
+    border: 2px solid #070a12;
+  }
+}
+
+/* ===================== LIQUID GLASS (per spec) ===================== */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* A denser glass for content cards lower on the page (away from video) */
+.glass-panel {
+  background: rgba(14, 19, 34, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+/* ===================== MOTION LIBRARY ===================== */
+
+/* Entrance: fade + rise (subtext / CTAs per spec) */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-fade-up {
+  opacity: 0;
+  animation: hero-fade-up 0.9s var(--ease-motion) forwards;
+  will-change: transform, opacity;
+}
+
+/* Scroll-reveal — toggled by IntersectionObserver via [data-reveal] */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.7s var(--ease-motion),
+    transform 0.7s var(--ease-motion);
+  will-change: transform, opacity;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Drifting aurora layers behind the video fallback (3 parallax layers) */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora-1 {
+  width: 46vw; height: 46vw;
+  top: -12vw; left: -8vw;
+  background: radial-gradient(circle at 30% 30%, #7c5cff, transparent 65%);
+  animation: drift-1 22s ease-in-out infinite;
+}
+.aurora-2 {
+  width: 40vw; height: 40vw;
+  bottom: -14vw; right: -10vw;
+  background: radial-gradient(circle at 60% 60%, #22d3ee, transparent 65%);
+  animation: drift-2 26s ease-in-out infinite;
+}
+.aurora-3 {
+  width: 32vw; height: 32vw;
+  top: 35%; left: 55%;
+  background: radial-gradient(circle at 50% 50%, #ec4899, transparent 65%);
+  animation: drift-3 30s ease-in-out infinite;
+}
+@keyframes drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+}
+@keyframes drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50%      { transform: translate3d(-7vw, -5vh, 0) scale(1); }
+}
+@keyframes drift-3 {
+  0%, 100% { transform: translate3d(-50%, -50%, 0) scale(1); }
+  50%      { transform: translate3d(-58%, -42%, 0) scale(1.2); }
+}
+
+/* Slow conic spin for the badge/orbits */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 14s linear infinite; }
+
+/* Marquee logo strip */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+.marquee-mask:hover .marquee-track { animation-play-state: paused; }
+
+/* Gradient text that slowly shifts hue position */
+@keyframes gradient-pan {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.text-motion-gradient {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee, #ec4899, #a78bfa);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s linear infinite;
+}
+
+/* Floating idle motion for showcase tiles */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.float { animation: float 6s ease-in-out infinite; }
+
+/* Sheen sweep across buttons on hover */
+@keyframes sheen {
+  from { transform: translateX(-120%) skewX(-12deg); }
+  to   { transform: translateX(220%) skewX(-12deg); }
+}
+
+/* Animated underline reveal for nav links */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -4px;
+  height: 1px; width: 100%;
+  background: linear-gradient(90deg, #7c5cff, #22d3ee);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-micro) var(--ease-motion);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* Scroll progress bar */
+.scroll-progress {
+  background: linear-gradient(90deg, #7c5cff, #22d3ee, #ec4899);
+  transform-origin: left;
+  will-change: transform;
+}
+
+/* Magnetic CTA glow pulse */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.45); }
+  50%      { box-shadow: 0 0 40px 6px rgba(124, 92, 255, 0.25); }
+}
+.pulse-glow { animation: pulse-glow 3.2s ease-in-out infinite; }
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to   { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to   { height: 0; }
+}
+
+/* ===================== REDUCED MOTION ===================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .hero-fade-up { opacity: 1 !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .marquee-track { animation: none !important; }
+}

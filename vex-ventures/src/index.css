@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VEX — "Anti-Polish / Raw Aesthetic"
+   Paper white, pencil grey, marker black, kraft brown.
+   Hand-drawn borders, scanned-paper texture, jitter, sketch
+   reveals, tape/sticker overlays, intentional rotation.
+   Spec demands a RAW full-screen video hero (no overlay) — the
+   raw video lives behind taped paper cards in the hero, and the
+   whole page below leans into the paper/marker handmade look.
+   ============================================================ */
+
+@theme {
+  --color-paper: #fafaf8;
+  --color-paper-2: #f1efe7;
+  --color-pencil: #4a4a4a;
+  --color-marker: #1a1a1a;
+  --color-kraft: #c4a77d;
+  --color-kraft-deep: #9b7e52;
+  --color-redink: #d6352b;
+  --color-blueink: #2b4dd6;
+
+  --font-hand: "Kalam", cursive;
+  --font-mono: "Space Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+
+  --radius-scrawl: 14px 22px 16px 20px / 20px 16px 22px 14px;
+}
+
+@layer base {
+  :root {
+    /* shadcn-style tokens, mapped to the raw palette */
+    --background: #fafaf8;
+    --foreground: #1a1a1a;
+    --primary: #1a1a1a;
+    --primary-foreground: #fafaf8;
+    --secondary: #f1efe7;
+    --secondary-foreground: #1a1a1a;
+    --muted: #f1efe7;
+    --muted-foreground: #4a4a4a;
+    --accent: #c4a77d;
+    --accent-foreground: #1a1a1a;
+    --destructive: #d6352b;
+    --border: #1a1a1a;
+    --input: #1a1a1a;
+    --ring: #d6352b;
+  }
+
+  * {
+    border-color: var(--color-marker);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-marker);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* scanned-paper grain: layered fractal noise tints */
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(196, 167, 125, 0.10), transparent 42%),
+      radial-gradient(circle at 84% 78%, rgba(74, 74, 74, 0.06), transparent 46%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: var(--color-kraft);
+    color: var(--color-marker);
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--color-redink);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- LIQUID GLASS (spec hero shell, recolored raw) ----------
+   Kept the spec's class name so hero structure matches, but tinted to
+   marker-ink so it reads as a taped dark card over the raw video. */
+.liquid-glass {
+  background: rgba(26, 26, 26, 0.46);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.04) 60%, rgba(0, 0, 0, 0.25) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- RAW / HAND-DRAWN PRIMITIVES ---------- */
+
+/* irregular ink border that looks drawn by hand */
+.ink-box {
+  border: 2.5px solid var(--color-marker);
+  border-radius: var(--radius-scrawl);
+  background: var(--color-paper);
+  position: relative;
+}
+
+/* hard offset "marker" shadow — anti-polish, never soft/blurred */
+.shadow-marker {
+  box-shadow: 6px 6px 0 0 var(--color-marker);
+}
+.shadow-kraft {
+  box-shadow: 6px 6px 0 0 var(--color-kraft-deep);
+}
+.shadow-red {
+  box-shadow: 6px 6px 0 0 var(--color-redink);
+}
+
+/* tape strip — a torn piece of masking tape stuck on a corner */
+.tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  background: rgba(196, 167, 125, 0.55);
+  border: 1px dashed rgba(74, 74, 74, 0.45);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.08);
+  z-index: 5;
+}
+.tape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgba(255, 255, 255, 0.25) 6px 7px);
+}
+
+/* sketchy underline drawn under marker labels */
+.scribble-underline {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cpath d='M2 7 C 25 2, 45 11, 70 6 S 110 3, 118 8' stroke='%23d6352b' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 10px;
+  padding-bottom: 8px;
+}
+
+/* highlighter swipe behind text */
+.highlight {
+  background: linear-gradient(120deg, rgba(196, 167, 125, 0.0) 0%, rgba(196, 167, 125, 0.7) 8%, rgba(196, 167, 125, 0.7) 92%, rgba(196, 167, 125, 0.0) 100%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 2px;
+}
+
+/* small intentional rotations — nothing is perfectly straight */
+.rot-1 { transform: rotate(-1.6deg); }
+.rot-2 { transform: rotate(1.4deg); }
+.rot-3 { transform: rotate(-2.6deg); }
+.rot-4 { transform: rotate(2.2deg); }
+
+/* ---------- MOTION: jitter, sketch reveal, marquee ---------- */
+@keyframes jitter {
+  0%, 100% { transform: translate(0, 0) rotate(-0.4deg); }
+  20% { transform: translate(0.6px, -0.6px) rotate(0.5deg); }
+  40% { transform: translate(-0.6px, 0.4px) rotate(-0.6deg); }
+  60% { transform: translate(0.4px, 0.6px) rotate(0.4deg); }
+  80% { transform: translate(-0.4px, -0.4px) rotate(-0.3deg); }
+}
+.jitter {
+  animation: jitter 0.42s steps(2, end) infinite;
+}
+
+@keyframes sketch-dash {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 22s linear infinite;
+}
+
+/* accordion (radix) heights */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.22s steps(6, end); }
+.animate-accordion-up { animation: accordion-up 0.18s steps(6, end); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .jitter { animation: none; }
+}

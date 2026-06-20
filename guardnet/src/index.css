@@ -1,0 +1,184 @@
+/* Font for the brand display type (per spec). Must precede other rules. */
+@import url(https://db.onlinewebfonts.com/c/e55e9079ee863276569c8a68d776ef04?family=Futura+Md+BT+Medium);
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * guardnet — privacy / network-protection landing.
+ * Monochrome spec: pure-black canvas, white type, Futura display, Readex Pro body.
+ * A restrained signal-green is used sparingly for "secure / live" affordances.
+ */
+:root {
+  --radius: 0.9rem;
+
+  --background: #000000;
+  --foreground: #ffffff;
+
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
+  --popover: #0a0a0a;
+  --popover-foreground: #ffffff;
+
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #141414;
+  --secondary-foreground: #ffffff;
+  --muted: #141414;
+  --muted-foreground: #a3a3a3;
+  --accent: #171717;
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: rgba(255, 255, 255, 0.55);
+
+  /* signal accent — restrained "secure" green */
+  --signal: #3ddc84;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-signal: var(--signal);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  /* Body/UI type — Readex Pro per spec; Futura is applied via .font-display */
+  --font-sans: "Readex Pro", "system-ui", sans-serif;
+  --font-display: "Futura Md BT Medium", "Readex Pro", system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: #000;
+    color: #fff;
+    font-family: "Futura Md BT Medium", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .hero-title {
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: "Readex Pro", system-ui, sans-serif;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Faint moving grid / scanline texture used behind dark sections. */
+  .gn-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Animated mesh fallback that sits BEHIND a video; if the video never fires
+     'playing' (expired/blocked), this keeps the section alive. */
+  .gn-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 60% at 20% 20%, rgba(61, 220, 132, 0.18), transparent 60%),
+      radial-gradient(55% 55% at 85% 30%, rgba(80, 120, 255, 0.16), transparent 60%),
+      radial-gradient(70% 70% at 50% 100%, rgba(255, 255, 255, 0.06), transparent 60%),
+      #000;
+    background-size: 180% 180%, 180% 180%, 180% 180%, 100% 100%;
+    animation: gn-drift 26s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes gn-drift {
+  from {
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0 0;
+  }
+  to {
+    background-position: 30% 20%, 70% 30%, 40% 70%, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   VELORIX — "3D & Hyperrealism"
+   Deep navy machine-room atmosphere, brushed-metal surfaces, molten-gold
+   accents, and tactile multi-layer shadows. Everything sits on a stage
+   with real perspective: cards lift, lights rake across metal, parallax
+   layers separate the world into depth planes.
+   ===================================================================== */
+
+@theme {
+  --color-navy-950: #00080f;
+  --color-navy-900: #001324;
+  --color-navy-850: #021b32;
+  --color-navy-800: #052744;
+  --color-navy-700: #0a3a5e;
+  --color-navy-600: #0f4d78;
+
+  --color-steel-100: #e8eef5;
+  --color-steel-200: #c7d3e0;
+  --color-steel-300: #97a8bd;
+  --color-steel-400: #6a7d94;
+
+  --color-gold-300: #ffe79a;
+  --color-gold-400: #ffd23f;
+  --color-gold-500: #f5b820;
+  --color-gold-600: #c98910;
+
+  --color-forest: #2faa55;
+  --color-burgundy: #9c1f3a;
+
+  --font-display: "Sora", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* 3D / hyperreal system variables */
+  --perspective: 1100px;
+  --shadow-depth: 0.34;
+  --motion-3d: 360ms;
+  --ease-physics: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #001324;
+  --fg: #e8eef5;
+}
+
+* {
+  border-color: color-mix(in srgb, var(--color-steel-300) 14%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 700px at 78% -8%, rgba(245, 184, 32, 0.10), transparent 60%),
+    radial-gradient(1000px 800px at 6% 18%, rgba(15, 77, 120, 0.55), transparent 60%),
+    linear-gradient(180deg, #021b32 0%, #001324 42%, #00080f 100%);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: #1a1205;
+}
+
+/* ---------- scrollbar (tactile, brushed) ---------- */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #00080f; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2a4866, #0a2238);
+  border: 2px solid #00080f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #3a5a7e, #103050); }
+
+/* =====================================================================
+   DEPTH / 3D PRIMITIVES
+   ===================================================================== */
+
+.stage { perspective: var(--perspective); perspective-origin: 50% 30%; }
+.preserve-3d { transform-style: preserve-3d; }
+
+/* Brushed-steel tactile panel — the workhorse hyperreal surface.
+   Multi-layer shadow = ambient occlusion + cast shadow + inner top
+   highlight + inner bottom shade. Reads as a milled metal slab. */
+.panel-3d {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(28, 56, 84, 0.92), rgba(4, 24, 44, 0.96));
+  border: 1px solid rgba(151, 168, 189, 0.18);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 -18px 30px rgba(0, 0, 0, 0.34) inset,
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    0 16px 30px rgba(0, 0, 0, 0.45),
+    0 40px 70px rgba(0, 0, 0, 0.42);
+}
+.panel-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* fine brushed-metal grain */
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
+  opacity: 0.5;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* raised, ready-to-press metal chip */
+.chip-3d {
+  background: linear-gradient(180deg, #0c324f, #03192e);
+  border: 1px solid rgba(151, 168, 189, 0.22);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 -6px 12px rgba(0, 0, 0, 0.4) inset,
+    0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* molten gold — used on the primary CTA + key numerals */
+.gold-foil {
+  background: linear-gradient(160deg, #fff0b8 0%, #ffd23f 26%, #c98910 60%, #8a5e0a 100%);
+  background-size: 180% 180%;
+  color: #2a1c02;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 -6px 12px rgba(120, 80, 0, 0.5) inset,
+    0 8px 20px rgba(201, 137, 16, 0.42),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.gold-text {
+  background: linear-gradient(150deg, #fff2c4 0%, #ffd23f 40%, #c98910 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(201, 137, 16, 0.35));
+}
+
+/* a raking light that sweeps across metal on hover */
+.rake {
+  position: relative;
+  overflow: hidden;
+}
+.rake::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 226, 154, 0.28), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.7s var(--ease-physics);
+  pointer-events: none;
+}
+.rake:hover::after { left: 130%; }
+
+/* lift card on hover with believable shadow growth + tilt toward viewer */
+.lift {
+  transition:
+    transform var(--motion-3d) var(--ease-physics),
+    box-shadow var(--motion-3d) var(--ease-physics);
+  will-change: transform;
+}
+.lift:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-3deg);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 -18px 30px rgba(0, 0, 0, 0.34) inset,
+    0 30px 60px rgba(0, 0, 0, 0.55),
+    0 60px 110px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(245, 184, 32, 0.18);
+}
+
+/* engraved label text — sits into the metal */
+.engrave {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* =====================================================================
+   HERO ENVIRONMENT — the showpiece
+   ===================================================================== */
+
+/* slow molten-gold + steel atmosphere behind everything in the hero */
+.aurora { position: absolute; filter: blur(70px); opacity: 0.55; border-radius: 50%; }
+.aurora-gold {
+  width: 46vw; height: 46vw; right: -8vw; top: -10vw;
+  background: radial-gradient(circle, rgba(245, 184, 32, 0.5), transparent 65%);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.aurora-steel {
+  width: 50vw; height: 50vw; left: -12vw; top: 8vw;
+  background: radial-gradient(circle, rgba(15, 77, 120, 0.75), transparent 62%);
+  animation: drift 28s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(4vw, 3vw, 0) scale(1.12); }
+}
+
+/* perspective machine-floor grid receding to a vanishing point */
+.floor-grid {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60vh;
+  background-image:
+    linear-gradient(rgba(151, 168, 189, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(151, 168, 189, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(640px) rotateX(70deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, #000 5%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to top, #000 5%, transparent 85%);
+  animation: floor 8s linear infinite;
+}
+@keyframes floor {
+  from { background-position: 0 0; }
+  to   { background-position: 0 64px; }
+}
+
+/* the floating hyperreal "investment core" — a beveled metal-and-gold cube */
+.core { transform-style: preserve-3d; animation: spin 26s linear infinite; }
+.core-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 226, 154, 0.35);
+  background:
+    linear-gradient(135deg, rgba(28, 56, 84, 0.85), rgba(4, 24, 44, 0.92));
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 40px rgba(245, 184, 32, 0.12) inset;
+  backface-visibility: visible;
+}
+.core-face--gold {
+  background: linear-gradient(135deg, rgba(245, 184, 32, 0.32), rgba(201, 137, 16, 0.12));
+  box-shadow: 0 0 60px rgba(245, 184, 32, 0.28) inset;
+}
+@keyframes spin {
+  from { transform: rotateX(-22deg) rotateY(0deg); }
+  to   { transform: rotateX(-22deg) rotateY(360deg); }
+}
+
+.float { animation: float 7s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}
+
+/* gold pulse ring */
+.pulse-ring { animation: pulse 3.2s ease-out infinite; }
+@keyframes pulse {
+  0%   { transform: scale(0.8); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ticking gauge needle */
+.needle { transform-origin: bottom center; animation: tick 4s var(--ease-physics) infinite alternate; }
+@keyframes tick {
+  0%   { transform: rotate(-46deg); }
+  100% { transform: rotate(58deg); }
+}
+
+/* count-up bars */
+.grow-bar { transform-origin: bottom; animation: grow 1.4s var(--ease-physics) both; }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* shimmering value on key stat */
+@keyframes shimmer { to { background-position: 200% center; } }
+.shimmer {
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+/* reveal-on-scroll handled by Motion; this is the reduced-motion safe net */
+.will-reveal { opacity: 1; }
+
+/* focus ring — gold, visible */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* accordion radix animations */
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+.animate-accordion-down { animation: accordion-down 0.3s var(--ease-physics); }
+.animate-accordion-up { animation: accordion-up 0.3s var(--ease-physics); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lift:hover { transform: none; }
+}

@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ============================================================
+   MONO — Minimalist Monochrome design system
+   Pure black (#000) + pure white (#fff). Zero radius.
+   No shadows — depth is hairline borders + instant inversion.
+   Triple stack: Playfair Display / Source Serif 4 / JetBrains Mono.
+   ============================================================ */
+
+@theme {
+  --color-bg: #ffffff;
+  --color-fg: #000000;
+  --color-muted: #f5f5f5;
+  --color-muted-fg: #525252;
+  --color-line: #000000;
+  --color-line-soft: #e5e5e5;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Source Serif 4", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius: 0px;
+
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 400;
+    /* subtle paper noise texture (opacity 0.03) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: #000;
+    color: #fff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+
+  /* Focus rings: hard black box, no blur, monochrome */
+  :focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+  }
+
+  button, a, [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Mono label — uppercase JetBrains tag/kicker */
+  .mono-label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.7rem;
+  }
+
+  /* Instant inversion on interaction — the signature move */
+  .invert-hover {
+    transition: none;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+  }
+  .invert-hover:hover,
+  .invert-hover:active {
+    background: #000;
+    color: #fff;
+  }
+
+  .invert-hover-fill {
+    transition: none;
+    background: #000;
+    color: #fff;
+    border: 1px solid #000;
+  }
+  .invert-hover-fill:hover,
+  .invert-hover-fill:active {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Inverted section — pure black surface */
+  .section-invert {
+    background: #000;
+    color: #fff;
+  }
+  .section-invert ::selection {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Full-bleed 4px rule between sections */
+  .rule-heavy {
+    border-top: 4px solid #000;
+  }
+  .rule-thin {
+    border-top: 1px solid #000;
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: marquee 28s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track { animation: none !important; }
+}

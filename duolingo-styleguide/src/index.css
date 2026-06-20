@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/*
+ * duolingo-styleguide — MEMPHIS DESIGN.
+ * 80s postmodern: bold geometric shapes, clashing colors, dotted/squiggle
+ * patterns, asymmetric tilts, thick black outlines + hard offset shadows.
+ * Product = Duolingo language-learning style guide (Nunito, rounded, playful)
+ * but rendered LOUD in the Memphis idiom. The style wins on palette/typography.
+ */
+:root {
+  --radius: 0px;
+
+  /* Memphis core palette (clashing 80s brights) */
+  --memphis-pink: #ff5fa2;
+  --memphis-hotpink: #ff2d95;
+  --memphis-yellow: #ffce5c;
+  --memphis-teal: #2ec4b6;
+  --memphis-purple: #6a5acd;
+  --memphis-blue: #1cb0f6;
+  --memphis-orange: #ff7a1a;
+  --memphis-cream: #fdf6e9;
+
+  /* Duolingo product accents kept (style guide content) */
+  --duo-green: #58cc02;
+  --duo-green-shadow: #46a302;
+  --duo-red: #ff4b4b;
+  --duo-golden: #ffc800;
+
+  --ink: #14110b;
+  --paper: #fdf6e9;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+
+  --primary: var(--duo-green);
+  --primary-foreground: #ffffff;
+  --secondary: var(--memphis-yellow);
+  --secondary-foreground: var(--ink);
+  --muted: #f0e9d8;
+  --muted-foreground: #6b6453;
+  --accent: var(--memphis-pink);
+  --accent-foreground: var(--ink);
+
+  --destructive: var(--duo-red);
+  --border: #14110b;
+  --input: #14110b;
+  --ring: var(--memphis-hotpink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-mpink: var(--memphis-pink);
+  --color-mhotpink: var(--memphis-hotpink);
+  --color-myellow: var(--memphis-yellow);
+  --color-mteal: var(--memphis-teal);
+  --color-mpurple: var(--memphis-purple);
+  --color-mblue: var(--memphis-blue);
+  --color-morange: var(--memphis-orange);
+  --color-mcream: var(--memphis-cream);
+  --color-duogreen: var(--duo-green);
+  --color-duogreenshadow: var(--duo-green-shadow);
+  --color-duored: var(--duo-red);
+  --color-duogolden: var(--duo-golden);
+
+  --font-sans: "Nunito", "DIN Round Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", "DIN Round Pro", system-ui, sans-serif;
+  --font-mono: "Space Grotesk", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+  --animate-wobble: wobble 6s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 14s linear infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+  --animate-marquee: marquee 26s linear infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Nunito", sans-serif;
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+    /* Memphis confetti backdrop: dots + zigzag tint over cream paper */
+    background-image:
+      radial-gradient(var(--memphis-pink) 1.6px, transparent 1.7px),
+      radial-gradient(var(--memphis-teal) 1.6px, transparent 1.7px);
+    background-size: 34px 34px, 34px 34px;
+    background-position: 0 0, 17px 17px;
+  }
+  ::selection {
+    background: var(--memphis-hotpink);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* ---- Memphis hard offset shadow (the signature of this site) ---- */
+  .m-card {
+    border: 3px solid var(--ink);
+    background: var(--card);
+    box-shadow: 8px 8px 0 0 var(--ink);
+  }
+  .m-shadow-sm { box-shadow: 4px 4px 0 0 var(--ink); }
+  .m-shadow { box-shadow: 8px 8px 0 0 var(--ink); }
+  .m-shadow-lg { box-shadow: 12px 12px 0 0 var(--ink); }
+  .m-shadow-pink { box-shadow: 8px 8px 0 0 var(--memphis-hotpink); }
+  .m-shadow-teal { box-shadow: 8px 8px 0 0 var(--memphis-teal); }
+  .m-shadow-purple { box-shadow: 8px 8px 0 0 var(--memphis-purple); }
+  .m-border { border: 3px solid var(--ink); }
+  .m-border-thick { border: 4px solid var(--ink); }
+
+  /* Press / pop interaction: shove the element into its own shadow */
+  .m-press {
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .m-press:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 11px 11px 0 0 var(--ink);
+  }
+  .m-press:active {
+    transform: translate(8px, 8px);
+    box-shadow: 0 0 0 0 var(--ink);
+  }
+
+  /* Squiggle underline used on accents */
+  .m-squiggle {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'%3E%3Cpath d='M0 6 Q5 0 10 6 T20 6 T30 6 T40 6' fill='none' stroke='%23ff2d95' stroke-width='3'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    background-size: 40px 10px;
+    padding-bottom: 12px;
+  }
+
+  /* Zigzag clip-path strip for section dividers */
+  .m-zigzag {
+    clip-path: polygon(
+      0 0, 5% 100%, 10% 0, 15% 100%, 20% 0, 25% 100%, 30% 0, 35% 100%,
+      40% 0, 45% 100%, 50% 0, 55% 100%, 60% 0, 65% 100%, 70% 0, 75% 100%,
+      80% 0, 85% 100%, 90% 0, 95% 100%, 100% 0
+    );
+  }
+
+  /* Diagonal-stripe fill */
+  .m-stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--ink) 0,
+      var(--ink) 4px,
+      transparent 4px,
+      transparent 12px
+    );
+  }
+
+  /* Dotted pattern overlay (transparent) */
+  .m-dots {
+    background-image: radial-gradient(var(--ink) 2px, transparent 2.2px);
+    background-size: 16px 16px;
+  }
+
+  .m-text-outline {
+    -webkit-text-stroke: 2px var(--ink);
+    color: transparent;
+  }
+
+  .tilt-l { transform: rotate(-2.5deg); }
+  .tilt-r { transform: rotate(2.5deg); }
+
+  .animate-marquee { animation: var(--animate-marquee); }
+  .animate-wobble { animation: var(--animate-wobble); }
+  .animate-spin-slow { animation: var(--animate-spin-slow); }
+  .animate-bob { animation: var(--animate-bob); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee,
+  .animate-wobble,
+  .animate-spin-slow,
+  .animate-bob { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+ * AURAMAIL — BRUTALISM
+ * Raw, unpolished, stark, high-contrast. Pure primary colors on bone-white
+ * paper. Hard 3px black borders everywhere, solid offset shadows (NO blur),
+ * 0px radius, near-instant transitions, oversized uppercase grotesk + mono.
+ * Intentional "broken"/asymmetric, rotated, overlapping blocks. Visible grid.
+ * Fonts: Space Grotesk (display) + Space Mono (labels/body code feel).
+ * ========================================================================= */
+:root {
+  --radius: 0px;
+
+  /* Paper + ink */
+  --paper: #f4f1e8;          /* bone / off-white card stock */
+  --paper-2: #e9e4d4;        /* slightly deeper paper */
+  --ink: #0a0a0a;            /* near-black */
+
+  /* Pure brutalist primaries */
+  --accent-yellow: #fff200;  /* acid yellow */
+  --accent-blue: #2323ff;    /* electric blue */
+  --accent-red: #ff2d2d;     /* hot red */
+  --accent-green: #00d26a;   /* signal green */
+  --accent-pink: #ff5cc8;    /* accent magenta */
+
+  /* shadcn-style tokens mapped to brutalist palette */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--accent-yellow);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: #3a3a3a;
+  --accent: var(--accent-blue);
+  --accent-foreground: #ffffff;
+  --destructive: var(--accent-red);
+  --success: var(--accent-green);
+  --border: #0a0a0a;
+  --input: #0a0a0a;
+  --ring: #0a0a0a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-yellow: var(--accent-yellow);
+  --color-blue: var(--accent-blue);
+  --color-red: var(--accent-red);
+  --color-green: var(--accent-green);
+  --color-pink: var(--accent-pink);
+
+  /* ALL radii flattened to 0 — brutalism has NO rounded corners */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.18s steps(6, end);
+  --animate-accordion-up: accordion-up 0.18s steps(6, end);
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-marquee-rev: marquee-rev 26s linear infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+  --animate-stamp: stamp 0.12s steps(2, end) 1;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-rev {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes stamp {
+  0% { transform: scale(1.25) rotate(-6deg); }
+  100% { transform: scale(1) rotate(-3deg); }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Visible brutalist grid burned into the paper */
+    background-image:
+      linear-gradient(var(--ink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+    /* keep grid subtle via opacity blend */
+    background-blend-mode: normal;
+  }
+  /* fade the grid lines so paper reads through */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      linear-gradient(rgba(244,241,232,0.92) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244,241,232,0.92) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mix-blend-mode: normal;
+    opacity: 0;
+  }
+  ::selection {
+    background: var(--accent-yellow);
+    color: #000;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Brutalist primitives
+ * ------------------------------------------------------------------------- */
+@layer utilities {
+  /* Hard offset shadow (no blur) — the signature brutalist block shadow */
+  .shadow-brut {
+    box-shadow: 8px 8px 0 0 var(--ink);
+  }
+  .shadow-brut-sm {
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+  .shadow-brut-lg {
+    box-shadow: 12px 12px 0 0 var(--ink);
+  }
+  .shadow-brut-color {
+    box-shadow: 8px 8px 0 0 var(--accent-blue);
+  }
+  .shadow-brut-red {
+    box-shadow: 8px 8px 0 0 var(--accent-red);
+  }
+  /* card hover: mechanical lift toward the cursor */
+  .lift-brut {
+    transition: transform 80ms linear, box-shadow 80ms linear;
+  }
+  .lift-brut:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 12px 12px 0 0 var(--ink);
+  }
+  .border-brut {
+    border: 3px solid var(--ink);
+  }
+  .border-brut-2 {
+    border: 2px solid var(--ink);
+  }
+  .text-stroke {
+    -webkit-text-stroke: 2px var(--ink);
+    color: transparent;
+  }
+  .text-stroke-paper {
+    -webkit-text-stroke: 2px var(--ink);
+    color: var(--paper);
+  }
+  .tracking-brutal {
+    letter-spacing: -0.04em;
+  }
+  /* Diagonal hazard stripes (caution-tape brutalist motif) */
+  .hazard {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--ink) 0,
+      var(--ink) 12px,
+      var(--accent-yellow) 12px,
+      var(--accent-yellow) 24px
+    );
+  }
+  .dotgrid {
+    background-image: radial-gradient(var(--ink) 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+  }
+  .cursor-blink::after {
+    content: "_";
+    animation: var(--animate-blink);
+  }
+}
+
+/* Marquee track helper */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: var(--animate-marquee);
+}
+.marquee-track-rev {
+  display: flex;
+  width: max-content;
+  animation: var(--animate-marquee-rev);
+}
+
+/* Accordion (restyled radix) */
+.brut-accordion-content {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track,
+  .marquee-track-rev,
+  .cursor-blink::after {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

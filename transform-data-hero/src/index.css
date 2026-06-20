@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DATABLOCK — "Vibrant & Block-based"
+   Bold geometric blocks, hard offset shadows, high color
+   contrast (neon green / electric purple / vivid pink / cyan /
+   sunburst), oversized type, scroll-snap sections, animated
+   diagonal-stripe patterns. Light surface, loud accents.
+   ============================================================ */
+
+@theme {
+  --color-ink: #0b0b0f;
+  --color-paper: #fefce8;
+  --color-cloud: #ffffff;
+
+  --color-neon: #39ff14;       /* neon green */
+  --color-grape: #bf00ff;      /* electric purple */
+  --color-pink: #ff1493;       /* vivid pink */
+  --color-cyan: #00ffff;       /* bright cyan */
+  --color-sun: #ffaa00;        /* sunburst */
+
+  --color-neon-deep: #1fb800;
+  --color-grape-deep: #8a00bd;
+
+  --font-display: "Schibsted Grotesk", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-block: 22px;
+
+  --shadow-block: 8px 8px 0 0 var(--color-ink);
+  --shadow-block-lg: 14px 14px 0 0 var(--color-ink);
+  --shadow-block-sm: 5px 5px 0 0 var(--color-ink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  /* Visible focus everywhere */
+  :focus-visible {
+    outline: 3px solid var(--color-grape);
+    outline-offset: 3px;
+  }
+
+  button, a, [role="button"], summary, label[for] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Hard-edged block card */
+  .block-card {
+    border: 3px solid var(--color-ink);
+    border-radius: var(--radius-block);
+    box-shadow: var(--shadow-block);
+    background: var(--color-cloud);
+  }
+
+  /* Block button — chunky, offset shadow, snaps on press */
+  .btn-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 3px solid var(--color-ink);
+    border-radius: 14px;
+    box-shadow: var(--shadow-block-sm);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: transform 220ms cubic-bezier(.2,.8,.2,1),
+                box-shadow 220ms cubic-bezier(.2,.8,.2,1),
+                background-color 220ms ease;
+    will-change: transform;
+  }
+  .btn-block:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-block);
+  }
+  .btn-block:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+  }
+
+  /* Diagonal candy-stripe animated pattern */
+  .stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--color-ink) 0,
+      var(--color-ink) 14px,
+      transparent 14px,
+      transparent 28px
+    );
+    background-size: 200% 200%;
+    animation: stripe-march 18s linear infinite;
+  }
+
+  /* Dotted grid pattern */
+  .dotgrid {
+    background-image: radial-gradient(var(--color-ink) 2px, transparent 2px);
+    background-size: 26px 26px;
+  }
+
+  .snap-y-blocks {
+    scroll-snap-type: y proximity;
+  }
+  .snap-block {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- keyframes ---------- */
+@keyframes stripe-march {
+  to { background-position: 200% 0; }
+}
+
+@keyframes float-block {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--rot, 0deg)); }
+}
+.float-block {
+  animation: float-block 6s ease-in-out infinite;
+}
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-x 22s linear infinite;
+}
+
+@keyframes hue-cycle {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Accordion (radix) */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 240ms cubic-bezier(.2,.8,.2,1); }
+.animate-accordion-up { animation: accordion-up 240ms cubic-bezier(.2,.8,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

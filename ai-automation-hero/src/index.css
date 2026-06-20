@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/*
+ * AI Automation Hero — MEMPHIS DESIGN.
+ * 80s postmodern: bold clashing colors, geometric shapes (triangles, squiggles,
+ * circles), dotted/checker patterns, asymmetric tilted blocks, hard black
+ * borders + offset shadows. Fredoka (display) + Nunito (body) + Space Mono.
+ */
+:root {
+  --radius: 1.25rem;
+
+  /* Memphis palette (cream canvas + clashing accents) */
+  --background: #fff9f0;          /* warm cream */
+  --foreground: #14121f;          /* near-black ink */
+
+  --card: #ffffff;
+  --card-foreground: #14121f;
+  --popover: #ffffff;
+  --popover-foreground: #14121f;
+
+  --memphis-pink: #ff5d9e;        /* hot pink */
+  --memphis-yellow: #ffd23f;      /* sun yellow */
+  --memphis-teal: #2ec4b6;        /* teal */
+  --memphis-blue: #4d6cfa;        /* electric blue */
+  --memphis-purple: #9b5de5;      /* grape */
+  --memphis-orange: #ff7a45;      /* tangerine */
+
+  --primary: #ff5d9e;
+  --primary-foreground: #14121f;
+  --secondary: #ffd23f;
+  --secondary-foreground: #14121f;
+  --muted: #f1ece2;
+  --muted-foreground: #5c5668;
+  --accent: #2ec4b6;
+  --accent-foreground: #14121f;
+
+  --destructive: #e5484d;
+  --border: #14121f;              /* hard black borders are the signature */
+  --input: #14121f;
+  --ring: #4d6cfa;
+
+  --ink: #14121f;
+  --pattern-size: 22px;
+  --shape-rotation: -6deg;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-pink: var(--memphis-pink);
+  --color-yellow: var(--memphis-yellow);
+  --color-teal: var(--memphis-teal);
+  --color-blue: var(--memphis-blue);
+  --color-purple: var(--memphis-purple);
+  --color-orange: var(--memphis-orange);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Nunito", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Nunito", sans-serif;
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+    /* faint dotted grid texture across the whole page */
+    background-image: radial-gradient(var(--ink) 1.4px, transparent 1.4px);
+    background-size: 28px 28px;
+    background-position: -8px -8px;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--memphis-yellow);
+    color: var(--ink);
+  }
+}
+
+@layer utilities {
+  /* The Memphis signature: hard black border + chunky offset shadow */
+  .mShadow {
+    box-shadow: 6px 6px 0 0 var(--ink);
+  }
+  .mShadow-lg {
+    box-shadow: 10px 10px 0 0 var(--ink);
+  }
+  .mShadow-sm {
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+  .mShadow-pink { box-shadow: 6px 6px 0 0 var(--memphis-pink); }
+  .mShadow-teal { box-shadow: 6px 6px 0 0 var(--memphis-teal); }
+  .mShadow-blue { box-shadow: 6px 6px 0 0 var(--memphis-blue); }
+
+  .mBorder {
+    border: 3px solid var(--ink);
+  }
+  .mBorder-2 {
+    border: 2px solid var(--ink);
+  }
+
+  /* press-down interaction for buttons/cards */
+  .mPress {
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .mPress:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 9px 9px 0 0 var(--ink);
+  }
+  .mPress:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 0 var(--ink);
+  }
+
+  /* dotted-fill pattern (Memphis halftone dots) */
+  .pattern-dots {
+    background-image: radial-gradient(var(--ink) 2px, transparent 2px);
+    background-size: var(--pattern-size) var(--pattern-size);
+  }
+  /* diagonal stripes */
+  .pattern-stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--ink) 0,
+      var(--ink) 4px,
+      transparent 4px,
+      transparent 12px
+    );
+  }
+  /* checkerboard */
+  .pattern-checker {
+    background-image:
+      linear-gradient(45deg, var(--ink) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--ink) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--ink) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--ink) 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+  }
+
+  .font-display { font-family: "Fredoka", sans-serif; }
+  .font-mono { font-family: "Space Mono", monospace; }
+
+  .text-stroke {
+    -webkit-text-stroke: 2px var(--ink);
+  }
+
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+  .animate-spin-slow {
+    animation: spin-slow 14s linear infinite;
+  }
+  .animate-wiggle {
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  .animate-float {
+    animation: float 5s ease-in-out infinite;
+  }
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-scroll,
+  .animate-spin-slow,
+  .animate-wiggle,
+  .animate-float { animation: none; }
+  .mPress:hover { transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/*
+ * Orbit — Community CTA. STYLE: Hero-Centric Design.
+ * Full-bleed hero with a dramatic video visual, an oversized clamp() headline
+ * above the fold, a single high-contrast (7:1) glowing/pulsing CTA, smooth
+ * scroll-reveal motion and subtle parallax. Palette: deep midnight navy stage
+ * (#070b1e) lit by electric cobalt + cyan accents, with crisp light surfaces
+ * for the supporting sections so the hero stays the protagonist.
+ * Fonts: DM Sans (spec) for everything; Space Grotesk for hero stat numerals.
+ */
+:root {
+  --radius: 1.25rem;
+
+  /* Hero stage (dark) */
+  --ink: #070b1e;
+  --ink-2: #0a1230;
+  --ink-3: #111a44;
+
+  /* Light supporting surface */
+  --background: #f0f2f7;
+  --foreground: #1e2240;
+
+  --card: #ffffff;
+  --card-foreground: #1e2240;
+  --popover: #ffffff;
+  --popover-foreground: #1e2240;
+
+  /* High-contrast brand accent for the single CTA (7:1 on dark + light) */
+  --primary: #3651ff;
+  --primary-foreground: #ffffff;
+  --cyan: #2fe6ff;
+  --violet: #8b5cff;
+
+  --secondary: #e7ecfb;
+  --secondary-foreground: #1b245e;
+  --muted: #e6eaf4;
+  --muted-foreground: #58608a;
+  --accent: #eaf0ff;
+  --accent-foreground: #1b245e;
+
+  --destructive: #e0243b;
+  --border: #dfe4f1;
+  --input: #d6ddee;
+  --ring: #3651ff;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 16px);
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-grotesk: "Space Grotesk", "DM Sans", sans-serif;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.24s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--primary);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .font-grotesk {
+    font-family: var(--font-grotesk);
+    font-feature-settings: "tnum" 1;
+  }
+  .tracking-hero {
+    letter-spacing: -0.045em;
+  }
+
+  /* Oversized hero headline — the protagonist of Hero-Centric Design. */
+  .hero-headline {
+    font-size: clamp(2.75rem, 7.5vw, 6.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+  }
+
+  /* High-contrast CTA: electric fill + glowing halo + gentle pulse. */
+  .cta-glow {
+    box-shadow:
+      0 10px 30px -8px rgba(54, 81, 255, 0.65),
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  }
+  .cta-pulse {
+    animation: cta-pulse 2.8s ease-in-out infinite;
+  }
+  @keyframes cta-pulse {
+    0%, 100% {
+      box-shadow:
+        0 10px 30px -8px rgba(54, 81, 255, 0.55),
+        0 0 0 0 rgba(54, 81, 255, 0.45);
+    }
+    50% {
+      box-shadow:
+        0 14px 38px -8px rgba(54, 81, 255, 0.75),
+        0 0 0 12px rgba(54, 81, 255, 0);
+    }
+  }
+
+  /* Aurora glow blobs behind the hero stage. */
+  .aurora {
+    background:
+      radial-gradient(42% 55% at 18% 22%, rgba(54, 81, 255, 0.55), transparent 70%),
+      radial-gradient(40% 50% at 82% 18%, rgba(47, 230, 255, 0.42), transparent 70%),
+      radial-gradient(48% 60% at 60% 95%, rgba(139, 92, 255, 0.45), transparent 72%);
+    filter: blur(8px);
+  }
+
+  /* Text gradient for hero accent word. */
+  .text-aurora {
+    background: linear-gradient(100deg, #2fe6ff 0%, #6c8bff 45%, #b58bff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Frosted glass panel used inside the dark hero only. */
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  /* Scroll-reveal: starts hidden, .is-in fades + lifts in. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .grid-noise {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .marquee {
+    animation: marquee 28s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .float-slow { animation: float-slow 7s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .cta-pulse, .marquee, .float-slow { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

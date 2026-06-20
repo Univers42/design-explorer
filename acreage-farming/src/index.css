@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ACREAGE — "Organic Biophilic"
+   Earth tones, forest greens, sky blue, cream. Rounded, flowing,
+   natural soft shadows, blob shapes, grain texture, calm motion.
+   ============================================================ */
+
+@theme {
+  /* --- palette: earth, leaf, sky, cream --- */
+  --color-cream: #f4f1e8;
+  --color-cream-deep: #ece5d3;
+  --color-paper: #fbfaf4;
+
+  --color-bark: #3a2e22;
+  --color-soil: #5b4632;
+  --color-earth: #8b5e3c;
+  --color-clay: #b5651d;
+
+  --color-moss: #4f7942;
+  --color-leaf: #2f6b3a;
+  --color-forest: #1e5631;
+  --color-fern: #6b8e4e;
+  --color-sage: #a8b89a;
+
+  --color-sky: #8fc1d4;
+  --color-sky-deep: #5b9bb0;
+  --color-bloom: #d98b6c; /* terracotta blossom accent */
+
+  /* semantic */
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-bark);
+  --color-primary: var(--color-forest);
+  --color-primary-foreground: #fbfaf4;
+  --color-secondary: var(--color-earth);
+  --color-secondary-foreground: #fbfaf4;
+  --color-accent: var(--color-bloom);
+  --color-accent-foreground: #3a2e22;
+  --color-muted: var(--color-cream-deep);
+  --color-muted-foreground: #6b5d4a;
+  --color-card: var(--color-paper);
+  --color-card-foreground: var(--color-bark);
+  --color-border: #ddd2bb;
+  --color-input: #ddd2bb;
+  --color-ring: var(--color-moss);
+  --color-destructive: #b3402e;
+
+  /* --- typography --- */
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", Georgia, serif;
+
+  /* --- organic radii (varied) --- */
+  --radius-organic: 1.5rem;
+  --radius-leaf: 1.75rem 0.5rem 1.75rem 0.5rem;
+
+  /* --- natural soft shadows --- */
+  --shadow-soft: 0 8px 32px rgba(58, 46, 34, 0.08);
+  --shadow-leaf: 0 18px 50px -12px rgba(30, 86, 49, 0.22);
+  --shadow-lift: 0 24px 60px -18px rgba(58, 46, 34, 0.28);
+
+  /* --- motion --- */
+  --ease-organic: cubic-bezier(0.34, 1.2, 0.34, 1);
+
+  --animate-sway: sway 9s ease-in-out infinite;
+  --animate-breathe: breathe 7s ease-in-out infinite;
+  --animate-drift: drift 24s ease-in-out infinite;
+  --animate-grow: grow 1.1s var(--ease-organic) both;
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(3%, -4%) rotate(6deg); }
+  66% { transform: translate(-2%, 3%) rotate(-5deg); }
+}
+@keyframes grow {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@theme {
+  --animate-accordion-down: accordion-down 0.3s ease-out;
+  --animate-accordion-up: accordion-up 0.3s ease-out;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
+    /* layered organic background: soft leaf glows over cream + grain */
+    background-image:
+      radial-gradient(ellipse 70% 50% at 12% 8%, rgba(79, 121, 66, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 92% 18%, rgba(143, 193, 212, 0.16), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 78% 100%, rgba(139, 94, 60, 0.1), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+  ::selection {
+    background: var(--color-moss);
+    color: #fbfaf4;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* subtle paper grain via SVG noise */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* leaf-vein hairline divider */
+  .vein {
+    background-image: linear-gradient(90deg, transparent, var(--color-fern), transparent);
+    height: 1px;
+    opacity: 0.5;
+  }
+
+  .blob {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  }
+  .blob-2 {
+    border-radius: 63% 37% 38% 62% / 56% 51% 49% 44%;
+  }
+
+  .card-organic {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-organic);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

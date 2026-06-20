@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* ============================================================
+   COINFLAT — FLAT DESIGN system
+   Pure 2D. No gradients. No shadows. No blur. No glass.
+   Hierarchy is carried entirely by SOLID color blocking,
+   bold typography and simple geometric shapes.
+   Radii are hard (0px / 4px). Transitions are fast (150ms).
+   ============================================================ */
+
+@theme {
+  /* ---- Limited, high-saturation flat palette (6 colors) ---- */
+  --color-paper: #fdf6e3;   /* warm off-white canvas      */
+  --color-ink: #14110a;     /* near-black foreground      */
+  --color-blue: #2563eb;    /* primary action / trust     */
+  --color-amber: #f59e0b;   /* wealth / gold accent       */
+  --color-emerald: #10b981; /* gains / positive           */
+  --color-coral: #ff5d5d;   /* alerts / loss / contrast   */
+  --color-violet: #7c3aed;  /* tech / web3                */
+  --color-sand: #f4e8c7;    /* muted block surface        */
+
+  --color-on-blue: #ffffff;
+  --color-on-ink: #fdf6e3;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+
+  /* Hard, flat radii only */
+  --radius-flat: 4px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* FLAT mandate: kill every shadow / blur the browser or libs add. */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    filter: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  button, a, [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  /* The defining flat-design device on this site: a hard ink rule.
+     Used to separate solid color blocks WITHOUT any shadow. */
+  .rule {
+    border: 2px solid var(--color-ink);
+  }
+  .rule-b {
+    border-bottom: 2px solid var(--color-ink);
+  }
+  .rule-t {
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .flat-transition {
+    transition: color 150ms ease, background-color 150ms ease,
+      border-color 150ms ease, transform 150ms ease, opacity 150ms ease;
+  }
+
+  /* Uppercase chip label — pure flat, solid fill, no shadow */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-flat);
+    padding: 0.3rem 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Repeating geometric dot grid as a flat decorative shape */
+  .dotgrid {
+    background-image: radial-gradient(var(--color-ink) 1.4px, transparent 1.4px);
+    background-size: 18px 18px;
+  }
+
+  /* Diagonal flat hatch (pure 2D pattern, not a gradient surface) */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--color-ink) 0,
+      var(--color-ink) 2px,
+      transparent 2px,
+      transparent 9px
+    );
+  }
+
+  .marquee-track {
+    animation: marquee 22s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 200ms ease-out; }
+.animate-accordion-up { animation: accordion-up 200ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

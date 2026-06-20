@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   FOCUS AI — "Motion-Driven" design system
+   High-contrast electric palette, kinetic gradients, scroll-choreographed
+   reveals, parallax depth layers, GPU-accelerated transforms everywhere.
+   ========================================================================= */
+
+@theme {
+  --color-background: #05060f;
+  --color-surface: #0a0c1c;
+  --color-surface-2: #11142b;
+  --color-foreground: #f4f5ff;
+  --color-muted: #9aa0c7;
+  --color-border: #23264a;
+
+  /* electric accents — bold colors that emphasize movement */
+  --color-volt: #7c5cff;     /* primary violet */
+  --color-cyan: #25e7ff;     /* electric cyan */
+  --color-magenta: #ff4 d8c; /* hot pink-ish */
+  --color-lime: #b6ff3c;     /* acid lime */
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+
+  --radius: 1.25rem;
+
+  /* motion design tokens */
+  --dur-fast: 300ms;
+  --dur-base: 400ms;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* fix the bad accent var typo above with a clean redeclare */
+@theme {
+  --color-magenta: #ff4d8c;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: #fff;
+  }
+
+  /* visible focus rings for every interactive element */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button, a, [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* ============================ KINETIC BACKDROP ============================ */
+
+/* Slow-drifting aurora blobs — the always-on motion fallback behind video */
+.fx-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+  pointer-events: none;
+}
+.fx-aurora-1 {
+  width: 46rem; height: 46rem;
+  background: radial-gradient(circle at 30% 30%, var(--color-volt), transparent 60%);
+  top: -14rem; left: -10rem;
+  animation: drift-a 22s ease-in-out infinite;
+}
+.fx-aurora-2 {
+  width: 40rem; height: 40rem;
+  background: radial-gradient(circle at 70% 40%, var(--color-cyan), transparent 60%);
+  bottom: -16rem; right: -8rem;
+  animation: drift-b 26s ease-in-out infinite;
+}
+.fx-aurora-3 {
+  width: 34rem; height: 34rem;
+  background: radial-gradient(circle at 50% 50%, var(--color-magenta), transparent 62%);
+  top: 30%; left: 40%;
+  opacity: 0.4;
+  animation: drift-c 30s ease-in-out infinite;
+}
+
+@keyframes drift-a {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50%     { transform: translate3d(8rem,5rem,0) scale(1.12); }
+}
+@keyframes drift-b {
+  0%,100% { transform: translate3d(0,0,0) scale(1.05); }
+  50%     { transform: translate3d(-7rem,-6rem,0) scale(0.92); }
+}
+@keyframes drift-c {
+  0%,100% { transform: translate3d(0,0,0) scale(0.95); }
+  50%     { transform: translate3d(-5rem,4rem,0) scale(1.15); }
+}
+
+/* Animated dot/line grid that scrolls — depth layer */
+.fx-grid {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+  opacity: 0.35;
+  animation: grid-pan 18s linear infinite;
+  will-change: background-position;
+  pointer-events: none;
+}
+@keyframes grid-pan {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 56px 56px, 56px 56px; }
+}
+
+/* moving conic sheen used on cards / buttons */
+.fx-sheen {
+  background:
+    conic-gradient(from var(--a, 0deg),
+      var(--color-volt), var(--color-cyan), var(--color-magenta), var(--color-volt));
+  animation: spin-a 6s linear infinite;
+}
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes spin-a { to { --a: 360deg; } }
+
+/* ============================ TEXT MOTION ============================ */
+
+/* gradient text that shifts hue over time */
+.text-kinetic {
+  background: linear-gradient(
+    100deg,
+    var(--color-cyan), var(--color-volt), var(--color-magenta), var(--color-cyan)
+  );
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-flow 7s ease-in-out infinite;
+}
+@keyframes text-flow {
+  0%,100% { background-position: 0% 50%; }
+  50%     { background-position: 100% 50%; }
+}
+
+/* ============================ ENTRANCE / REVEAL ============================ */
+
+@keyframes fade-rise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.animate-fade-rise { animation: fade-rise var(--dur-base) var(--ease-out-soft) both; }
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(124,92,255,0.55); }
+  70%  { box-shadow: 0 0 0 18px rgba(124,92,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(124,92,255,0); }
+}
+.animate-pulse-ring { animation: pulse-ring 2.4s var(--ease-out-soft) infinite; }
+
+@keyframes float-y {
+  0%,100% { transform: translate3d(0,0,0); }
+  50%     { transform: translate3d(0,-12px,0); }
+}
+.animate-float { animation: float-y 5s ease-in-out infinite; will-change: transform; }
+
+/* marquee for the logo / metric strip */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  from { transform: translate3d(0,0,0); }
+  to   { transform: translate3d(-50%,0,0); }
+}
+.marquee-mask:hover .marquee-track { animation-play-state: paused; }
+
+/* scanning bar that sweeps across the orb */
+@keyframes scan {
+  0%   { transform: translateY(-120%); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(120%); opacity: 0; }
+}
+.animate-scan { animation: scan 4.5s ease-in-out infinite; }
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--r, 130px)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--r, 130px)) rotate(-360deg); }
+}
+.animate-orbit { animation: orbit var(--orbit-dur, 14s) linear infinite; will-change: transform; }
+
+/* ============================ GLASS SURFACE ============================ */
+
+.glass {
+  background: rgba(255,255,255,0.025);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 20px 50px -30px rgba(0,0,0,0.9);
+}
+
+.card-tilt {
+  transition: transform var(--dur-base) var(--ease-out-soft),
+              box-shadow var(--dur-base) var(--ease-out-soft),
+              border-color var(--dur-base) var(--ease-out-soft);
+  will-change: transform;
+}
+.card-tilt:hover {
+  transform: translate3d(0,-8px,0) scale(1.015);
+  border-color: rgba(124,92,255,0.55);
+  box-shadow: 0 30px 80px -40px rgba(124,92,255,0.6);
+}
+
+/* ============================ REDUCED MOTION ============================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fx-aurora { opacity: 0.4; }
+}

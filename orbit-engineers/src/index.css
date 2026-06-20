@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/*
+ * Orbit Engineers — SIGNATURE STYLE: Interactive Cursor Design.
+ * The cursor IS the brand: a custom blend-mode reticle that morphs, scales,
+ * pulls magnetically toward targets, leaves an orbital trail and reports a
+ * live coordinate readout. Theme is the spec's dark blue-gray + cyan accent;
+ * videos cover the viewport so chrome floats above as a HUD.
+ *
+ * Design system variables (from ui-ux-pro-max "Interactive Cursor Design"):
+ *   --cursor-size: 20px, --cursor-hover-scale: 1.5, --magnetic-distance: 100px,
+ *   --trail-length: 10, --trail-fade: 0.1, --blend-mode: difference
+ */
+:root {
+  --radius: 0.75rem;
+
+  /* spec palette (HSL -> resolved) */
+  --background: hsl(210 33% 19%); /* dark blue-gray */
+  --foreground: hsl(0 0% 100%); /* white */
+  --primary: hsl(199 89% 60%); /* cyan accent */
+  --primary-foreground: hsl(210 33% 12%);
+  --accent: hsl(199 89% 60%);
+  --muted-foreground: hsl(0 0% 100% / 0.55);
+  --border: hsl(0 0% 100% / 0.14);
+  --input: hsl(0 0% 100% / 0.18);
+  --ring: hsl(199 89% 60%);
+  --destructive: hsl(0 72% 60%);
+
+  /* Interactive Cursor Design tokens */
+  --cursor-size: 22px;
+  --cursor-hover-scale: 1.6;
+  --magnetic-distance: 110px;
+  --trail-fade: 0.1;
+  --blend-mode: difference;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden; /* single-screen cinematic shell */
+  }
+  /* Custom cursor: hide the native pointer on pointer-fine devices only. */
+  @media (hover: hover) and (pointer: fine) {
+    body.cursor-on,
+    body.cursor-on * {
+      cursor: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* HUD glass panel — thin cyan-tinted border, low blur, used by nav/cards. */
+  .hud-panel {
+    background: hsl(210 33% 14% / 0.35);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    border: 1px solid hsl(0 0% 100% / 0.14);
+    box-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.08),
+      0 10px 40px hsl(210 60% 4% / 0.45);
+  }
+
+  .hud-line {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      hsl(199 89% 60% / 0.55) 0 6px,
+      transparent 6px 14px
+    );
+  }
+
+  .text-glow {
+    text-shadow: 0 0 26px hsl(199 89% 60% / 0.35);
+  }
+
+  .scrim {
+    background: radial-gradient(
+        120% 90% at 50% 0%,
+        hsl(210 60% 6% / 0.15) 0%,
+        hsl(210 60% 6% / 0.55) 60%,
+        hsl(210 60% 6% / 0.78) 100%
+      );
+  }
+
+  /* Tracking helpers used across HUD chrome */
+  .tracking-widest-2 {
+    letter-spacing: 0.28em;
+  }
+  .tracking-widest-3 {
+    letter-spacing: 0.36em;
+  }
+
+  /* Animated orbital gradient — video fallback that never looks broken. */
+  .orbit-fallback {
+    background:
+      radial-gradient(60% 60% at 20% 20%, hsl(199 89% 60% / 0.22), transparent 60%),
+      radial-gradient(55% 55% at 85% 30%, hsl(255 70% 60% / 0.2), transparent 60%),
+      radial-gradient(70% 70% at 50% 90%, hsl(199 89% 50% / 0.18), transparent 65%),
+      linear-gradient(160deg, hsl(210 38% 12%), hsl(214 40% 9%));
+    background-size: 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+    animation: orbit-drift 24s ease-in-out infinite;
+  }
+}
+
+@keyframes orbit-drift {
+  0% {
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0 0;
+  }
+  50% {
+    background-position: 100% 50%, 0% 50%, 30% 0%, 0 0;
+  }
+  100% {
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0 0;
+  }
+}
+
+/* Custom cursor elements (rendered by Cursor.tsx, position: fixed) */
+.oe-cursor-dot,
+.oe-cursor-ring,
+.oe-cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 9999px;
+  mix-blend-mode: var(--blend-mode);
+  will-change: transform;
+}
+.oe-cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: #fff;
+}
+.oe-cursor-ring {
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  margin: calc(var(--cursor-size) / -2) 0 0 calc(var(--cursor-size) / -2);
+  border: 1.5px solid #fff;
+  transition:
+    width 0.18s ease,
+    height 0.18s ease,
+    margin 0.18s ease,
+    border-color 0.18s ease,
+    opacity 0.2s ease;
+}
+.oe-cursor-trail {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: hsl(199 89% 60%);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbit-fallback {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

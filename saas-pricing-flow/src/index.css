@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Forma AI — "Trust & Authority"
+   Professional navy + trust blue + certification gold. Serif display
+   headings (EB Garamond) for gravitas, Lexend for clean UI, Source Sans for
+   body. Subtle depth shadows, badge grids, shield/lock security cues, metric
+   cards with cited sources, a guarantee seal. Light-mode, WCAG-minded.
+   ========================================================================= */
+
+@theme {
+  --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Lexend", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+
+  /* Authority palette */
+  --color-navy: #0f172a;          /* deep authority navy */
+  --color-navy-700: #1e293b;
+  --color-ink: #0b1220;
+  --color-brand: #1e3a8a;         /* trust blue (primary) */
+  --color-brand-600: #1d4ed8;
+  --color-brand-500: #2563eb;
+  --color-azure: #0369a1;         /* secondary professional blue */
+  --color-gold: #b45309;          /* certification accent */
+  --color-gold-bright: #f59e0b;   /* metric highlight */
+  --color-verify: #047857;        /* security/verified green */
+  --color-verify-bg: #ecfdf5;
+
+  --color-paper: #f8fafc;         /* background */
+  --color-paper-2: #eef2f7;
+  --color-card: #ffffff;
+  --color-line: #d8e0ea;          /* hairline border */
+  --color-line-soft: #e9eef5;
+  --color-fg: #0f172a;
+  --color-muted: #51607a;
+
+  --radius-card: 18px;
+
+  /* Depth — subtle, layered, never flashy */
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-2: 0 4px 6px rgba(15, 23, 42, 0.07), 0 10px 20px rgba(15, 23, 42, 0.06);
+  --shadow-3: 0 18px 40px rgba(15, 23, 42, 0.12), 0 4px 10px rgba(15, 23, 42, 0.06);
+  --shadow-brand: 0 16px 34px rgba(30, 58, 138, 0.24);
+
+  /* shadcn tokens mapped to the palette */
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-primary: #1e3a8a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #eef2f7;
+  --color-secondary-foreground: #0f172a;
+  --color-accent: #eef2f7;
+  --color-accent-foreground: #0f172a;
+  --color-destructive: #dc2626;
+  --color-border: #d8e0ea;
+  --color-ring: #1e3a8a;
+  --color-muted-foreground: #51607a;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--color-navy);
+  }
+
+  ::selection {
+    background: rgba(30, 58, 138, 0.16);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button, a, [role="button"], summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Subtle authority page texture — fine vertical pinstripe + soft wash */
+  .auth-bg {
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(1100px 520px at 78% -8%, rgba(30, 58, 138, 0.07), transparent 60%),
+      radial-gradient(800px 480px at 4% 6%, rgba(3, 105, 161, 0.06), transparent 55%),
+      linear-gradient(0deg, var(--color-paper), var(--color-paper));
+  }
+
+  .auth-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-line), transparent);
+  }
+
+  /* Section eyebrow — small caps, gold tick */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-azure);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--color-gold);
+  }
+
+  /* Trust / security badge pill (48px tall) */
+  .trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 48px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-1);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-navy-700);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .trust-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+    border-color: rgba(30, 58, 138, 0.35);
+  }
+
+  /* Pricing cards */
+  .price-card {
+    position: relative;
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-1);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s ease;
+  }
+  .price-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-3);
+    border-color: rgba(30, 58, 138, 0.28);
+  }
+  .price-card--pro {
+    border-color: rgba(30, 58, 138, 0.55);
+    box-shadow: var(--shadow-brand);
+  }
+  /* Top hairline accent on the featured card */
+  .price-card--pro::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: linear-gradient(90deg, var(--color-brand), var(--color-azure), var(--color-gold-bright));
+  }
+
+  /* Verified check chip used in feature lists */
+  .check-chip {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: var(--color-verify-bg);
+    color: var(--color-verify);
+    flex: none;
+    margin-top: 2px;
+  }
+
+  /* Metric figure */
+  .metric-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+    line-height: 1;
+    color: var(--color-navy);
+    letter-spacing: -0.02em;
+  }
+
+  /* Guarantee seal */
+  .seal {
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.9), transparent 45%),
+      conic-gradient(from 210deg, #fef3c7, #fde68a, #f59e0b, #fde68a, #fef3c7);
+    border: 1px solid rgba(180, 83, 9, 0.45);
+    box-shadow: var(--shadow-2);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 52px;
+    padding: 0 1.6rem;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    background: linear-gradient(180deg, var(--color-brand-500), var(--color-brand));
+    box-shadow: var(--shadow-brand), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 52px;
+    padding: 0 1.4rem;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-navy);
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    border-color: rgba(30, 58, 138, 0.4);
+    box-shadow: var(--shadow-2);
+  }
+
+  /* Hero video frame — keeps the boomerang clip but in a refined, framed,
+     light-overlaid "command center" panel rather than full dark bleed. */
+  .hero-frame {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-3);
+    background: var(--color-navy);
+  }
+  .hero-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.35) 100%),
+      linear-gradient(90deg, rgba(30, 58, 138, 0.25), transparent 55%);
+    pointer-events: none;
+  }
+
+  .logo-mono {
+    filter: grayscale(1) opacity(0.55);
+    transition: filter 0.3s ease;
+  }
+  .logo-mono:hover {
+    filter: grayscale(0) opacity(1);
+  }
+}
+
+@keyframes acc-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes acc-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: acc-down 0.25s ease-out; }
+.animate-accordion-up { animation: acc-up 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

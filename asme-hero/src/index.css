@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Asme — AURORA UI (Gradient Mesh / Northern Lights).
+ * Flowing multi-color mesh gradients, iridescent shimmer, smooth 8-12s loops,
+ * complementary color pairs (electric blue / magenta / cyan / violet) on a deep
+ * cosmic indigo base. Display type: Instrument Serif. Body: Inter.
+ */
+:root {
+  --radius: 1.1rem;
+
+  /* Deep cosmic base so the aurora reads luminous on top */
+  --background: #05010f;
+  --foreground: #f4f1ff;
+
+  --card: #0d0820;
+  --card-foreground: #f4f1ff;
+  --popover: #0a0618;
+  --popover-foreground: #f4f1ff;
+
+  --primary: #b052ff; /* aurora violet */
+  --primary-foreground: #ffffff;
+  --secondary: #15102b;
+  --secondary-foreground: #f4f1ff;
+  --muted: #15102b;
+  --muted-foreground: #b3a8d6;
+  --accent: #15102b;
+  --accent-foreground: #f4f1ff;
+
+  --destructive: #ff4d6d;
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: #57e7ff;
+
+  /* Aurora mesh palette — complementary pairs */
+  --aurora-cyan: #2ff3ff;
+  --aurora-blue: #2f6bff;
+  --aurora-violet: #b052ff;
+  --aurora-magenta: #ff3ea5;
+  --aurora-green: #34ffc6;
+  --aurora-amber: #ffb24d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-aurora-cyan: var(--aurora-cyan);
+  --color-aurora-blue: var(--aurora-blue);
+  --color-aurora-violet: var(--aurora-violet);
+  --color-aurora-magenta: var(--aurora-magenta);
+  --color-aurora-green: var(--aurora-green);
+  --color-aurora-amber: var(--aurora-amber);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.24s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--aurora-magenta);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  /* ---------- LIQUID GLASS (per spec) ---------- */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(8px) saturate(150%);
+    -webkit-backdrop-filter: blur(8px) saturate(150%);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ---------- AURORA TEXT ---------- */
+  .text-aurora {
+    background-image: linear-gradient(
+      100deg,
+      #fff 0%,
+      var(--aurora-cyan) 28%,
+      var(--aurora-violet) 58%,
+      var(--aurora-magenta) 82%,
+      var(--aurora-amber) 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: aurora-text 12s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .text-aurora {
+      animation: none;
+    }
+  }
+
+  /* ---------- AURORA MESH BACKGROUND ---------- */
+  /* Flowing animated mesh built from layered radial gradients (blend: screen). */
+  .aurora-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(40% 55% at 18% 22%, color-mix(in oklab, var(--aurora-violet) 85%, transparent) 0%, transparent 60%),
+      radial-gradient(38% 52% at 82% 18%, color-mix(in oklab, var(--aurora-cyan) 80%, transparent) 0%, transparent 58%),
+      radial-gradient(50% 60% at 68% 78%, color-mix(in oklab, var(--aurora-magenta) 80%, transparent) 0%, transparent 60%),
+      radial-gradient(45% 55% at 26% 82%, color-mix(in oklab, var(--aurora-blue) 78%, transparent) 0%, transparent 60%),
+      radial-gradient(40% 48% at 50% 50%, color-mix(in oklab, var(--aurora-green) 55%, transparent) 0%, transparent 62%);
+    background-size: 200% 200%;
+    filter: saturate(1.25);
+    mix-blend-mode: screen;
+    animation: aurora-flow 11s ease-in-out infinite;
+    will-change: background-position;
+  }
+
+  /* Northern-lights ribbons — soft blurred conic/curtain bands */
+  .aurora-ribbon {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.55;
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+  .aurora-ribbon-1 {
+    width: 70vw;
+    height: 70vw;
+    top: -22%;
+    left: -12%;
+    background: radial-gradient(circle, var(--aurora-violet), transparent 62%);
+    animation: aurora-drift-1 26s ease-in-out infinite alternate;
+  }
+  .aurora-ribbon-2 {
+    width: 65vw;
+    height: 65vw;
+    top: -10%;
+    right: -14%;
+    background: radial-gradient(circle, var(--aurora-cyan), transparent 62%);
+    animation: aurora-drift-2 30s ease-in-out infinite alternate;
+  }
+  .aurora-ribbon-3 {
+    width: 72vw;
+    height: 72vw;
+    bottom: -28%;
+    left: 22%;
+    background: radial-gradient(circle, var(--aurora-magenta), transparent 62%);
+    animation: aurora-drift-3 34s ease-in-out infinite alternate;
+  }
+
+  /* Iridescent shimmer sweep on cards/buttons */
+  .iridescent {
+    position: relative;
+  }
+  .iridescent::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.16) 48%,
+      rgba(120, 220, 255, 0.12) 54%,
+      transparent 70%
+    );
+    background-size: 250% 250%;
+    animation: iridescent-sweep 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes aurora-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@keyframes aurora-text {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@keyframes aurora-drift-1 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(12vw, 9vh) scale(1.18);
+  }
+}
+@keyframes aurora-drift-2 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-11vw, 7vh) scale(1.12);
+  }
+}
+@keyframes aurora-drift-3 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(8vw, -10vh) scale(1.15);
+  }
+}
+@keyframes iridescent-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ============================================================
+   MYTHOS — Biomimetic / Organic 2.0
+   Nature-inspired, cellular, fluid, breathing, generative.
+   Palette: deep forest void + bioluminescent cyan + chlorophyll
+   green + cellular pink. Everything breathes and morphs.
+   ============================================================ */
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Biomimetic palette */
+  --color-void: #04130c;        /* deep forest void */
+  --color-void-2: #07271a;      /* mossy depth */
+  --color-bark: #0b3622;        /* living bark */
+  --color-spore: #cfe9c9;       /* pale spore */
+  --color-mist: #9fc3a8;        /* mist green */
+
+  --color-chloro: #00ff41;      /* chlorophyll green */
+  --color-chloro-deep: #1fb866; /* deep chlorophyll */
+  --color-biolum: #00ffe0;      /* bioluminescent cyan */
+  --color-biolum-2: #38e8ff;    /* lighter biolum */
+  --color-cell: #ff9bbd;        /* cellular pink */
+  --color-cell-2: #ff6fa5;      /* deeper cell pink */
+  --color-amber: #ffd56b;       /* pollen amber */
+
+  --color-background: var(--color-void);
+  --color-foreground: var(--color-spore);
+  --color-primary: var(--color-chloro);
+  --color-primary-foreground: #04130c;
+  --color-ring: var(--color-biolum);
+  --color-border: rgba(0, 255, 224, 0.18);
+
+  --breathing-duration: 6s;
+  --morph-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* breathing / morphing keyframes */
+  --animate-breathe: breathe var(--breathing-duration) var(--morph-ease) infinite;
+  --animate-morph: morph 16s ease-in-out infinite;
+  --animate-morph-slow: morph 26s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 4s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-accordion-down: accDown 0.3s var(--morph-ease);
+  --animate-accordion-up: accUp 0.3s var(--morph-ease);
+  --animate-sway: sway 9s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  25% { border-radius: 67% 33% 38% 62% / 63% 51% 49% 37%; }
+  50% { border-radius: 39% 61% 47% 53% / 58% 39% 61% 42%; }
+  75% { border-radius: 55% 45% 61% 39% / 36% 62% 38% 64%; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  33% { transform: translate3d(3%, -4%, 0) rotate(4deg); }
+  66% { transform: translate3d(-3%, 3%, 0) rotate(-3deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.55; filter: blur(38px); }
+  50% { opacity: 0.95; filter: blur(50px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+@keyframes accDown {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accUp {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-void);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* Living, deep, layered organic gradient backdrop */
+    background-image:
+      radial-gradient(120% 90% at 12% -10%, rgba(0, 255, 224, 0.10), transparent 55%),
+      radial-gradient(110% 80% at 90% 0%, rgba(0, 255, 65, 0.08), transparent 50%),
+      radial-gradient(120% 120% at 50% 110%, rgba(255, 155, 189, 0.07), transparent 60%),
+      linear-gradient(180deg, #04130c 0%, #051c12 50%, #04120b 100%);
+    background-attachment: fixed;
+  }
+
+  /* generative grain / cellular texture overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.05;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: rgba(0, 255, 224, 0.28);
+    color: #eafff5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  /* organic scrollbar */
+  ::-webkit-scrollbar { width: 11px; }
+  ::-webkit-scrollbar-track { background: #051c12; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-chloro-deep), var(--color-biolum));
+    border-radius: 999px;
+    border: 2px solid #051c12;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+
+  .glass-cell {
+    background: linear-gradient(150deg, rgba(11, 54, 34, 0.55), rgba(7, 39, 26, 0.35));
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(0, 255, 224, 0.14);
+  }
+
+  .text-biolum-grad {
+    background: linear-gradient(100deg, var(--color-biolum) 0%, var(--color-chloro) 55%, var(--color-cell) 110%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-biolum {
+    box-shadow:
+      0 0 0 1px rgba(0, 255, 224, 0.25),
+      0 18px 60px -18px rgba(0, 255, 224, 0.45),
+      0 0 40px -8px rgba(0, 255, 65, 0.30);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 28px rgba(0, 255, 224, 0.45), 0 0 60px rgba(0, 255, 65, 0.25);
+  }
+
+  /* cellular clip-path shapes */
+  .clip-cell {
+    clip-path: polygon(50% 0%, 83% 12%, 100% 43%, 94% 78%, 68% 99%, 32% 99%, 6% 78%, 0% 43%, 17% 12%);
+  }
+  .clip-leaf {
+    clip-path: ellipse(50% 50% at 50% 50%);
+    border-radius: 0 60% 0 60%;
+  }
+
+  .blob {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  }
+
+  .reveal {
+    opacity: 0;
+  }
+  .reveal.in-view {
+    animation: floatUp 0.9s var(--morph-ease) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}

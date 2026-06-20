@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rabt // a real Linux that boots in your browser, run by rats</title>
+    <meta
+      name="description"
+      content="rabt is a real Linux distro that boots entirely in your browser via the v86 WebAssembly x86 emulator. No backend. Each visitor gets a private machine. Run by rats."
+    />
+    <meta name="theme-color" content="#0d1117" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="rabt // real Linux in your browser, run by rats" />
+    <meta property="og:description" content="A real Linux kernel + BusyBox userland booting in WebAssembly. 100% client-side. Run by rats." />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonts: Pixel Retro pairing (Press Start 2P + VT323) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- v86 emulator: classic global script defining window.V86 (NOT a module) -->
+    <script src="/v86/libv86.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

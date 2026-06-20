@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/*
+  WISA — Spatial UI (VisionOS)
+  Frosted glass panels float above a deep, atmospheric space backdrop.
+  Depth comes from layered translucency, soft ambient shadows, large radii,
+  vibrant system-blue active states and gaze-hover scale.
+*/
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+
+  /* deep-space canvas (the world behind the glass) */
+  --color-void: #06070f;
+  --color-void-2: #0a0c1a;
+  --color-nebula: #1a1640;
+  --color-aurora: #103a52;
+
+  /* glass system */
+  --color-glass: rgba(255, 255, 255, 0.08);
+  --color-glass-strong: rgba(255, 255, 255, 0.14);
+  --color-glass-border: rgba(255, 255, 255, 0.18);
+
+  /* system accents (VisionOS-style vibrant active states) */
+  --color-system-blue: #2e8bff;
+  --color-system-cyan: #5ad1ff;
+  --color-system-violet: #9d7bff;
+  --color-system-mint: #57f2c8;
+
+  /* text */
+  --color-ink: #f6f8ff;
+  --color-ink-dim: #b6c0dc;
+  --color-ink-faint: #7d88a8;
+
+  /* radii — generous, floating-window feel */
+  --radius-window: 28px;
+  --radius-pill: 999px;
+
+  /* shadcn token bridge (used by copied ui/* components) */
+  --color-background: var(--color-void);
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-system-blue);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-glass-strong);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-glass);
+  --color-muted-foreground: var(--color-ink-faint);
+  --color-accent: var(--color-glass-strong);
+  --color-accent-foreground: var(--color-ink);
+  --color-card: var(--color-glass);
+  --color-card-foreground: var(--color-ink);
+  --color-border: var(--color-glass-border);
+  --color-input: var(--color-glass-border);
+  --color-ring: var(--color-system-cyan);
+  --color-destructive: #ff5a5f;
+
+  --animate-accordion-down: accordion-down 0.3s ease-out;
+  --animate-accordion-up: accordion-up 0.3s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -22px, 0); }
+}
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  70% { transform: scale(1.5); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* The living space behind every glass panel: nebula gradients + starfield */
+.space-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(46, 139, 255, 0.22), transparent 42%),
+    radial-gradient(circle at 82% 12%, rgba(157, 123, 255, 0.20), transparent 46%),
+    radial-gradient(circle at 70% 82%, rgba(87, 242, 200, 0.14), transparent 44%),
+    radial-gradient(circle at 30% 88%, rgba(16, 58, 82, 0.40), transparent 50%),
+    linear-gradient(180deg, var(--color-void) 0%, var(--color-void-2) 55%, var(--color-void) 100%);
+}
+
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 120px 80px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 220px 140px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 320px 60px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 80px 200px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 280px 240px, rgba(255, 255, 255, 0.6), transparent);
+  background-size: 360px 280px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* GLASS — the core VisionOS surface */
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.glass-strong {
+  background: var(--color-glass-strong);
+  backdrop-filter: blur(48px) saturate(190%);
+  -webkit-backdrop-filter: blur(48px) saturate(190%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow:
+    0 16px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+}
+
+/* Specular sheen that runs across the top of a window like real VisionOS glass */
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.10) 38%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.10) 62%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  background-position: -120% 0;
+  pointer-events: none;
+}
+.glass-sheen:hover::before {
+  animation: shimmer 1.4s ease;
+}
+
+/* gaze-hover: floating windows scale gently on focus */
+.gaze {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+.gaze:hover {
+  transform: scale(1.02) translateZ(0);
+  border-color: rgba(90, 209, 255, 0.45);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(90, 209, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.float {
+  animation: drift 9s ease-in-out infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(110deg, #ffffff 0%, var(--color-system-cyan) 45%, var(--color-system-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* vibrant active pill / button glow */
+.glow-blue {
+  box-shadow:
+    0 8px 30px rgba(46, 139, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(90, 209, 255, 0.5), transparent);
+}
+
+::selection {
+  background: rgba(46, 139, 255, 0.4);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-void); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-glass-strong);
+  border-radius: 999px;
+  border: 2px solid var(--color-void);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

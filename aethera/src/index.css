@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/*
+ * AETHERA — Parallax Storytelling.
+ * Style direction (ui-ux-pro-max "Parallax Storytelling"):
+ *   scroll-driven narrative, layered backgrounds (3-5 depth layers),
+ *   fixed/sticky chapters, cinematic transitions, progressive disclosure,
+ *   full-screen chapters, perspective depth, section-specific palettes that
+ *   BUILD INTENSITY chapter by chapter.
+ * Base palette honours the spec (editorial white/black/gray + Instrument Serif
+ * display, Inter body) — the parallax style then layers cinematic depth, a warm
+ * "eternal" amber accent, and per-chapter colour shifts on top.
+ */
+:root {
+  --radius: 1.25rem;
+
+  /* Chapter 0 — the silence (editorial light, per spec) */
+  --background: #f6f4ef; /* warm paper, slightly off-white */
+  --foreground: #0b0a08; /* near-black ink */
+
+  --card: #ffffff;
+  --card-foreground: #0b0a08;
+  --popover: #ffffff;
+  --popover-foreground: #0b0a08;
+
+  --primary: #0b0a08; /* ink — editorial buttons */
+  --primary-foreground: #f6f4ef;
+  --secondary: #ece8df;
+  --secondary-foreground: #2a2620;
+  --muted: #ece8df;
+  --muted-foreground: #6f6f6f; /* spec gray */
+  --accent: #b8743a; /* warm amber-bronze — the "eternal" thread */
+  --accent-foreground: #ffffff;
+
+  --destructive: #b91c1c;
+  --border: #ddd7cb;
+  --input: #d6cfc0;
+  --ring: #b8743a;
+
+  /* parallax depth + chapter colours */
+  --depth-far: #efe9dd;
+  --depth-mid: #e3dbcb;
+  --depth-near: #d2c6af;
+
+  /* chapter palettes — building intensity */
+  --chap-1: #f6f4ef; /* paper */
+  --chap-2: #161310; /* deep umber dusk */
+  --chap-3: #2c1810; /* burnt amber night */
+  --chap-4: #0a0807; /* the eternal — darkest */
+
+  --parallax-bg: 0.3;
+  --parallax-mid: 0.6;
+  --parallax-fg: 1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-depth-far: var(--depth-far);
+  --color-depth-mid: var(--depth-mid);
+  --color-depth-near: var(--depth-near);
+  --color-chap-2: var(--chap-2);
+  --color-chap-3: var(--chap-3);
+  --color-chap-4: var(--chap-4);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+  --animate-fade-rise: fade-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+/* spec hero entrance */
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    /* parallax perspective root — the signature technique */
+    background-color: var(--color-background);
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer utilities {
+  /* ===== PARALLAX SCROLLPORT — the core technique =====
+   * A single scroll container with a CSS 3D perspective. Layers are pushed
+   * back in Z and scaled up, so they scroll *slower* than foreground content,
+   * producing true GPU-composited depth parallax with zero JS jank. */
+  .parallax-root {
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    perspective: 8px;
+    perspective-origin: 0 0;
+    scroll-behavior: smooth;
+  }
+  .parallax-layer {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+  }
+  /* far layer: pushed back -> moves slowest */
+  .depth-back {
+    transform: translateZ(-12px) scale(2.5);
+    z-index: 0;
+  }
+  /* mid layer */
+  .depth-mid {
+    transform: translateZ(-6px) scale(1.75);
+    z-index: 1;
+  }
+  /* base (content) layer */
+  .depth-base {
+    transform: translateZ(0);
+    z-index: 2;
+  }
+
+  .animate-fade-rise {
+    animation: var(--animate-fade-rise);
+  }
+  .animate-fade-rise-delay {
+    animation: fade-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+  .animate-fade-rise-delay-2 {
+    animation: fade-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+
+  .tracking-display {
+    letter-spacing: -0.03em;
+  }
+
+  /* film-grain veneer for cinematic chapters */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .animate-scroll {
+    animation: scroll 36s linear infinite;
+  }
+  .vignette {
+    box-shadow: inset 0 0 220px 60px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* slow drifting clouds/orbs for hero depth */
+@keyframes drift-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4%, -3%, 0); }
+}
+@keyframes drift-rev {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-5%, 4%, 0); }
+}
+.animate-drift { animation: drift-slow 26s ease-in-out infinite; }
+.animate-drift-rev { animation: drift-rev 32s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .parallax-root {
+    perspective: none;
+    scroll-behavior: auto;
+  }
+  /* flatten all depth layers so reduced-motion users get a static stack */
+  .depth-back, .depth-mid, .depth-base {
+    transform: none !important;
+    position: relative;
+    inset: auto;
+  }
+  .animate-scroll,
+  .animate-drift,
+  .animate-drift-rev { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   TASKLY — NEUMORPHISM (Soft UI)
+   One muted surface. Two light sources baked into every shadow:
+   a light highlight from the top-left, a soft dark shadow to the bottom-right.
+   Extruded (convex) = resting. Pressed/inputs = inset (concave). No hard borders.
+   ========================================================================= */
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* The single clay surface + its tonal siblings */
+  --color-clay: #e4ebf2;          /* base surface (everything sits on this) */
+  --color-clay-50: #eef3f8;       /* lighter raised tint */
+  --color-clay-100: #e4ebf2;
+  --color-clay-200: #d8e0e9;      /* sunken inset fill */
+  --color-clay-300: #cad4df;      /* deeper sunken */
+
+  /* Text — kept above 4.5:1 on the clay for legibility */
+  --color-ink: #2a3340;           /* primary text */
+  --color-ink-soft: #5a6675;      /* secondary text */
+  --color-ink-faint: #8a95a4;     /* tertiary / captions */
+
+  /* Accent — soft UI violet, with a calmer mint for secondary signals */
+  --color-accent: #6c63ff;
+  --color-accent-deep: #5249e0;
+  --color-accent-soft: #8f88ff;
+  --color-mint: #2bb6a3;
+  --color-amber: #ff9f43;
+
+  /* Shadow tokens (the entire identity lives here) */
+  --nm-light: #ffffff;
+  --nm-dark: #a9b5c6;
+
+  --radius-card: 28px;
+  --radius-btn: 18px;
+}
+
+@layer base {
+  * {
+    border-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-clay);
+    /* faint radial sheen so the single surface never reads as flat grey */
+    background-image:
+      radial-gradient(1200px 700px at 12% -8%, #f1f6fb 0%, transparent 55%),
+      radial-gradient(1000px 600px at 110% 8%, #eaf0f7 0%, transparent 50%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  /* Visible focus ring tuned to the soft surface */
+  :where(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px var(--color-clay),
+      0 0 0 6px color-mix(in srgb, var(--color-accent) 60%, transparent);
+    border-radius: 14px;
+  }
+}
+
+@layer components {
+  /* ---- Extruded / convex (resting state of cards, chips, raised UI) ---- */
+  .nm-raised {
+    background: linear-gradient(145deg, #edf3f9, #d6dee8);
+    box-shadow:
+      -8px -8px 18px var(--nm-light),
+      8px 8px 20px var(--nm-dark);
+  }
+  .nm-raised-sm {
+    background: linear-gradient(145deg, #edf3f9, #d8e0ea);
+    box-shadow:
+      -5px -5px 12px var(--nm-light),
+      5px 5px 14px var(--nm-dark);
+  }
+  .nm-raised-lg {
+    background: linear-gradient(145deg, #eef4fa, #d3dbe6);
+    box-shadow:
+      -12px -12px 28px var(--nm-light),
+      14px 14px 34px var(--nm-dark);
+  }
+
+  /* ---- Inset / concave (inputs, wells, pressed, selected) ---- */
+  .nm-inset {
+    background: linear-gradient(145deg, #d6dee8, #edf3f9);
+    box-shadow:
+      inset -6px -6px 12px var(--nm-light),
+      inset 6px 6px 14px var(--nm-dark);
+  }
+  .nm-inset-sm {
+    background: var(--color-clay-200);
+    box-shadow:
+      inset -4px -4px 8px var(--nm-light),
+      inset 4px 4px 9px var(--nm-dark);
+  }
+
+  /* Pressable: convex at rest, sinks to concave on active. */
+  .nm-press {
+    background: linear-gradient(145deg, #edf3f9, #d8e0ea);
+    box-shadow:
+      -6px -6px 14px var(--nm-light),
+      6px 6px 16px var(--nm-dark);
+    transition:
+      box-shadow 180ms ease,
+      transform 180ms ease,
+      background 180ms ease;
+  }
+  .nm-press:hover {
+    box-shadow:
+      -8px -8px 18px var(--nm-light),
+      8px 8px 20px var(--nm-dark);
+  }
+  .nm-press:active {
+    transform: scale(0.985);
+    background: linear-gradient(145deg, #d8e0ea, #edf3f9);
+    box-shadow:
+      inset -5px -5px 10px var(--nm-light),
+      inset 5px 5px 12px var(--nm-dark);
+  }
+
+  /* Accent CTA — extruded but tinted, keeps the soft double shadow */
+  .nm-accent {
+    background: linear-gradient(145deg, #7b73ff, #5b52f0);
+    color: #fff;
+    box-shadow:
+      -6px -6px 14px var(--nm-light),
+      6px 6px 18px color-mix(in srgb, var(--color-accent) 45%, var(--nm-dark)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: box-shadow 180ms ease, transform 180ms ease;
+  }
+  .nm-accent:hover {
+    box-shadow:
+      -8px -8px 18px var(--nm-light),
+      8px 8px 22px color-mix(in srgb, var(--color-accent) 55%, var(--nm-dark)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
+  }
+  .nm-accent:active {
+    transform: scale(0.985);
+    box-shadow:
+      inset -4px -4px 10px rgba(255, 255, 255, 0.18),
+      inset 4px 4px 12px rgba(43, 36, 140, 0.5);
+  }
+
+  /* small circular icon disc */
+  .nm-disc {
+    background: linear-gradient(145deg, #edf3f9, #d8e0ea);
+    box-shadow:
+      -4px -4px 9px var(--nm-light),
+      4px 4px 10px var(--nm-dark);
+  }
+}
+
+/* Accordion (radix) animations */
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+.animate-accordion-down { animation: accordion-down 260ms ease-out; }
+.animate-accordion-up { animation: accordion-up 220ms ease-in; }
+
+/* soft floating loop for hero decoration */
+@keyframes nm-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.nm-float { animation: nm-float 6s ease-in-out infinite; }
+
+@keyframes nm-float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+}
+.nm-float-slow { animation: nm-float-slow 9s ease-in-out infinite; }
+
+/* progress ring sweep */
+@keyframes nm-sweep {
+  to { stroke-dashoffset: var(--nm-ring-target); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

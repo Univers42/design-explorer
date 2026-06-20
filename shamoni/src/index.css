@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   SHAMONI — PIXEL ART design system
+   8-bit / 16-bit arcade. Limited NES-ish palette, crisp pixel
+   grid, hard stepped shadows, scanlines, no anti-aliasing.
+   ============================================================ */
+
+@theme {
+  /* limited retro palette ---------------------------------- */
+  --color-void: #0b0420;        /* deep arcade-cabinet purple-black */
+  --color-night: #160a35;       /* panel surface */
+  --color-dusk: #241252;        /* raised surface */
+  --color-grid: #3a1d7a;        /* pixel grid lines */
+
+  --color-ink: #08030f;         /* pure pixel black (borders/shadows) */
+  --color-paper: #fdf6e3;       /* off-white pixel paper */
+
+  --color-magenta: #ff2e88;     /* hot pink primary */
+  --color-cyan: #29e7ff;        /* arcade cyan */
+  --color-lime: #b6ff3b;        /* score green */
+  --color-gold: #ffd23f;        /* coin gold */
+  --color-violet: #9b5cff;      /* secondary */
+  --color-blood: #ff3b3b;       /* destructive / lives */
+
+  --font-pixel: "Press Start 2P", system-ui, monospace;
+  --font-terminal: "VT323", "Courier New", monospace;
+
+  --radius-none: 0px;
+
+  /* stepped easings — pixel art uses few frames, no smoothing */
+  --ease-step: steps(6, end);
+  --ease-step-fine: steps(10, end);
+
+  --animate-blink: blink 1s steps(1, end) infinite;
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-bob: bob 0.9s steps(4, end) infinite;
+  --animate-coin: coin 0.6s steps(8, end) infinite;
+  --animate-press-glow: pressglow 1.4s steps(2, end) infinite;
+  --animate-scan: scan 7s linear infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes coin {
+  0%   { transform: rotateY(0deg)   scaleX(1); }
+  25%  { transform: rotateY(90deg)  scaleX(0.2); }
+  50%  { transform: rotateY(180deg) scaleX(1); }
+  75%  { transform: rotateY(270deg) scaleX(0.2); }
+  100% { transform: rotateY(360deg) scaleX(1); }
+}
+@keyframes pressglow {
+  0%   { color: var(--color-gold); }
+  100% { color: var(--color-paper); }
+}
+@keyframes scan {
+  from { background-position: 0 0; }
+  to   { background-position: 0 100%; }
+}
+
+/* ---------- base ---------- */
+* {
+  border-color: var(--color-ink);
+  /* keep every pixel crisp */
+  image-rendering: pixelated;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-terminal);
+  font-size: 20px;
+  line-height: 1.35;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+  /* a faint pixel grid woven into the whole page */
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
+  background-position: -1px -1px;
+}
+
+img { image-rendering: pixelated; }
+
+::selection {
+  background: var(--color-magenta);
+  color: var(--color-ink);
+}
+
+/* scanline + CRT vignette overlay on top of everything */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0) 0px,
+      rgba(0,0,0,0) 2px,
+      rgba(0,0,0,0.16) 3px,
+      rgba(0,0,0,0.16) 4px
+    );
+  mix-blend-mode: multiply;
+}
+.crt-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+}
+
+/* ---------- pixel utilities ---------- */
+
+/* hard stepped drop-shadow (the signature "pixel border") */
+.pix-shadow      { box-shadow: 6px 6px 0 0 var(--color-ink); }
+.pix-shadow-lg   { box-shadow: 10px 10px 0 0 var(--color-ink); }
+.pix-shadow-cyan { box-shadow: 6px 6px 0 0 var(--color-cyan); }
+.pix-shadow-mag  { box-shadow: 6px 6px 0 0 var(--color-magenta); }
+
+.pix-border  { border: 4px solid var(--color-ink); border-radius: 0 !important; }
+.pix-border-thick { border: 6px solid var(--color-ink); border-radius: 0 !important; }
+
+/* notched pixel-card corners via clip-path */
+.pix-notch {
+  clip-path: polygon(
+    0 8px, 8px 8px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+/* text in the chunky pixel face */
+.font-pixel { font-family: var(--font-pixel); }
+.font-terminal { font-family: var(--font-terminal); }
+
+/* layered pixel text-shadow for headings */
+.pix-text-shadow {
+  text-shadow:
+    4px 4px 0 var(--color-ink);
+}
+.pix-text-shadow-mag {
+  text-shadow:
+    3px 3px 0 var(--color-magenta),
+    6px 6px 0 var(--color-ink);
+}
+.pix-text-shadow-cyan {
+  text-shadow:
+    3px 3px 0 var(--color-cyan),
+    6px 6px 0 var(--color-ink);
+}
+
+.blink { animation: var(--animate-blink); }
+
+/* pixel push-button interaction (offset on press) */
+.pix-btn {
+  position: relative;
+  transition: none;
+}
+.pix-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 0 var(--color-ink) !important;
+}
+
+/* focus ring as a chunky pixel outline */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 4px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* hide native scrollbar smoothing artifacts */
+.no-aa { -webkit-font-smoothing: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/*
+ * Flowmotion — STYLE: "Motion-Driven".
+ * Animation-heavy, high-contrast, dynamic gradients, GPU-accelerated transforms.
+ * Palette: near-black canvas #07060d + electric indigo #6d5efc, cyan #2de2ff,
+ * magenta #ff4 d, lime accent. Display = Space Grotesk, body = Inter.
+ * Everything moves: entrance reveals, marquees, parallax, gradient shift,
+ * magnetic hover, glow pulses — all behind prefers-reduced-motion.
+ */
+:root {
+  --radius: 1.1rem;
+
+  --background: #07060d;
+  --foreground: #f4f3ff;
+
+  --card: #100e1c;
+  --card-foreground: #f4f3ff;
+  --popover: #0c0a16;
+  --popover-foreground: #f4f3ff;
+
+  --primary: #6d5efc;
+  --primary-foreground: #ffffff;
+  --secondary: #161327;
+  --secondary-foreground: #f4f3ff;
+  --muted: #161327;
+  --muted-foreground: #a39fc4;
+  --accent: #1a1630;
+  --accent-foreground: #ffffff;
+
+  --destructive: #ff4d6d;
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: #2de2ff;
+
+  --violet: #6d5efc;
+  --cyan: #2de2ff;
+  --magenta: #ff4d8d;
+  --lime: #b8ff3c;
+  --amber: #ffb020;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
+  --color-lime: var(--lime);
+  --color-amber: var(--amber);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+
+  --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-accordion-up: accordion-up 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-rev: marquee-rev 46s linear infinite;
+  --animate-gradient: gradient-shift 9s ease infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-pulse-glow: pulse-glow 3.6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+}
+
+/* ---------- keyframes (the "motion" of Motion-Driven) ---------- */
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(16vw, 12vh, 0) scale(1.25); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to { transform: translate3d(-14vw, -10vh, 0) scale(1); }
+}
+@keyframes drift-c {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(10vw, -14vh, 0) scale(1.18); }
+}
+@keyframes ticker-dash {
+  to { stroke-dashoffset: -36; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--cyan);
+    color: #07060d;
+  }
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  /* Dynamic, shifting gradient text — the signature display treatment */
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #fff 0%,
+      var(--cyan) 30%,
+      var(--violet) 60%,
+      var(--magenta) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-gradient);
+  }
+  .text-gradient-static {
+    background-image: linear-gradient(100deg, var(--cyan), var(--violet) 55%, var(--magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Animated gradient border / surfaces */
+  .grad-border {
+    position: relative;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(120deg, var(--cyan), var(--violet), var(--magenta)) border-box;
+    border: 1px solid transparent;
+  }
+  .grad-fill {
+    background-image: linear-gradient(120deg, var(--cyan), var(--violet) 50%, var(--magenta));
+    background-size: 180% 100%;
+    animation: var(--animate-gradient);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Parallax/aurora blobs that drift behind content */
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    will-change: transform;
+    pointer-events: none;
+  }
+  .blob-violet { background: radial-gradient(circle, rgba(109, 94, 252, 0.6), transparent 62%); }
+  .blob-cyan { background: radial-gradient(circle, rgba(45, 226, 255, 0.5), transparent 62%); }
+  .blob-magenta { background: radial-gradient(circle, rgba(255, 77, 141, 0.5), transparent 62%); }
+  .drift-a { animation: drift-a 26s ease-in-out infinite alternate; }
+  .drift-b { animation: drift-b 32s ease-in-out infinite alternate; }
+  .drift-c { animation: drift-c 30s ease-in-out infinite alternate; }
+
+  /* Grid overlay */
+  .grid-fade {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 78%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 78%);
+  }
+
+  /* Magnetic / lift hover for cards & buttons */
+  .lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease;
+    will-change: transform;
+  }
+  .lift:hover {
+    transform: translateY(-6px);
+  }
+
+  /* Shimmer sweep line for marquee separators */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.5),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .marquee-track { animation: var(--animate-marquee); }
+  .marquee-track-rev { animation: var(--animate-marquee-rev); }
+
+  /* Scroll reveal — toggled by IntersectionObserver via .is-in */
+  .reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .glow-violet { box-shadow: 0 0 0 1px rgba(109, 94, 252, 0.35), 0 24px 60px -24px rgba(109, 94, 252, 0.7); }
+  .glow-cyan { box-shadow: 0 0 0 1px rgba(45, 226, 255, 0.3), 0 24px 60px -24px rgba(45, 226, 255, 0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

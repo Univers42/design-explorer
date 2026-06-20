@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Halo — USD stablecoin landing.
+ * STYLE: "Liquid Glass" — flowing translucent glass, morphing SVG blobs,
+ * iridescent (rainbow-spectrum) gradients, chromatic aberration, dynamic blur,
+ * smooth 400-600ms transitions. Light, premium fintech base.
+ * Palette: ice base #EAF0FF over #F5F5F5; iridescent accents
+ * violet #7C5CFF, cyan #34E0FF, mint #5BFFB8, rose #FF7AD9, ink #0A0E1A.
+ */
+:root {
+  --radius: 1.5rem;
+
+  --background: #f5f5f5;
+  --foreground: #0a0e1a;
+
+  --card: rgba(255, 255, 255, 0.55);
+  --card-foreground: #0a0e1a;
+  --popover: rgba(255, 255, 255, 0.8);
+  --popover-foreground: #0a0e1a;
+
+  --primary: #0a0e1a;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.6);
+  --secondary-foreground: #0a0e1a;
+  --muted: rgba(255, 255, 255, 0.5);
+  --muted-foreground: #5b6478;
+  --accent: #7c5cff;
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.6);
+  --input: rgba(255, 255, 255, 0.55);
+  --ring: #7c5cff;
+
+  /* Iridescent spectrum tokens */
+  --iris-violet: #7c5cff;
+  --iris-cyan: #34e0ff;
+  --iris-mint: #5bffb8;
+  --iris-rose: #ff7ad9;
+  --iris-amber: #ffd36e;
+
+  --glass-blur: 18px;
+  --morph-duration: 520ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-iris-violet: var(--iris-violet);
+  --color-iris-cyan: var(--iris-cyan);
+  --color-iris-mint: var(--iris-mint);
+  --color-iris-rose: var(--iris-rose);
+  --color-iris-amber: var(--iris-amber);
+
+  --radius-sm: calc(var(--radius) - 12px);
+  --radius-md: calc(var(--radius) - 8px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: accordion-up 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* Static iridescent wash baked under the page (Liquid Glass base) */
+    background-color: #eef2ff;
+    background-image:
+      radial-gradient(60rem 60rem at 8% -10%, rgba(124, 92, 255, 0.22), transparent 60%),
+      radial-gradient(55rem 55rem at 105% 5%, rgba(52, 224, 255, 0.2), transparent 60%),
+      radial-gradient(50rem 50rem at 50% 120%, rgba(255, 122, 217, 0.18), transparent 60%),
+      linear-gradient(180deg, #eaf0ff 0%, #f5f5f5 55%, #eef3ff 100%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgba(124, 92, 255, 0.25);
+  }
+}
+
+@layer utilities {
+  /* ---- Core liquid glass surfaces ---- */
+  .glass {
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 8px 32px rgba(20, 24, 60, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 0 rgba(124, 92, 255, 0.06);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 12px 44px rgba(20, 24, 60, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+  /* Iridescent rim that shifts hue — the signature edge highlight */
+  .glass-iris {
+    position: relative;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background-clip: padding-box;
+    box-shadow:
+      0 10px 40px rgba(20, 24, 60, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .glass-iris::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      130deg,
+      var(--iris-rose),
+      var(--iris-violet),
+      var(--iris-cyan),
+      var(--iris-mint),
+      var(--iris-amber)
+    );
+    background-size: 300% 300%;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.85;
+    animation: iris-shift 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes iris-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Iridescent text — rainbow clip that flows */
+  .text-iris {
+    background-image: linear-gradient(
+      100deg,
+      var(--iris-violet) 0%,
+      var(--iris-cyan) 35%,
+      var(--iris-rose) 70%,
+      var(--iris-violet) 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: iris-text 9s linear infinite;
+  }
+  @keyframes iris-text {
+    to {
+      background-position: 220% center;
+    }
+  }
+
+  /* Chromatic aberration on headline — RGB split shadows */
+  .chromatic {
+    text-shadow:
+      -0.018em 0 0 rgba(255, 80, 200, 0.5),
+      0.018em 0 0 rgba(40, 220, 255, 0.5);
+  }
+
+  /* Pill button with liquid sheen */
+  .liquid-btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform var(--morph-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow var(--morph-duration) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .liquid-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .liquid-btn:hover::after {
+    transform: translateX(120%);
+  }
+  .liquid-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Morphing liquid blobs in the page background */
+  .blob {
+    position: absolute;
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    filter: blur(42px);
+    opacity: 0.55;
+    mix-blend-mode: screen;
+    will-change: transform, border-radius;
+  }
+  .blob-1 {
+    background: radial-gradient(circle at 30% 30%, var(--iris-violet), transparent 70%);
+    animation: morph-1 14s ease-in-out infinite;
+  }
+  .blob-2 {
+    background: radial-gradient(circle at 60% 40%, var(--iris-cyan), transparent 70%);
+    animation: morph-2 18s ease-in-out infinite;
+  }
+  .blob-3 {
+    background: radial-gradient(circle at 50% 50%, var(--iris-rose), transparent 70%);
+    animation: morph-3 16s ease-in-out infinite;
+  }
+  @keyframes morph-1 {
+    0%,
+    100% {
+      border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    50% {
+      border-radius: 66% 34% 38% 62% / 55% 63% 37% 45%;
+      transform: translate(6%, 8%) scale(1.12) rotate(18deg);
+    }
+  }
+  @keyframes morph-2 {
+    0%,
+    100% {
+      border-radius: 58% 42% 33% 67% / 63% 39% 61% 37%;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    50% {
+      border-radius: 38% 62% 56% 44% / 36% 58% 42% 64%;
+      transform: translate(-7%, 5%) scale(1.18) rotate(-22deg);
+    }
+  }
+  @keyframes morph-3 {
+    0%,
+    100% {
+      border-radius: 50% 50% 47% 53% / 52% 48% 52% 48%;
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      border-radius: 63% 37% 58% 42% / 44% 62% 38% 56%;
+      transform: translate(5%, -6%) scale(1.1);
+    }
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

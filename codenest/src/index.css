@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CodeNest — NEUBRUTALISM design system
+   Hard black borders, hard offset shadows (no blur), sharp
+   corners, high-saturation pop colors, bold/mono typography.
+   ============================================================ */
+
+@theme {
+  /* ---- Pop palette (high saturation, flat) ---- */
+  --color-ink: #0a0a0a;          /* near-black borders + text */
+  --color-paper: #fffdf5;        /* warm off-white surface */
+  --color-canvas: #f4f1e6;       /* page background */
+  --color-yellow: #ffe600;       /* signal yellow */
+  --color-pink: #ff5ea1;         /* hot pink */
+  --color-cyan: #4dd6ff;         /* electric cyan */
+  --color-lime: #b6f400;         /* acid lime */
+  --color-violet: #9b5cff;       /* punch violet */
+  --color-orange: #ff7a00;       /* sunburst orange */
+
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+
+  /* shadcn-token bridges so copied UI primitives stay sane */
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-paper);
+  --color-secondary: var(--color-yellow);
+  --color-secondary-foreground: var(--color-ink);
+  --color-accent: var(--color-cyan);
+  --color-accent-foreground: var(--color-ink);
+  --color-muted: var(--color-canvas);
+  --color-muted-foreground: #3b3b3b;
+  --color-card: var(--color-paper);
+  --color-card-foreground: var(--color-ink);
+  --color-border: var(--color-ink);
+  --color-input: var(--color-ink);
+  --color-ring: var(--color-ink);
+  --color-destructive: #ff3b30;
+
+  /* ---- Brutalist tokens ---- */
+  --border-width: 3px;
+  --shadow-offset: 6px;
+
+  /* fonts */
+  --font-display: "Archivo", "Space Grotesk", system-ui, sans-serif;
+  --font-grotesk: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* sharp corners */
+  --radius: 0px;
+
+  /* hard offset shadows (no blur) */
+  --shadow-brutal: 6px 6px 0 0 var(--color-ink);
+  --shadow-brutal-sm: 4px 4px 0 0 var(--color-ink);
+  --shadow-brutal-lg: 10px 10px 0 0 var(--color-ink);
+  --shadow-brutal-xl: 14px 14px 0 0 var(--color-ink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-grotesk);
+    -webkit-font-smoothing: antialiased;
+    /* dotted-grid "paper" so empty space still reads brutalist */
+    background-image: radial-gradient(var(--color-ink) 1.1px, transparent 1.1px);
+    background-size: 26px 26px;
+    background-position: -13px -13px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  /* visible, brutal focus ring */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+}
+
+@layer components {
+  /* Hard-edged card: black border + offset shadow, sharp corners */
+  .nb-card {
+    background: var(--color-paper);
+    border: var(--border-width) solid var(--color-ink);
+    border-radius: 0;
+    box-shadow: var(--shadow-brutal);
+  }
+
+  /* Interactive press: shove the block into its own shadow */
+  .nb-press {
+    transition: transform 110ms ease, box-shadow 110ms ease;
+  }
+  .nb-press:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+  .nb-press:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+  }
+
+  /* Section eyebrow tag */
+  .nb-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: var(--border-width) solid var(--color-ink);
+    background: var(--color-yellow);
+    padding: 0.3rem 0.7rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-brutal-sm);
+  }
+
+  /* Sticker rotation helpers */
+  .nb-rot-1 { transform: rotate(-2deg); }
+  .nb-rot-2 { transform: rotate(2deg); }
+  .nb-rot-3 { transform: rotate(-1deg); }
+}
+
+/* Marquee for the "stack" strip */
+@keyframes nb-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.nb-marquee {
+  animation: nb-marquee 22s linear infinite;
+}
+
+/* gentle wobble on hero stickers */
+@keyframes nb-wobble {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.nb-wobble {
+  animation: nb-wobble 4.5s ease-in-out infinite;
+}
+
+@keyframes nb-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.nb-cursor {
+  animation: nb-blink 1s step-end infinite;
+}
+
+/* accordion radix animations */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.22s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.22s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .nb-marquee { animation: none; }
+}

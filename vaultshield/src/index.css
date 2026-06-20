@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VaultShield — "Dark Mode (OLED)" design system
+   True black (#000000) canvas, near-black elevated surfaces,
+   minimal-glow neon accents, AAA-contrast text, hairline borders.
+   ============================================================ */
+
+@theme {
+  --color-oled-black: #000000;       /* the canvas — pure OLED off-pixel */
+  --color-oled-900: #050505;
+  --color-oled-800: #0a0a0a;         /* base surface */
+  --color-oled-700: #121212;         /* elevated card */
+  --color-oled-600: #1a1a1a;
+  --color-oled-line: #1f1f22;        /* hairline border */
+
+  --color-ink: #ffffff;              /* primary text — 21:1 on black */
+  --color-ink-soft: #e6e6e8;
+  --color-ink-mute: #8a8a92;         /* 7:1+ muted */
+  --color-ink-faint: #5a5a62;
+
+  --color-neon-green: #2bff88;       /* security / success */
+  --color-neon-cyan: #3df0ff;        /* trust / info */
+  --color-neon-violet: #9d6bff;      /* brand accent */
+  --color-neon-gold: #ffd166;        /* premium */
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 14px;
+
+  --shadow-oled: 0 0 0 1px #1f1f22, 0 24px 60px -28px rgba(0, 0, 0, 0.9);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--color-oled-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #000000;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* faint radial vignette so the true-black never looks flat */
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(157, 107, 255, 0.10), transparent 55%),
+      radial-gradient(80% 60% at 100% 0%, rgba(61, 240, 255, 0.06), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-neon-green);
+    color: #001b0d;
+  }
+
+  /* visible focus rings for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-neon-cyan);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  /* OLED-friendly neon scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f1f22;
+    border-radius: 99px;
+    border: 2px solid #000;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2bff88;
+  }
+}
+
+@layer utilities {
+  /* minimal-glow text — the signature OLED accent, used sparingly */
+  .glow-green {
+    text-shadow: 0 0 12px rgba(43, 255, 136, 0.55);
+  }
+  .glow-cyan {
+    text-shadow: 0 0 12px rgba(61, 240, 255, 0.55);
+  }
+  .glow-violet {
+    text-shadow: 0 0 14px rgba(157, 107, 255, 0.5);
+  }
+
+  /* soft neon halo behind primary CTAs */
+  .halo-green {
+    box-shadow: 0 0 0 1px rgba(43, 255, 136, 0.4),
+      0 0 28px -4px rgba(43, 255, 136, 0.55),
+      0 18px 40px -22px rgba(43, 255, 136, 0.6);
+  }
+
+  .surface {
+    background: var(--color-oled-800);
+    border: 1px solid var(--color-oled-line);
+  }
+  .surface-elevated {
+    background: linear-gradient(180deg, #121212 0%, #0a0a0a 100%);
+    border: 1px solid var(--color-oled-line);
+  }
+
+  /* hairline gradient border accent on top edge of cards */
+  .edge-top::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(43, 255, 136, 0.7),
+      rgba(61, 240, 255, 0.5),
+      transparent
+    );
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "ss01", "zero";
+  }
+
+  /* slow ambient pulse for status dots / blobs */
+  @keyframes oled-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  .pulse {
+    animation: oled-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes oled-drift {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(20px, -28px, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+  .drift {
+    animation: oled-drift 16s ease-in-out infinite;
+  }
+
+  /* scrolling marquee for the credentials ticker */
+  @keyframes oled-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee {
+    animation: oled-marquee 28s linear infinite;
+  }
+
+  /* grid texture overlay — crisp 1px lines on true black */
+  .grid-oled {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* radix accordion height animation */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.25s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.25s ease-out;
+}

@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/*
+ * Convix — "Feature-Rich Showcase" style.
+ * Light surfaces, vibrant feature-icon accents, 3-4 col feature grids,
+ * benefit cards with hover-lift (translateY -4px), alternating section bg,
+ * comparison table, interactive feature toggles. Brand = Convix orange #ef4d23
+ * (from spec) on warm light greys. Inter UI + Instrument Serif display accent.
+ */
+:root {
+  --radius: 0.75rem; /* --card-radius: 12px */
+
+  --background: #ededed; /* spec outer frame */
+  --surface: #f5f2ee; /* warm panel */
+  --foreground: #0b0f1a; /* spec ink */
+
+  --card: #ffffff;
+  --card-foreground: #0b0f1a;
+  --popover: #ffffff;
+  --popover-foreground: #0b0f1a;
+
+  --primary: #ef4d23; /* Convix orange (spec) */
+  --primary-foreground: #ffffff;
+  --secondary: #fff1ec;
+  --secondary-foreground: #7a2410;
+  --muted: #f2f0ec;
+  --muted-foreground: #5b5e66;
+  --accent: #fff1ec;
+  --accent-foreground: #7a2410;
+
+  --ink: #0b0f1a; /* dark CTA pill */
+
+  /* vibrant feature-card accents (one per card, Feature-Rich Showcase) */
+  --feat-orange: #ef4d23;
+  --feat-blue: #2f6bff;
+  --feat-violet: #7c3aed;
+  --feat-emerald: #0fae6e;
+  --feat-amber: #f59e0b;
+  --feat-pink: #ec4899;
+
+  --destructive: #dc2626;
+  --border: #e4e1db;
+  --input: #d9d6cf;
+  --ring: #ef4d23;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ink: var(--ink);
+  --color-feat-orange: var(--feat-orange);
+  --color-feat-blue: var(--feat-blue);
+  --color-feat-violet: var(--feat-violet);
+  --color-feat-emerald: var(--feat-emerald);
+  --color-feat-amber: var(--feat-amber);
+  --color-feat-pink: var(--feat-pink);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .font-serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Feature-Rich Showcase signature: card hover-lift (--hover-transform). */
+  .feature-card {
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 18px 40px -18px rgba(11, 15, 26, 0.22),
+      0 2px 6px -2px rgba(11, 15, 26, 0.08);
+  }
+
+  .lift-sm {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lift-sm:hover {
+    transform: translateY(-2px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .feature-card:hover,
+  .lift-sm:hover {
+    transform: none;
+  }
+}

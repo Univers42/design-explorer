@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+/* ============================================================
+   securify — "Tactile Digital / Deformable UI"
+   Jelly/squishy surfaces, chrome + clay materials, press
+   deformation, spring bounce-back, glossy highlights, inset
+   press shadows. Hero stays pure black/white per spec; the
+   tactile material language drives every interactive surface.
+   ============================================================ */
+
+@theme {
+  --font-sans: "Readex Pro", system-ui, -apple-system, sans-serif;
+
+  /* Tactile material palette */
+  --color-ink: #0a0a0a;
+  --color-charcoal: #141414;
+  --color-surface: #1a1a1a;
+  --color-chrome: #c0c0c0;
+  --color-jelly-pink: #ff9ecd;
+  --color-jelly-blue: #87ceeb;
+  --color-jelly-mint: #8ef0c8;
+
+  /* Spring / deformation tokens */
+  --press-scale: 0.94;
+  --bounce-duration: 420ms;
+  --depth-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+@layer base {
+  :root {
+    /* shadcn-ish tokens kept dark so copied ui/* components stay legible */
+    --background: 10 10 10;
+    --foreground: 255 255 255;
+    --border: 255 255 255 / 0.12;
+    --input: 255 255 255 / 0.14;
+    --ring: 135 206 235;
+    --primary: 255 255 255;
+    --primary-foreground: 10 10 10;
+    --muted-foreground: 255 255 255 / 0.6;
+    --destructive: 244 63 94;
+    --accent: 255 255 255 / 0.08;
+    --accent-foreground: 255 255 255;
+    --secondary: 255 255 255 / 0.08;
+    --secondary-foreground: 255 255 255;
+    --radius: 1.25rem;
+  }
+
+  * {
+    border-color: rgb(255 255 255 / 0.1);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: #000;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-transform: lowercase;
+  }
+
+  /* visible focus rings everywhere */
+  :focus-visible {
+    outline: 3px solid var(--color-jelly-blue);
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+  }
+
+  ::selection {
+    background: var(--color-jelly-pink);
+    color: #0a0a0a;
+  }
+}
+
+/* ---- hero typography ---- */
+.hero-title {
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+/* ============================================================
+   TACTILE MATERIAL SYSTEM
+   ============================================================ */
+
+/* Jelly / squishy interactive base — press deforms, bounces back */
+.tactile {
+  transition:
+    transform var(--bounce-duration) cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 240ms ease,
+    filter 180ms ease;
+  will-change: transform;
+}
+.tactile:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.06);
+}
+.tactile:active {
+  transform: scale(var(--press-scale));
+  filter: brightness(0.96);
+  transition-duration: 90ms;
+}
+
+/* Squish variant — non-uniform deformation on press, like jelly */
+.squish:active {
+  transform: scale(1.06, 0.86);
+  transition: transform 110ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Chrome material — polished metallic gradient + glossy top sheen */
+.chrome {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.55) 14%, rgba(192, 192, 192, 0.9) 50%, rgba(120, 120, 120, 0.95) 100%);
+  color: #0a0a0a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 14px 30px -10px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.chrome:active {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Clay material — soft puffy extruded surface with dual shadow */
+.clay {
+  background: var(--color-surface);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.5),
+    0 22px 44px -16px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.clay-press:active {
+  box-shadow:
+    inset 0 8px 18px rgba(0, 0, 0, 0.65),
+    inset 0 -2px 2px rgba(255, 255, 255, 0.08);
+}
+
+/* Jelly pill — translucent squishy chip with colored glow */
+.jelly {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.4),
+    0 10px 24px -10px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+/* Glossy top highlight overlay (use as ::before via util class below) */
+.gloss {
+  position: relative;
+  overflow: hidden;
+}
+.gloss::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ---- animations ---- */
+@keyframes float-blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(20px, -24px) scale(1.06);
+  }
+  66% {
+    transform: translate(-16px, 18px) scale(0.96);
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-2.5deg) scale(1.03, 0.97);
+  }
+  75% {
+    transform: rotate(2.5deg) scale(0.97, 1.03);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease;
+}
+
+.animate-float {
+  animation: float-blob 14s ease-in-out infinite;
+}
+.animate-wobble {
+  animation: wobble 5s ease-in-out infinite;
+}
+
+/* Chrome shimmer sweep across text */
+.chrome-text {
+  background: linear-gradient(
+    100deg,
+    #8a8a8a 0%,
+    #ffffff 20%,
+    #c0c0c0 40%,
+    #ffffff 55%,
+    #9a9a9a 80%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tactile:hover,
+  .tactile:active,
+  .squish:active {
+    transform: none;
+  }
+}

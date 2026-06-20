@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * NOVA Space Systems
+ * Style: "Storytelling-Driven" (ui-ux-pro-max).
+ * Brutally minimal monochrome aerospace base (pure black/white, radius 0,
+ * single typeface Space Grotesk) reframed as a cinematic, chapter-by-chapter
+ * narrative: progressive color reveal, scroll-triggered reveals, parallax
+ * star layers, a chapter progress rail, and a climax CTA.
+ */
+
+:root {
+  --radius: 0rem;
+
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --muted-foreground: 0 0% 65%;
+  --nav-border: 0 0% 35%;
+  --border: 0 0% 25%;
+
+  /* Story-progression accents — one per chapter, building intensity.
+     Kept desaturated so the monochrome aerospace mood survives. */
+  --story-ignition: 22 96% 56%;   /* chapter 1 — ember of first ignition */
+  --story-ascent: 199 89% 60%;    /* chapter 2 — climb into the blue */
+  --story-orbit: 258 84% 68%;     /* chapter 3 — the silence of orbit */
+  --story-deep: 168 70% 56%;      /* chapter 4 — deep-space mint */
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-nav-border: hsl(var(--nav-border));
+  --color-border: hsl(var(--border));
+
+  --color-story-ignition: hsl(var(--story-ignition));
+  --color-story-ascent: hsl(var(--story-ascent));
+  --color-story-orbit: hsl(var(--story-orbit));
+  --color-story-deep: hsl(var(--story-deep));
+
+  --radius-none: 0rem;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.24s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* No rounded corners — anywhere. Brutal aerospace base. */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  ::selection {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* --- Cinematic deep-space backdrop (CSS only; video fallback) --- */
+  .space-base {
+    background:
+      radial-gradient(140% 120% at 50% -10%, #0b0b12 0%, #050507 48%, #000 100%);
+  }
+
+  /* Parallax star layers — three depths, drifting at different speeds */
+  .star-layer {
+    position: absolute;
+    inset: -20%;
+    background-repeat: repeat;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .star-far {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.55), transparent),
+      radial-gradient(1px 1px at 120px 90px, rgba(255, 255, 255, 0.4), transparent),
+      radial-gradient(1px 1px at 70px 160px, rgba(255, 255, 255, 0.5), transparent),
+      radial-gradient(1px 1px at 200px 50px, rgba(255, 255, 255, 0.35), transparent);
+    background-size: 240px 240px;
+    opacity: 0.6;
+    animation: star-drift 140s linear infinite;
+  }
+  .star-mid {
+    background-image:
+      radial-gradient(1.4px 1.4px at 40px 60px, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(1.4px 1.4px at 160px 130px, rgba(255, 255, 255, 0.6), transparent),
+      radial-gradient(1.4px 1.4px at 90px 20px, rgba(255, 255, 255, 0.7), transparent);
+    background-size: 320px 320px;
+    opacity: 0.8;
+    animation: star-drift 90s linear infinite;
+  }
+  .star-near {
+    background-image:
+      radial-gradient(2px 2px at 80px 80px, rgba(255, 255, 255, 0.95), transparent),
+      radial-gradient(2px 2px at 220px 180px, rgba(255, 255, 255, 0.85), transparent);
+    background-size: 420px 420px;
+    opacity: 0.9;
+    animation: star-drift 55s linear infinite;
+  }
+
+  /* Hero "exhaust" glow that pulses like a held ignition */
+  .ignition-glow {
+    background: radial-gradient(
+      circle at 50% 118%,
+      hsl(var(--story-ignition) / 0.55),
+      hsl(var(--story-ascent) / 0.18) 38%,
+      transparent 64%
+    );
+    filter: blur(40px);
+    animation: ignition-pulse 6s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
+  .grain {
+    opacity: 0.045;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Vertical reading rhythm marks used between chapters */
+  .div-line {
+    background: hsl(var(--nav-border));
+  }
+
+  .scanline {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      hsl(var(--foreground) / 0.04) 50%,
+      transparent 100%
+    );
+    background-size: 100% 6px;
+  }
+}
+
+@keyframes star-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-120px, -180px, 0);
+  }
+}
+
+@keyframes ignition-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2%) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

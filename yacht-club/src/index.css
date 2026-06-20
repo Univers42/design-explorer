@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * MARIS — dark luxury theme (OKLCH), per spec.
+ * Style direction from ui-ux-pro-max: "Liquid Glass" + premium dark + gold accent.
+ */
+:root {
+  --radius: 0.5rem;
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  --card: oklch(0.18 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.16 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Champagne gold accent (premium dark + gold) */
+  --primary: oklch(0.82 0.1 82);
+  --primary-foreground: oklch(0.18 0.02 80);
+
+  --secondary: oklch(0.27 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.27 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.27 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.62 0.2 25);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.82 0.1 82);
+
+  --gold: oklch(0.82 0.1 82);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
+  /* Spec: --font-sans = Instrument Serif; --font-heading mapped to it. */
+  --font-sans: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-heading: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-geist: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    /* Spec: all text defaults to serif + uppercase unless specified otherwise. */
+    text-transform: uppercase;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* "Specified otherwise": Geist + normal case for fields and fine print. */
+  input,
+  textarea,
+  .font-geist {
+    font-family: var(--font-geist);
+    text-transform: none;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: color-mix(in oklch, var(--background) 55%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* --- Animated ocean background --- */
+  .ocean-base {
+    background: radial-gradient(
+      125% 95% at 50% 112%,
+      #0c3a44 0%,
+      #06212b 46%,
+      #050f16 100%
+    );
+  }
+  .ocean-glow {
+    width: 65vw;
+    height: 65vw;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.5;
+    will-change: transform;
+  }
+  .ocean-glow-1 {
+    top: -12%;
+    left: -6%;
+    background: radial-gradient(
+      circle,
+      rgba(43, 168, 178, 0.55),
+      transparent 62%
+    );
+    animation: ocean-drift-1 26s ease-in-out infinite alternate;
+  }
+  .ocean-glow-2 {
+    right: -8%;
+    bottom: -16%;
+    background: radial-gradient(
+      circle,
+      rgba(214, 174, 96, 0.3),
+      transparent 62%
+    );
+    animation: ocean-drift-2 32s ease-in-out infinite alternate;
+  }
+  .ocean-grain {
+    opacity: 0.05;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes ocean-drift-1 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(12vw, 9vh) scale(1.12);
+  }
+}
+@keyframes ocean-drift-2 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-10vw, -7vh) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

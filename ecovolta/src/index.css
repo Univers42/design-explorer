@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/*
+ * EcoVolta — "Nature Distilled" style.
+ * Muted earthy palette (terracotta, sand, warm clay, olive, soft cream),
+ * grain texture overlays, soft natural shadows, organic varied radii,
+ * humanist serif display (Fraunces) + warm humanist sans body (Mulish),
+ * natural ease-out motion.
+ */
+:root {
+  --radius: 1.4rem;
+
+  /* Nature Distilled core palette */
+  --cream: #f4eee2; /* soft cream page bg, slightly warmer than spec */
+  --cream-deep: #ece3d2;
+  --sand: #d8c7a6; /* sand beige */
+  --sand-soft: #e4d8bf;
+  --terracotta: #c4724f; /* terracotta */
+  --terracotta-deep: #a9583a;
+  --clay: #b06a3b; /* warm clay */
+  --olive: #6f7a45; /* olive green */
+  --olive-deep: #54603a;
+  --moss: #3c4a31; /* deep forest/moss ink */
+  --bark: #2c2418; /* near-black warm bark ink */
+
+  --background: var(--cream);
+  --foreground: #2c2418; /* warm bark ink, not pure black */
+
+  --card: #faf6ec;
+  --card-foreground: var(--foreground);
+  --popover: #faf6ec;
+  --popover-foreground: var(--foreground);
+
+  --primary: #6f7a45; /* olive */
+  --primary-foreground: #f7f3e8;
+  --secondary: #eadfca; /* sand soft */
+  --secondary-foreground: #54603a;
+  --muted: #e8ddc8;
+  --muted-foreground: #7a6e57; /* warm taupe */
+  --accent: #c4724f; /* terracotta accent */
+  --accent-foreground: #fbf7ee;
+
+  --destructive: #b4452f;
+  --border: #d9cbae; /* warm sand border */
+  --input: #cdbd9d;
+  --ring: #6f7a45;
+
+  --gold: #cf9b4e; /* sun-warmed gold */
+
+  /* soft natural shadows */
+  --shadow-soft: 0 14px 40px -18px rgba(76, 60, 36, 0.32);
+  --shadow-leaf: 0 22px 60px -24px rgba(60, 74, 49, 0.42);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-sand: var(--sand);
+  --color-sand-soft: var(--sand-soft);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-clay: var(--clay);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-moss: var(--moss);
+  --color-bark: var(--bark);
+
+  --radius-sm: calc(var(--radius) - 0.7rem);
+  --radius-md: calc(var(--radius) - 0.45rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.6rem);
+
+  --font-sans: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+
+  --animate-accordion-down: accordion-down 0.26s ease-out;
+  --animate-accordion-up: accordion-up 0.26s ease-out;
+  --animate-grow: grow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--terracotta);
+    color: #fbf7ee;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+
+  /* Grain texture overlay — the signature Nature Distilled effect (~0.1 opacity). */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.1;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Page-wide fixed grain for that hand-printed, paper feel. */
+  .grain-fixed::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Organic, asymmetric blob radius — hand-thrown ceramic feel. */
+  .radius-organic {
+    border-radius: 64% 36% 57% 43% / 47% 58% 42% 53%;
+  }
+  .radius-leaf {
+    border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+  }
+  .radius-petal {
+    border-radius: 2.4rem 0.6rem 2.4rem 0.6rem;
+  }
+
+  /* Liquid-glass play button, tuned warm for the cream/earth palette. */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.2) 22%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.18) 82%,
+      rgba(255, 255, 255, 0.5) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-leaf {
+    box-shadow: var(--shadow-leaf);
+  }
+
+  .tracking-tight-custom {
+    letter-spacing: -0.02em;
+  }
+
+  .animate-scroll {
+    animation: scroll 36s linear infinite;
+  }
+
+  /* Slow organic breathing for the hero sun/leaf accents. */
+  .breathe {
+    animation: breathe 9s ease-in-out infinite;
+  }
+  .sway {
+    animation: sway 11s ease-in-out infinite;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scroll,
+  .breathe,
+  .sway {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

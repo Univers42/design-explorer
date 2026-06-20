@@ -1,0 +1,402 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   POSTMARK FORGE — Skeuomorphism
+   Real-world metaphors: tooled leather, polished brass, varnished walnut,
+   stitched canvas, engraved paper. Complex 8-12 stop gradients, multi-layer
+   realistic shadows, grain/noise overlays, embossed type, tactile presses.
+   ========================================================================= */
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+
+  /* Material palette --------------------------------------------------- */
+  --color-leather-900: #1c130b;
+  --color-leather-800: #2b2017;
+  --color-leather-700: #3a2c1d;
+  --color-leather-600: #4a3826;
+  --color-leather-500: #5c4630;
+
+  --color-parchment-50: #f7efdf;
+  --color-parchment-100: #f1e4cd;
+  --color-parchment-200: #e7d4b3;
+  --color-parchment-300: #d8be93;
+
+  --color-brass-300: #f6e3a6;
+  --color-brass-400: #e9c969;
+  --color-brass-500: #d4a93c;
+  --color-brass-600: #b3852a;
+  --color-brass-700: #8a6418;
+
+  --color-walnut-700: #4b3018;
+  --color-walnut-600: #5e3d1f;
+  --color-walnut-500: #74502b;
+
+  --color-wax-red: #9b2b2b;
+  --color-ink: #2a1d11;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: #241a10;
+    /* Deep desk: stitched leather blotter under everything ------------- */
+    background-image:
+      radial-gradient(
+        120% 90% at 50% -10%,
+        rgba(212, 169, 60, 0.12) 0%,
+        rgba(212, 169, 60, 0) 45%
+      ),
+      radial-gradient(
+        140% 120% at 50% 120%,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0) 60%
+      ),
+      linear-gradient(
+        165deg,
+        #3a2c1d 0%,
+        #34281a 14%,
+        #2b2017 30%,
+        #241a10 50%,
+        #2b2017 70%,
+        #34281a 86%,
+        #3a2c1d 100%
+      );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-brass-500);
+    color: var(--color-leather-900);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brass-400);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* =========================================================================
+   TEXTURE OVERLAYS (grain + fibre noise) — inline SVG data-URIs
+   ========================================================================= */
+@layer utilities {
+  /* Fine paper / leather grain laid over any surface */
+  .tex-grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .tex-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .tex-grain > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Brushed-metal directional fibre */
+  .tex-brushed {
+    background-image: repeating-linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 3px
+    );
+  }
+}
+
+/* =========================================================================
+   MATERIAL SURFACES
+   ========================================================================= */
+@layer components {
+  /* ---- Tooled leather panel ----------------------------------------- */
+  .surface-leather {
+    background-color: #3a2c1d;
+    background-image:
+      radial-gradient(
+        100% 80% at 30% 10%,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0) 40%
+      ),
+      linear-gradient(
+        160deg,
+        #4a3826 0%,
+        #41311f 22%,
+        #382a1b 48%,
+        #2f2317 74%,
+        #271c12 100%
+      );
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.55),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.4),
+      0 24px 50px -18px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Stitched border seam (use with surface-leather) */
+  .stitched {
+    position: relative;
+  }
+  .stitched::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: inherit;
+    border: 2px dashed rgba(246, 227, 166, 0.35);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* ---- Engraved parchment / paper card ------------------------------ */
+  .surface-parchment {
+    background-color: #f1e4cd;
+    background-image:
+      radial-gradient(
+        120% 100% at 20% 0%,
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(255, 255, 255, 0) 35%
+      ),
+      linear-gradient(
+        165deg,
+        #f7efdf 0%,
+        #f1e4cd 30%,
+        #ead8b8 62%,
+        #e2cba2 100%
+      );
+    color: var(--color-ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -10px 22px rgba(124, 92, 45, 0.18),
+      0 18px 40px -16px rgba(0, 0, 0, 0.55),
+      0 2px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  /* ---- Varnished walnut wood ---------------------------------------- */
+  .surface-wood {
+    background-color: #5e3d1f;
+    background-image:
+      repeating-linear-gradient(
+        92deg,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 1px,
+        rgba(0, 0, 0, 0.06) 4px,
+        rgba(0, 0, 0, 0.06) 5px
+      ),
+      linear-gradient(
+        100deg,
+        #74502b 0%,
+        #5e3d1f 18%,
+        #6b4824 36%,
+        #4b3018 58%,
+        #6b4824 78%,
+        #5e3d1f 100%
+      );
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -4px 10px rgba(0, 0, 0, 0.5),
+      0 20px 44px -16px rgba(0, 0, 0, 0.65);
+  }
+
+  /* =========================================================================
+     BRASS — the signature metal. Used for CTAs, dials, plates, badges.
+     8+ gradient stops for a real polished-metal sheen.
+     ========================================================================= */
+  .brass-plate {
+    background-image: linear-gradient(
+      180deg,
+      #fff4cf 0%,
+      #f6e3a6 12%,
+      #e9c969 30%,
+      #d4a93c 48%,
+      #b3852a 62%,
+      #caa03a 76%,
+      #e9c969 90%,
+      #8a6418 100%
+    );
+    color: #3a2c0c;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -2px 4px rgba(96, 64, 8, 0.6),
+      inset 0 0 0 1px rgba(138, 100, 24, 0.5),
+      0 6px 0 #6e5012,
+      0 10px 18px -6px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition:
+      transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 280ms ease;
+  }
+  .brass-plate:hover {
+    filter: brightness(1.05) saturate(1.06);
+    transform: translateY(-1px);
+  }
+  /* tactile press — the plate physically depresses into the desk */
+  .brass-plate:active {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.7),
+      inset 0 -1px 3px rgba(96, 64, 8, 0.6),
+      inset 0 0 0 1px rgba(138, 100, 24, 0.5),
+      0 2px 0 #6e5012,
+      0 4px 8px -4px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Brass rivet / stud dot */
+  .rivet {
+    background-image: radial-gradient(
+      circle at 35% 30%,
+      #fff4cf 0%,
+      #e9c969 35%,
+      #b3852a 70%,
+      #6e5012 100%
+    );
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.7),
+      0 1px 2px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Engraved (debossed) text on light surfaces */
+  .engrave {
+    text-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.7),
+      0 -1px 1px rgba(91, 70, 48, 0.35);
+  }
+  /* Embossed (raised) text on dark surfaces */
+  .emboss {
+    text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.6),
+      0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Glass under metal frame — for the inset video / screens */
+  .frame-inset {
+    box-shadow:
+      inset 0 3px 10px rgba(0, 0, 0, 0.75),
+      inset 0 0 0 2px rgba(138, 100, 24, 0.6),
+      inset 0 0 0 6px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Toggle-switch knob track (used in pricing) */
+  .switch-track {
+    background-image: linear-gradient(
+      180deg,
+      #271c12 0%,
+      #382a1b 50%,
+      #4a3826 100%
+    );
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.7),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Wax seal */
+  .wax-seal {
+    background-image: radial-gradient(
+      circle at 38% 30%,
+      #c64545 0%,
+      #9b2b2b 45%,
+      #6e1717 100%
+    );
+    box-shadow:
+      inset 0 2px 3px rgba(255, 255, 255, 0.25),
+      inset 0 -4px 8px rgba(0, 0, 0, 0.5),
+      0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* =========================================================================
+   MOTION — realistic 300-500ms eases + a slow brass shimmer
+   ========================================================================= */
+@layer utilities {
+  .shimmer {
+    background-size: 200% 100%;
+    animation: brass-shimmer 6s ease-in-out infinite;
+  }
+  @keyframes brass-shimmer {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .tick {
+    animation: tick 4s steps(8) infinite;
+  }
+  @keyframes tick {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* Accordion (radix) keyframes for the FAQ ledger */
+@layer utilities {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  .animate-accordion-down {
+    animation: accordion-down 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .animate-accordion-up {
+    animation: accordion-up 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+/* ============================================================
+   EOS — VAPORWAVE design system
+   Synthwave / retro-futuristic 80s-90s: sunset gradients
+   (pink/cyan/purple/mint), neon glow, perspective grid,
+   VHS scanlines, chrome text, subtle glitch.
+   ============================================================ */
+
+@theme {
+  --color-vapor-pink: #ff71ce;
+  --color-vapor-cyan: #01cdfe;
+  --color-vapor-mint: #05ffa1;
+  --color-vapor-purple: #b967ff;
+  --color-vapor-amber: #ffb347;
+
+  --color-ink: #0a0014;
+  --color-ink-2: #150024;
+  --color-fg: #f3e9ff;
+
+  --color-background: #0a0014;
+  --color-foreground: #f3e9ff;
+  --color-primary: #ff71ce;
+  --color-primary-foreground: #0a0014;
+  --color-secondary: #01cdfe;
+  --color-secondary-foreground: #0a0014;
+  --color-accent: #b967ff;
+  --color-accent-foreground: #f3e9ff;
+  --color-muted: #1a0a2e;
+  --color-muted-foreground: #b39ddb;
+  --color-card: #120026;
+  --color-card-foreground: #f3e9ff;
+  --color-border: rgba(255, 113, 206, 0.28);
+  --color-input: rgba(1, 205, 254, 0.22);
+  --color-ring: #01cdfe;
+  --color-destructive: #ff3d81;
+
+  --font-display: "Orbitron", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "VT323", monospace;
+
+  --radius-pill: 999px;
+
+  --shadow-neon-pink: 0 0 18px rgba(255, 113, 206, 0.65), 0 0 42px rgba(255, 113, 206, 0.35);
+  --shadow-neon-cyan: 0 0 18px rgba(1, 205, 254, 0.6), 0 0 42px rgba(1, 205, 254, 0.3);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    /* deep synthwave sky behind everything */
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(255, 113, 206, 0.22), transparent 55%),
+      radial-gradient(90% 70% at 85% 10%, rgba(1, 205, 254, 0.16), transparent 60%),
+      radial-gradient(100% 90% at 10% 110%, rgba(185, 103, 255, 0.22), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-vapor-pink);
+    color: #0a0014;
+  }
+
+  /* neon scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0014;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-vapor-pink), var(--color-vapor-purple));
+    border-radius: 999px;
+  }
+}
+
+/* ---------- typography helpers ---------- */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* chrome / sunset gradient text */
+.text-sunset {
+  background: linear-gradient(120deg, #fff 0%, #ff71ce 38%, #b967ff 64%, #01cdfe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-chrome {
+  background: linear-gradient(180deg, #fff 0%, #d8c8ff 42%, #b967ff 52%, #ff71ce 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.4));
+}
+
+/* spec heading: white -> transparent fade */
+.text-hero-fade {
+  background: linear-gradient(144.5deg, #ffffff 28%, rgba(255, 255, 255, 0.18) 115%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-pink {
+  text-shadow: 0 0 12px rgba(255, 113, 206, 0.8), 0 0 28px rgba(255, 113, 206, 0.45);
+}
+.glow-cyan {
+  text-shadow: 0 0 12px rgba(1, 205, 254, 0.8), 0 0 28px rgba(1, 205, 254, 0.45);
+}
+
+/* ---------- retro perspective grid ---------- */
+.vapor-grid {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60%;
+  background-image:
+    linear-gradient(rgba(1, 205, 254, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 113, 206, 0.45) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, #000 0%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 92%);
+  animation: grid-scroll 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes grid-scroll {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 44px, 0 0;
+  }
+}
+
+/* retro sun (split bars) */
+.vapor-sun {
+  background:
+    linear-gradient(180deg, #ffd76f 0%, #ff71ce 55%, #b967ff 100%);
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(255, 113, 206, 0.6), 0 0 120px rgba(185, 103, 255, 0.4);
+}
+.vapor-sun::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 6px,
+    #0a0014 6px 12px,
+    transparent 12px 14px,
+    #0a0014 14px 22px,
+    transparent 22px 26px,
+    #0a0014 26px 38px
+  );
+  opacity: 0.85;
+}
+
+/* ---------- VHS scanlines overlay ---------- */
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  z-index: 30;
+  mix-blend-mode: multiply;
+}
+
+/* aurora blobs (hero fallback bg) */
+.vapor-aurora {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.vapor-aurora-1 {
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, var(--color-vapor-pink), transparent 65%);
+  top: -160px;
+  left: -120px;
+  animation: float-a 16s ease-in-out infinite;
+}
+.vapor-aurora-2 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--color-vapor-cyan), transparent 65%);
+  bottom: -200px;
+  right: -140px;
+  animation: float-b 19s ease-in-out infinite;
+}
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(60px, 40px); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-50px, -30px); }
+}
+
+/* ---------- glitch text ---------- */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 0);
+}
+.glitch::before {
+  color: var(--color-vapor-cyan);
+  animation: glitch-x 2.6s infinite linear alternate-reverse;
+  left: 2px;
+}
+.glitch::after {
+  color: var(--color-vapor-pink);
+  animation: glitch-y 2s infinite linear alternate-reverse;
+  left: -2px;
+}
+@keyframes glitch-x {
+  0% { clip-path: inset(0 0 86% 0); }
+  20% { clip-path: inset(40% 0 40% 0); }
+  40% { clip-path: inset(80% 0 4% 0); }
+  60% { clip-path: inset(10% 0 70% 0); }
+  80% { clip-path: inset(55% 0 22% 0); }
+  100% { clip-path: inset(30% 0 50% 0); }
+}
+@keyframes glitch-y {
+  0% { clip-path: inset(70% 0 8% 0); }
+  25% { clip-path: inset(12% 0 66% 0); }
+  50% { clip-path: inset(46% 0 30% 0); }
+  75% { clip-path: inset(86% 0 2% 0); }
+  100% { clip-path: inset(22% 0 60% 0); }
+}
+
+/* ---------- neon card ---------- */
+.vapor-card {
+  background:
+    linear-gradient(180deg, rgba(26, 10, 46, 0.85), rgba(10, 0, 20, 0.85));
+  border: 1px solid rgba(255, 113, 206, 0.25);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.vapor-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(1, 205, 254, 0.06), transparent);
+  pointer-events: none;
+}
+.vapor-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(1, 205, 254, 0.55);
+  box-shadow: 0 0 0 1px rgba(1, 205, 254, 0.25), 0 18px 50px -12px rgba(185, 103, 255, 0.5);
+}
+
+/* pill button (spec layered construction) */
+.pill-outer {
+  border-radius: 999px;
+  padding: 1px;
+  border: 0.6px solid rgba(255, 255, 255, 0.55);
+  position: relative;
+}
+.pill-glow {
+  position: absolute;
+  top: -8px;
+  left: 22%;
+  right: 22%;
+  height: 18px;
+  background: radial-gradient(60% 120% at 50% 100%, rgba(255, 255, 255, 0.85), transparent 70%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* accordion (radix) */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.25s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.25s ease-out;
+}
+
+/* slow pulse for the retro sun */
+@keyframes pulse-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .vapor-grid { animation: none; }
+}

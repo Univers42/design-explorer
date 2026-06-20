@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+ * THE DISPATCH — Editorial Grid / Magazine
+ * Style: print-inspired layout. Asymmetric column grid, serif display
+ * (Libre Bodoni), Public Sans body, JetBrains Mono for labels/bylines/folios.
+ * Drop caps (::first-letter), pull quotes, hairline column rules, section
+ * dividers, ledger numerals, reveal-on-scroll + subtle parallax.
+ * Palette: warm newsprint paper, ink black, single vermillion accent.
+ * (Style overrides the spec's #F4F6FA/blue — user wants a strong personality.)
+ * ========================================================================= */
+:root {
+  --radius: 0rem; /* print is crisp — sharp corners, hairline rules */
+
+  /* Newsprint / ink palette */
+  --paper: #f4f1ea;        /* warm off-white newsprint */
+  --paper-2: #ece7dc;      /* slightly toned panel */
+  --ink: #14110f;          /* near-black ink */
+  --ink-soft: #3a342f;     /* secondary ink */
+  --ink-faint: #6b635a;    /* captions / muted */
+  --rule: #d7cfc0;         /* hairline rules on paper */
+  --rule-strong: #14110f;  /* heavy editorial rules */
+  --vermillion: #d9381e;   /* the single editorial accent */
+  --vermillion-deep: #a82612;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+
+  --card: #fbf9f4;
+  --card-foreground: var(--ink);
+  --popover: #fbf9f4;
+  --popover-foreground: var(--ink);
+
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-faint);
+  --accent: var(--vermillion);
+  --accent-foreground: #ffffff;
+
+  --destructive: #b91c1c;
+  --success: #15803d;
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-vermillion: var(--vermillion);
+  --color-vermillion-deep: var(--vermillion-deep);
+
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+
+  --font-serif: "Libre Bodoni", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.28s ease-out;
+  --animate-accordion-up: accordion-up 0.28s ease-out;
+  --animate-marquee: marquee 34s linear infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* faint paper grain so it reads like newsprint */
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(20, 17, 15, 0.022) 0, transparent 38%),
+      radial-gradient(circle at 82% 78%, rgba(20, 17, 15, 0.02) 0, transparent 42%);
+  }
+  ::selection {
+    background: var(--vermillion);
+    color: #fff;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Editorial utilities
+ * ------------------------------------------------------------------------- */
+@layer utilities {
+  /* Mono kicker / byline / folio */
+  .label-mono {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.68rem;
+    font-weight: 500;
+  }
+
+  /* Drop cap — the unmistakable editorial flourish */
+  .dropcap::first-letter {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    float: left;
+    font-size: 4.4em;
+    line-height: 0.78;
+    padding: 0.04em 0.1em 0 0;
+    margin: 0.02em 0.02em 0 0;
+    color: var(--vermillion);
+  }
+
+  /* Multi-column long-form text (true magazine columns) */
+  .editorial-columns {
+    column-count: 1;
+    column-gap: 2.25rem;
+    column-rule: 1px solid var(--rule);
+  }
+  @media (min-width: 768px) {
+    .editorial-columns { column-count: 2; }
+  }
+
+  /* Heavy top rule used between sections */
+  .rule-heavy {
+    border-top: 3px solid var(--rule-strong);
+  }
+  .rule-hair {
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Tabular ledger numerals for big indices */
+  .tnum {
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Reveal-on-scroll (set by JS adding .is-in) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Link underline that grows like an editorial flourish */
+  .ed-link {
+    position: relative;
+  }
+  .ed-link::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    height: 1px; width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ed-link:hover::after { transform: scaleX(1); }
+
+  .text-balance { text-wrap: balance; }
+}
+
+/* Pull quote block (figure/blockquote) */
+.pull-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

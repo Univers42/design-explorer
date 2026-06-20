@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/*
+ * Space Voyage — STYLE: "Nature Distilled".
+ * Muted earthy palette (terracotta, sand, warm clay, soft cream, olive),
+ * organic materials feel, warm tones, handmade warmth, grain texture overlays,
+ * soft natural shadows, organic varied border-radii, humanist serif display
+ * (Fraunces) + clean Inter body. Light mode dominant.
+ */
+:root {
+  --radius: 1.5rem;
+
+  /* Earth tones */
+  --cream: #f5f0e1; /* soft cream */
+  --cream-deep: #efe7d3;
+  --sand: #d4c4a8; /* sand beige */
+  --terracotta: #c67b5c; /* terracotta */
+  --terracotta-deep: #a85f43;
+  --clay: #b5651d; /* warm clay */
+  --olive: #6b7b3c; /* olive green */
+  --olive-deep: #55632f;
+  --bark: #3a2c20; /* deep roasted bark — text */
+  --bark-soft: #5b4a3b;
+
+  --background: var(--cream);
+  --foreground: var(--bark);
+
+  --card: #fbf7ee;
+  --card-foreground: var(--bark);
+  --popover: #fbf7ee;
+  --popover-foreground: var(--bark);
+
+  --primary: var(--terracotta);
+  --primary-foreground: #fdfaf2;
+  --secondary: #e8ddc4;
+  --secondary-foreground: var(--bark);
+  --muted: #ece3cf;
+  --muted-foreground: var(--bark-soft);
+  --accent: var(--olive);
+  --accent-foreground: #fdfaf2;
+
+  --destructive: #b3402a;
+  --border: #ddccac;
+  --input: #d2c0a0;
+  --ring: var(--terracotta);
+
+  --grain-opacity: 0.06;
+
+  /* Soft, natural shadows (low spread, warm tint) */
+  --shadow-soft: 0 1px 2px rgba(58, 44, 32, 0.04), 0 8px 24px rgba(58, 44, 32, 0.06);
+  --shadow-lift: 0 2px 4px rgba(58, 44, 32, 0.05), 0 18px 40px rgba(58, 44, 32, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-sand: var(--sand);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-clay: var(--clay);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-bark: var(--bark);
+  --color-bark-soft: var(--bark-soft);
+
+  --radius-sm: calc(var(--radius) - 12px);
+  --radius-md: calc(var(--radius) - 8px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.24s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--terracotta);
+    color: #fdfaf2;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  /* Grain / paper texture overlay — handmade warmth.
+     Fractal-noise SVG, fixed so it feels like the whole page is printed. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Soft natural shadow helpers */
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-lift {
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Organic, hand-thrown radii — pebble-like asymmetric corners */
+  .rounded-organic {
+    border-radius: 42% 58% 56% 44% / 54% 46% 54% 46%;
+  }
+  .rounded-organic-2 {
+    border-radius: 58% 42% 38% 62% / 46% 60% 40% 54%;
+  }
+  .rounded-leaf {
+    border-radius: 1.75rem 1.75rem 1.75rem 0.25rem;
+  }
+
+  /* Warm earthy gradient wash for hero text panel + sections */
+  .wash-warm {
+    background: linear-gradient(
+      135deg,
+      rgba(245, 240, 225, 0.92) 0%,
+      rgba(232, 221, 196, 0.86) 100%
+    );
+  }
+
+  /* Glass-on-video card, warmed for Nature Distilled (not cold/blue). */
+  .glass-warm {
+    background: rgba(245, 240, 225, 0.16);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4),
+      0 18px 40px rgba(58, 44, 32, 0.16);
+    border: 1px solid rgba(245, 240, 225, 0.3);
+  }
+
+  /* Hand-painted underline for emphasised words */
+  .ink-underline {
+    background-image: linear-gradient(
+      to top,
+      rgba(198, 123, 92, 0.4) 0%,
+      rgba(198, 123, 92, 0.4) 36%,
+      transparent 36%
+    );
+    background-repeat: no-repeat;
+  }
+
+  .animate-scroll {
+    animation: scroll 38s linear infinite;
+  }
+
+  .breathe {
+    animation: breathe 9s ease-in-out infinite;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scroll,
+  .breathe {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

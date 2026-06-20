@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/*
+ * ClearInvoice — STYLE: "Exaggerated Minimalism".
+ * Black/white dominant + ONE vibrant accent (vermillion #FF3300).
+ * Oversized type (clamp 3rem→12rem, weight 900, tracking -0.05em),
+ * extreme negative space (8rem+ rhythm), sharp 0px edges, near-zero decoration.
+ * Statement-first: type IS the design. Motion is restrained but dramatic.
+ */
+:root {
+  /* sharp by design — Exaggerated Minimalism uses hard edges */
+  --radius: 0px;
+
+  --background: #f4f4f2; /* warm off-white paper */
+  --foreground: #0a0a0a; /* near-black ink */
+
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+
+  /* The single vibrant accent — used sparingly for maximum impact */
+  --accent-vermillion: #ff3300;
+  --accent-vermillion-deep: #d92900;
+
+  --primary: #0a0a0a;
+  --primary-foreground: #f4f4f2;
+  --secondary: #eceae6;
+  --secondary-foreground: #0a0a0a;
+  --muted: #eceae6;
+  --muted-foreground: #6b6b66;
+  --accent: #ff3300;
+  --accent-foreground: #ffffff;
+
+  --destructive: #ff3300;
+  --border: #0a0a0a; /* hairline black rules — Swiss/editorial */
+  --border-soft: #d9d7d2;
+  --input: #0a0a0a;
+  --ring: #ff3300;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-vermillion: var(--accent-vermillion);
+  --color-vermillion-deep: var(--accent-vermillion-deep);
+  --color-ink: var(--foreground);
+  --color-paper: var(--background);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  /* Switzer drives all display type; Geist the body; Inter as resilient fallback */
+  --font-display: "Switzer", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-accordion-up: accordion-up 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent-vermillion);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* Oversized display headline — the showpiece of Exaggerated Minimalism */
+  .type-giant {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.86;
+  }
+  .type-mega {
+    font-size: clamp(3.5rem, 13vw, 12rem);
+  }
+  .type-section {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+  }
+  .tracking-mega {
+    letter-spacing: -0.055em;
+  }
+  /* Tiny mono-ish overline labels for editorial structure */
+  .overline {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.72rem;
+  }
+  /* Hard editorial hairline */
+  .rule-ink {
+    border-top: 1.5px solid var(--color-ink);
+  }
+  /* Outlined / stroked text — a recurring Exaggerated-Minimal move */
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-ink);
+  }
+  .text-stroke-paper {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  [class*="animate-"] {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

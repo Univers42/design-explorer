@@ -1,0 +1,1186 @@
+# Design Explorer — gallery of AI-built sites.
+# Each site is its own Docker build; bring them up one at a time, e.g.:
+#   docker compose up -d --build aurum
+services:
+  aurum:
+    build: ./aurum
+    image: aurum:latest
+    container_name: aurum
+    ports:
+      - "8088:80"
+    restart: unless-stopped
+
+  waitlist-hero:
+    build: ./waitlist-hero
+    image: waitlist-hero:latest
+    container_name: waitlist-hero
+    ports:
+      - "8089:80"
+    restart: unless-stopped
+
+  yacht-club:
+    build: ./yacht-club
+    image: yacht-club:latest
+    container_name: yacht-club
+    ports:
+      - "8090:80"
+    restart: unless-stopped
+
+  luminex:
+    build: ./luminex
+    image: luminex:latest
+    container_name: luminex
+    ports:
+      - "8093:80"
+    restart: unless-stopped
+
+  naturecore:
+    build: ./naturecore
+    image: naturecore:latest
+    container_name: naturecore
+    ports:
+      - "8092:80"
+    restart: unless-stopped
+
+  # --- Batch 1 (multi-agent build) ---
+  layered-depth:
+    build: ./layered-depth
+    image: layered-depth:latest
+    container_name: layered-depth
+    ports:
+      - "8094:80"
+    restart: unless-stopped
+
+  ember-dsgn:
+    build: ./ember-dsgn
+    image: ember-dsgn:latest
+    container_name: ember-dsgn
+    ports:
+      - "8095:80"
+    restart: unless-stopped
+
+  faq-cta:
+    build: ./faq-cta
+    image: faq-cta:latest
+    container_name: faq-cta
+    ports:
+      - "8096:80"
+    restart: unless-stopped
+
+  liquid-glass-agency:
+    build: ./liquid-glass-agency
+    image: liquid-glass-agency:latest
+    container_name: liquid-glass-agency
+    ports:
+      - "8097:80"
+    restart: unless-stopped
+
+  grow-ai:
+    build: ./grow-ai
+    image: grow-ai:latest
+    container_name: grow-ai
+    ports:
+      - "8098:80"
+    restart: unless-stopped
+
+  glassmorphism-agency:
+    build: ./glassmorphism-agency
+    image: glassmorphism-agency:latest
+    container_name: glassmorphism-agency
+    ports:
+      - "8099:80"
+    restart: unless-stopped
+
+  retro-futurist:
+    build: ./retro-futurist
+    image: retro-futurist:latest
+    container_name: retro-futurist
+    ports:
+      - "8100:80"
+    restart: unless-stopped
+
+  neovision:
+    build: ./neovision
+    image: neovision:latest
+    container_name: neovision
+    ports:
+      - "8101:80"
+    restart: unless-stopped
+
+  guardnet:
+    build: ./guardnet
+    image: guardnet:latest
+    container_name: guardnet
+    ports:
+      - "8102:80"
+    restart: unless-stopped
+
+  nike-premium:
+    build: ./nike-premium
+    image: nike-premium:latest
+    container_name: nike-premium
+    ports:
+      - "8103:80"
+    restart: unless-stopped
+
+  # --- Batch 2 (multi-agent, 50 distinct styles) ---
+
+  rivr-defi:
+    build: ./rivr-defi
+    image: rivr-defi:latest
+    container_name: rivr-defi
+    ports:
+      - "8104:80"
+    restart: unless-stopped
+
+  velorah:
+    build: ./velorah
+    image: velorah:latest
+    container_name: velorah
+    ports:
+      - "8105:80"
+    restart: unless-stopped
+
+  celestia:
+    build: ./celestia
+    image: celestia:latest
+    container_name: celestia
+    ports:
+      - "8106:80"
+    restart: unless-stopped
+
+  codenest:
+    build: ./codenest
+    image: codenest:latest
+    container_name: codenest
+    ports:
+      - "8107:80"
+    restart: unless-stopped
+
+  slam-dunk:
+    build: ./slam-dunk
+    image: slam-dunk:latest
+    container_name: slam-dunk
+    ports:
+      - "8108:80"
+    restart: unless-stopped
+
+  bloom-ai:
+    build: ./bloom-ai
+    image: bloom-ai:latest
+    container_name: bloom-ai
+    ports:
+      - "8109:80"
+    restart: unless-stopped
+
+  lumina:
+    build: ./lumina
+    image: lumina:latest
+    container_name: lumina
+    ports:
+      - "8110:80"
+    restart: unless-stopped
+
+  halo-usd:
+    build: ./halo-usd
+    image: halo-usd:latest
+    container_name: halo-usd
+    ports:
+      - "8111:80"
+    restart: unless-stopped
+
+  ai-automation:
+    build: ./ai-automation
+    image: ai-automation:latest
+    container_name: ai-automation
+    ports:
+      - "8112:80"
+    restart: unless-stopped
+
+  taskly:
+    build: ./taskly
+    image: taskly:latest
+    container_name: taskly
+    ports:
+      - "8113:80"
+    restart: unless-stopped
+
+  datacore-booking:
+    build: ./datacore-booking
+    image: datacore-booking:latest
+    container_name: datacore-booking
+    ports:
+      - "8114:80"
+    restart: unless-stopped
+
+  neuralyn:
+    build: ./neuralyn
+    image: neuralyn:latest
+    container_name: neuralyn
+    ports:
+      - "8115:80"
+    restart: unless-stopped
+
+  digitwist:
+    build: ./digitwist
+    image: digitwist:latest
+    container_name: digitwist
+    ports:
+      - "8116:80"
+    restart: unless-stopped
+
+  duolingo-styleguide:
+    build: ./duolingo-styleguide
+    image: duolingo-styleguide:latest
+    container_name: duolingo-styleguide
+    ports:
+      - "8117:80"
+    restart: unless-stopped
+
+  price-calculator:
+    build: ./price-calculator
+    image: price-calculator:latest
+    container_name: price-calculator
+    ports:
+      - "8118:80"
+    restart: unless-stopped
+
+  haul:
+    build: ./haul
+    image: haul:latest
+    container_name: haul
+    ports:
+      - "8119:80"
+    restart: unless-stopped
+
+  vaultshield:
+    build: ./vaultshield
+    image: vaultshield:latest
+    container_name: vaultshield
+    ports:
+      - "8120:80"
+    restart: unless-stopped
+
+  velorix:
+    build: ./velorix
+    image: velorix:latest
+    container_name: velorix
+    ports:
+      - "8121:80"
+    restart: unless-stopped
+
+  no-code-waitlist:
+    build: ./no-code-waitlist
+    image: no-code-waitlist:latest
+    container_name: no-code-waitlist
+    ports:
+      - "8122:80"
+    restart: unless-stopped
+
+  3d-jack-portfolio:
+    build: ./3d-jack-portfolio
+    image: 3d-jack-portfolio:latest
+    container_name: 3d-jack-portfolio
+    ports:
+      - "8125:80"
+    restart: unless-stopped
+
+  web3-eos:
+    build: ./web3-eos
+    image: web3-eos:latest
+    container_name: web3-eos
+    ports:
+      - "8126:80"
+    restart: unless-stopped
+
+  bookedup:
+    build: ./bookedup
+    image: bookedup:latest
+    container_name: bookedup
+    ports:
+      - "8127:80"
+    restart: unless-stopped
+
+  clearinvoice:
+    build: ./clearinvoice
+    image: clearinvoice:latest
+    container_name: clearinvoice
+    ports:
+      - "8128:80"
+    restart: unless-stopped
+
+  learnly:
+    build: ./learnly
+    image: learnly:latest
+    container_name: learnly
+    ports:
+      - "8129:80"
+    restart: unless-stopped
+
+  wisa-space:
+    build: ./wisa-space
+    image: wisa-space:latest
+    container_name: wisa-space
+    ports:
+      - "8130:80"
+    restart: unless-stopped
+
+  visual:
+    build: ./visual
+    image: visual:latest
+    container_name: visual
+    ports:
+      - "8131:80"
+    restart: unless-stopped
+
+  acreage-farming:
+    build: ./acreage-farming
+    image: acreage-farming:latest
+    container_name: acreage-farming
+    ports:
+      - "8132:80"
+    restart: unless-stopped
+
+  xportfolio:
+    build: ./xportfolio
+    image: xportfolio:latest
+    container_name: xportfolio
+    ports:
+      - "8133:80"
+    restart: unless-stopped
+
+  ecovolta:
+    build: ./ecovolta
+    image: ecovolta:latest
+    container_name: ecovolta
+    ports:
+      - "8134:80"
+    restart: unless-stopped
+
+  evr-ventures:
+    build: ./evr-ventures
+    image: evr-ventures:latest
+    container_name: evr-ventures
+    ports:
+      - "8135:80"
+    restart: unless-stopped
+
+  mythic-naturecore:
+    build: ./mythic-naturecore
+    image: mythic-naturecore:latest
+    container_name: mythic-naturecore
+    ports:
+      - "8136:80"
+    restart: unless-stopped
+
+  ai-workflow:
+    build: ./ai-workflow
+    image: ai-workflow:latest
+    container_name: ai-workflow
+    ports:
+      - "8137:80"
+    restart: unless-stopped
+
+  deck-investor:
+    build: ./deck-investor
+    image: deck-investor:latest
+    container_name: deck-investor
+    ports:
+      - "8138:80"
+    restart: unless-stopped
+
+  prioritize:
+    build: ./prioritize
+    image: prioritize:latest
+    container_name: prioritize
+    ports:
+      - "8139:80"
+    restart: unless-stopped
+
+  nexus:
+    build: ./nexus
+    image: nexus:latest
+    container_name: nexus
+    ports:
+      - "8140:80"
+    restart: unless-stopped
+
+  art-landing:
+    build: ./art-landing
+    image: art-landing:latest
+    container_name: art-landing
+    ports:
+      - "8141:80"
+    restart: unless-stopped
+
+  zenith:
+    build: ./zenith
+    image: zenith:latest
+    container_name: zenith
+    ports:
+      - "8142:80"
+    restart: unless-stopped
+
+  luxury-ecomm:
+    build: ./luxury-ecomm
+    image: luxury-ecomm:latest
+    container_name: luxury-ecomm
+    ports:
+      - "8143:80"
+    restart: unless-stopped
+
+  vex-ventures:
+    build: ./vex-ventures
+    image: vex-ventures:latest
+    container_name: vex-ventures
+    ports:
+      - "8144:80"
+    restart: unless-stopped
+
+  securify:
+    build: ./securify
+    image: securify:latest
+    container_name: securify
+    ports:
+      - "8145:80"
+    restart: unless-stopped
+
+  shamoni:
+    build: ./shamoni
+    image: shamoni:latest
+    container_name: shamoni
+    ports:
+      - "8146:80"
+    restart: unless-stopped
+
+  futuristic-tech:
+    build: ./futuristic-tech
+    image: futuristic-tech:latest
+    container_name: futuristic-tech
+    ports:
+      - "8147:80"
+    restart: unless-stopped
+
+  aethera:
+    build: ./aethera
+    image: aethera:latest
+    container_name: aethera
+    ports:
+      - "8148:80"
+    restart: unless-stopped
+
+  aetheris-voyage:
+    build: ./aetheris-voyage
+    image: aetheris-voyage:latest
+    container_name: aetheris-voyage
+    ports:
+      - "8149:80"
+    restart: unless-stopped
+
+  portal:
+    build: ./portal
+    image: portal:latest
+    container_name: portal
+    ports:
+      - "8150:80"
+    restart: unless-stopped
+
+  power-ai:
+    build: ./power-ai
+    image: power-ai:latest
+    container_name: power-ai
+    ports:
+      - "8151:80"
+    restart: unless-stopped
+
+  designpro:
+    build: ./designpro
+    image: designpro:latest
+    container_name: designpro
+    ports:
+      - "8152:80"
+    restart: unless-stopped
+
+  stellar-ai:
+    build: ./stellar-ai
+    image: stellar-ai:latest
+    container_name: stellar-ai
+    ports:
+      - "8153:80"
+    restart: unless-stopped
+
+  convix-software:
+    build: ./convix-software
+    image: convix-software:latest
+    container_name: convix-software
+    ports:
+      - "8154:80"
+    restart: unless-stopped
+
+  design-rocket-email:
+    build: ./design-rocket-email
+    image: design-rocket-email:latest
+    container_name: design-rocket-email
+    ports:
+      - "8155:80"
+    restart: unless-stopped
+
+  # --- Wave 3 (#61+, distinct styles) ---
+
+  digital-epoch-hero:
+    build: ./digital-epoch-hero
+    image: digital-epoch-hero:latest
+    container_name: digital-epoch-hero
+    ports:
+      - "8156:80"
+    restart: unless-stopped
+
+  vize-footer:
+    build: ./vize-footer
+    image: vize-footer:latest
+    container_name: vize-footer
+    ports:
+      - "8157:80"
+    restart: unless-stopped
+
+  book-hero:
+    build: ./book-hero
+    image: book-hero:latest
+    container_name: book-hero
+    ports:
+      - "8158:80"
+    restart: unless-stopped
+
+  auramail:
+    build: ./auramail
+    image: auramail:latest
+    container_name: auramail
+    ports:
+      - "8159:80"
+    restart: unless-stopped
+
+  email-landing-page:
+    build: ./email-landing-page
+    image: email-landing-page:latest
+    container_name: email-landing-page
+    ports:
+      - "8160:80"
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    image: dashboard:latest
+    container_name: dashboard
+    ports:
+      - "8161:80"
+    restart: unless-stopped
+
+  cinematic-landing-page:
+    build: ./cinematic-landing-page
+    image: cinematic-landing-page:latest
+    container_name: cinematic-landing-page
+    ports:
+      - "8162:80"
+    restart: unless-stopped
+
+  reveal-hero:
+    build: ./reveal-hero
+    image: reveal-hero:latest
+    container_name: reveal-hero
+    ports:
+      - "8163:80"
+    restart: unless-stopped
+
+  modern-agency:
+    build: ./modern-agency
+    image: modern-agency:latest
+    container_name: modern-agency
+    ports:
+      - "8164:80"
+    restart: unless-stopped
+
+  impressive-hero:
+    build: ./impressive-hero
+    image: impressive-hero:latest
+    container_name: impressive-hero
+    ports:
+      - "8165:80"
+    restart: unless-stopped
+
+  crypto-wealth-hero:
+    build: ./crypto-wealth-hero
+    image: crypto-wealth-hero:latest
+    container_name: crypto-wealth-hero
+    ports:
+      - "8166:80"
+    restart: unless-stopped
+
+  nexacore-hero:
+    build: ./nexacore-hero
+    image: nexacore-hero:latest
+    container_name: nexacore-hero
+    ports:
+      - "8167:80"
+    restart: unless-stopped
+
+  bold-portfolio-hero:
+    build: ./bold-portfolio-hero
+    image: bold-portfolio-hero:latest
+    container_name: bold-portfolio-hero
+    ports:
+      - "8168:80"
+    restart: unless-stopped
+
+  slate-hero:
+    build: ./slate-hero
+    image: slate-hero:latest
+    container_name: slate-hero
+    ports:
+      - "8169:80"
+    restart: unless-stopped
+
+  ecovolta-v2-hero:
+    build: ./ecovolta-v2-hero
+    image: ecovolta-v2-hero:latest
+    container_name: ecovolta-v2-hero
+    ports:
+      - "8170:80"
+    restart: unless-stopped
+
+  digital-reality-hero:
+    build: ./digital-reality-hero
+    image: digital-reality-hero:latest
+    container_name: digital-reality-hero
+    ports:
+      - "8171:80"
+    restart: unless-stopped
+
+  community-cta:
+    build: ./community-cta
+    image: community-cta:latest
+    container_name: community-cta
+    ports:
+      - "8172:80"
+    restart: unless-stopped
+
+  package-fits-pricing:
+    build: ./package-fits-pricing
+    image: package-fits-pricing:latest
+    container_name: package-fits-pricing
+    ports:
+      - "8173:80"
+    restart: unless-stopped
+
+  dot-hero:
+    build: ./dot-hero
+    image: dot-hero:latest
+    container_name: dot-hero
+    ports:
+      - "8174:80"
+    restart: unless-stopped
+
+  glow-features:
+    build: ./glow-features
+    image: glow-features:latest
+    container_name: glow-features
+    ports:
+      - "8175:80"
+    restart: unless-stopped
+
+  kresna-footer:
+    build: ./kresna-footer
+    image: kresna-footer:latest
+    container_name: kresna-footer
+    ports:
+      - "8176:80"
+    restart: unless-stopped
+
+  minimal-workflow-saas:
+    build: ./minimal-workflow-saas
+    image: minimal-workflow-saas:latest
+    container_name: minimal-workflow-saas
+    ports:
+      - "8177:80"
+    restart: unless-stopped
+
+  aurora-onboard:
+    build: ./aurora-onboard
+    image: aurora-onboard:latest
+    container_name: aurora-onboard
+    ports:
+      - "8178:80"
+    restart: unless-stopped
+
+  max-reed-portfolio:
+    build: ./max-reed-portfolio
+    image: max-reed-portfolio:latest
+    container_name: max-reed-portfolio
+    ports:
+      - "8179:80"
+    restart: unless-stopped
+
+  shop:
+    build: ./shop
+    image: shop:latest
+    container_name: shop
+    ports:
+      - "8180:80"
+    restart: unless-stopped
+
+  codercrest-hero:
+    build: ./codercrest-hero
+    image: codercrest-hero:latest
+    container_name: codercrest-hero
+    ports:
+      - "8182:80"
+    restart: unless-stopped
+
+  ai-automation-hero:
+    build: ./ai-automation-hero
+    image: ai-automation-hero:latest
+    container_name: ai-automation-hero
+    ports:
+      - "8183:80"
+    restart: unless-stopped
+
+  synapse-dark-hero:
+    build: ./synapse-dark-hero
+    image: synapse-dark-hero:latest
+    container_name: synapse-dark-hero
+    ports:
+      - "8184:80"
+    restart: unless-stopped
+
+  nimbus-grid:
+    build: ./nimbus-grid
+    image: nimbus-grid:latest
+    container_name: nimbus-grid
+    ports:
+      - "8185:80"
+    restart: unless-stopped
+
+  hr-saas-hero:
+    build: ./hr-saas-hero
+    image: hr-saas-hero:latest
+    container_name: hr-saas-hero
+    ports:
+      - "8186:80"
+    restart: unless-stopped
+
+  futuristic-cinematic:
+    build: ./futuristic-cinematic
+    image: futuristic-cinematic:latest
+    container_name: futuristic-cinematic
+    ports:
+      - "8187:80"
+    restart: unless-stopped
+
+  creative-studio:
+    build: ./creative-studio
+    image: creative-studio:latest
+    container_name: creative-studio
+    ports:
+      - "8188:80"
+    restart: unless-stopped
+
+  cursor-follow:
+    build: ./cursor-follow
+    image: cursor-follow:latest
+    container_name: cursor-follow
+    ports:
+      - "8189:80"
+    restart: unless-stopped
+
+  ai-image-generator-ui:
+    build: ./ai-image-generator-ui
+    image: ai-image-generator-ui:latest
+    container_name: ai-image-generator-ui
+    ports:
+      - "8190:80"
+    restart: unless-stopped
+
+  speakup-venture-hero:
+    build: ./speakup-venture-hero
+    image: speakup-venture-hero:latest
+    container_name: speakup-venture-hero
+    ports:
+      - "8191:80"
+    restart: unless-stopped
+
+  novadesk-signup:
+    build: ./novadesk-signup
+    image: novadesk-signup:latest
+    container_name: novadesk-signup
+    ports:
+      - "8192:80"
+    restart: unless-stopped
+
+  equilibrium:
+    build: ./equilibrium
+    image: equilibrium:latest
+    container_name: equilibrium
+    ports:
+      - "8193:80"
+    restart: unless-stopped
+
+  prisma-landing:
+    build: ./prisma-landing
+    image: prisma-landing:latest
+    container_name: prisma-landing
+    ports:
+      - "8194:80"
+    restart: unless-stopped
+
+  blog-showcase:
+    build: ./blog-showcase
+    image: blog-showcase:latest
+    container_name: blog-showcase
+    ports:
+      - "8195:80"
+    restart: unless-stopped
+
+  evergreen-finance:
+    build: ./evergreen-finance
+    image: evergreen-finance:latest
+    container_name: evergreen-finance
+    ports:
+      - "8196:80"
+    restart: unless-stopped
+
+  # --- Wave 4 (#61+, distinct styles) ---
+
+  modern-hr-dashboard:
+    build: ./modern-hr-dashboard
+    image: modern-hr-dashboard:latest
+    container_name: modern-hr-dashboard
+    ports:
+      - "8197:80"
+    restart: unless-stopped
+
+  space-voyage:
+    build: ./space-voyage
+    image: space-voyage:latest
+    container_name: space-voyage
+    ports:
+      - "8198:80"
+    restart: unless-stopped
+
+  orbit-engineers:
+    build: ./orbit-engineers
+    image: orbit-engineers:latest
+    container_name: orbit-engineers
+    ports:
+      - "8199:80"
+    restart: unless-stopped
+
+  pro-ai-deck:
+    build: ./pro-ai-deck
+    image: pro-ai-deck:latest
+    container_name: pro-ai-deck
+    ports:
+      - "8201:80"
+    restart: unless-stopped
+
+  railroad-ai-hero:
+    build: ./railroad-ai-hero
+    image: railroad-ai-hero:latest
+    container_name: railroad-ai-hero
+    ports:
+      - "8202:80"
+    restart: unless-stopped
+
+  keep-ahead-features:
+    build: ./keep-ahead-features
+    image: keep-ahead-features:latest
+    container_name: keep-ahead-features
+    ports:
+      - "8203:80"
+    restart: unless-stopped
+
+  benefits-features:
+    build: ./benefits-features
+    image: benefits-features:latest
+    container_name: benefits-features
+    ports:
+      - "8204:80"
+    restart: unless-stopped
+
+  sentinel-ai-hero:
+    build: ./sentinel-ai-hero
+    image: sentinel-ai-hero:latest
+    container_name: sentinel-ai-hero
+    ports:
+      - "8205:80"
+    restart: unless-stopped
+
+  nexora-features:
+    build: ./nexora-features
+    image: nexora-features:latest
+    container_name: nexora-features
+    ports:
+      - "8206:80"
+    restart: unless-stopped
+
+  stellar-ai-v2-hero:
+    build: ./stellar-ai-v2-hero
+    image: stellar-ai-v2-hero:latest
+    container_name: stellar-ai-v2-hero
+    ports:
+      - "8207:80"
+    restart: unless-stopped
+
+  ai-designer-agency:
+    build: ./ai-designer-agency
+    image: ai-designer-agency:latest
+    container_name: ai-designer-agency
+    ports:
+      - "8208:80"
+    restart: unless-stopped
+
+  saas-pricing-flow:
+    build: ./saas-pricing-flow
+    image: saas-pricing-flow:latest
+    container_name: saas-pricing-flow
+    ports:
+      - "8209:80"
+    restart: unless-stopped
+
+  prosthetics-hero:
+    build: ./prosthetics-hero
+    image: prosthetics-hero:latest
+    container_name: prosthetics-hero
+    ports:
+      - "8210:80"
+    restart: unless-stopped
+
+  orbis-nft-landing:
+    build: ./orbis-nft-landing
+    image: orbis-nft-landing:latest
+    container_name: orbis-nft-landing
+    ports:
+      - "8211:80"
+    restart: unless-stopped
+
+  creative-agency:
+    build: ./creative-agency
+    image: creative-agency:latest
+    container_name: creative-agency
+    ports:
+      - "8212:80"
+    restart: unless-stopped
+
+  automation-machines-hero:
+    build: ./automation-machines-hero
+    image: automation-machines-hero:latest
+    container_name: automation-machines-hero
+    ports:
+      - "8213:80"
+    restart: unless-stopped
+
+  social-media-posts-hero:
+    build: ./social-media-posts-hero
+    image: social-media-posts-hero:latest
+    container_name: social-media-posts-hero
+    ports:
+      - "8214:80"
+    restart: unless-stopped
+
+  terra-hero:
+    build: ./terra-hero
+    image: terra-hero:latest
+    container_name: terra-hero
+    ports:
+      - "8215:80"
+    restart: unless-stopped
+
+  finlytic-hero:
+    build: ./finlytic-hero
+    image: finlytic-hero:latest
+    container_name: finlytic-hero
+    ports:
+      - "8216:80"
+    restart: unless-stopped
+
+  planet-orbit-hero:
+    build: ./planet-orbit-hero
+    image: planet-orbit-hero:latest
+    container_name: planet-orbit-hero
+    ports:
+      - "8217:80"
+    restart: unless-stopped
+
+  taskora-saas-hero:
+    build: ./taskora-saas-hero
+    image: taskora-saas-hero:latest
+    container_name: taskora-saas-hero
+    ports:
+      - "8218:80"
+    restart: unless-stopped
+
+  nexto-404:
+    build: ./nexto-404
+    image: nexto-404:latest
+    container_name: nexto-404
+    ports:
+      - "8219:80"
+    restart: unless-stopped
+
+  nexar-hero:
+    build: ./nexar-hero
+    image: nexar-hero:latest
+    container_name: nexar-hero
+    ports:
+      - "8220:80"
+    restart: unless-stopped
+
+  portfolio-cosmic-hero:
+    build: ./portfolio-cosmic-hero
+    image: portfolio-cosmic-hero:latest
+    container_name: portfolio-cosmic-hero
+    ports:
+      - "8221:80"
+    restart: unless-stopped
+
+  vortex-studio-hero:
+    build: ./vortex-studio-hero
+    image: vortex-studio-hero:latest
+    container_name: vortex-studio-hero
+    ports:
+      - "8222:80"
+    restart: unless-stopped
+
+  transform-data-hero:
+    build: ./transform-data-hero
+    image: transform-data-hero:latest
+    container_name: transform-data-hero
+    ports:
+      - "8223:80"
+    restart: unless-stopped
+
+  urban-jungle-hero:
+    build: ./urban-jungle-hero
+    image: urban-jungle-hero:latest
+    container_name: urban-jungle-hero
+    ports:
+      - "8224:80"
+    restart: unless-stopped
+
+  stellar-launch:
+    build: ./stellar-launch
+    image: stellar-launch:latest
+    container_name: stellar-launch
+    ports:
+      - "8225:80"
+    restart: unless-stopped
+
+  asme-hero:
+    build: ./asme-hero
+    image: asme-hero:latest
+    container_name: asme-hero
+    ports:
+      - "8226:80"
+    restart: unless-stopped
+
+  neo-museum:
+    build: ./neo-museum
+    image: neo-museum:latest
+    container_name: neo-museum
+    ports:
+      - "8227:80"
+    restart: unless-stopped
+
+  buzzentic-agency:
+    build: ./buzzentic-agency
+    image: buzzentic-agency:latest
+    container_name: buzzentic-agency
+    ports:
+      - "8228:80"
+    restart: unless-stopped
+
+  loader-animation:
+    build: ./loader-animation
+    image: loader-animation:latest
+    container_name: loader-animation
+    ports:
+      - "8229:80"
+    restart: unless-stopped
+
+  dreamcore-landing:
+    build: ./dreamcore-landing
+    image: dreamcore-landing:latest
+    container_name: dreamcore-landing
+    ports:
+      - "8230:80"
+    restart: unless-stopped
+
+  focus-ai-landing:
+    build: ./focus-ai-landing
+    image: focus-ai-landing:latest
+    container_name: focus-ai-landing
+    ports:
+      - "8231:80"
+    restart: unless-stopped
+
+  veloce-finance-landing:
+    build: ./veloce-finance-landing
+    image: veloce-finance-landing:latest
+    container_name: veloce-finance-landing
+    ports:
+      - "8232:80"
+    restart: unless-stopped
+
+  vitara-hero:
+    build: ./vitara-hero
+    image: vitara-hero:latest
+    container_name: vitara-hero
+    ports:
+      - "8233:80"
+    restart: unless-stopped
+
+  bionova-hero:
+    build: ./bionova-hero
+    image: bionova-hero:latest
+    container_name: bionova-hero
+    ports:
+      - "8234:80"
+    restart: unless-stopped
+
+  viktor-portfolio:
+    build: ./viktor-portfolio
+    image: viktor-portfolio:latest
+    container_name: viktor-portfolio
+    ports:
+      - "8235:80"
+    restart: unless-stopped
+
+  skyelite-hero:
+    build: ./skyelite-hero
+    image: skyelite-hero:latest
+    container_name: skyelite-hero
+    ports:
+      - "8236:80"
+    restart: unless-stopped
+
+  nova-space-landing:
+    build: ./nova-space-landing
+    image: nova-space-landing:latest
+    container_name: nova-space-landing
+    ports:
+      - "8237:80"
+    restart: unless-stopped
+
+  orbio-b2b:
+    build: ./orbio-b2b
+    image: orbio-b2b:latest
+    container_name: orbio-b2b
+    ports:
+      - "8271:80"
+    restart: unless-stopped
+
+  rabt:
+    build: ./rabt
+    image: rabt:latest
+    container_name: rabt
+    ports:
+      - "8272:80"
+    restart: unless-stopped

@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * EVR — Evolve Responsible Ventures.
+ * Style: "Trust & Authority" (ui-ux-pro-max).
+ *   Corporate navy/grey base, trust-blue, gold/champagne certification accent,
+ *   security-green for guarantees. Subtle depth shadows, conservative motion,
+ *   metric pulses, stat reveals, certification badges.
+ * Hero honours the spec literally: pure black bg, pure white fg, Geist + Gilda
+ * Display, full-screen video, EVR brand, partner marquee.
+ * Vars are HSL so `hsl(var(--foreground) / x)` works exactly as the spec writes.
+ */
+:root {
+  --radius: 0.75rem;
+
+  /* Spec hero core — pure black / pure white */
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+
+  /* Trust & Authority palette (HSL channels) */
+  --navy: 222 47% 11%;        /* deep corporate navy */
+  --navy-2: 221 43% 16%;      /* raised navy surface */
+  --trust: 222 70% 52%;       /* trust blue #2148d6-ish */
+  --trust-soft: 220 70% 78%;  /* from spec CTA gradient */
+  --gold: 40 80% 82%;         /* champagne / certification gold (spec CTA) */
+  --gold-deep: 38 74% 56%;    /* solid gold for badges/metrics */
+  --green: 158 64% 42%;       /* security / guarantee green */
+  --ink: 222 47% 11%;         /* text on light surfaces */
+  --paper: 210 33% 98%;       /* light authority surface */
+  --paper-2: 214 30% 95%;
+
+  --card: 0 0% 4%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 5%;
+  --popover-foreground: 0 0% 100%;
+
+  --primary: var(--gold-deep);
+  --primary-foreground: 222 47% 11%;
+  --secondary: 0 0% 12%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 64%;
+  --accent: 0 0% 12%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 72% 51%;
+  --border: 0 0% 100% / 0.12;
+  --input: 0 0% 100% / 0.16;
+  --ring: 40 80% 70%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-navy: hsl(var(--navy));
+  --color-navy-2: hsl(var(--navy-2));
+  --color-trust: hsl(var(--trust));
+  --color-trust-soft: hsl(var(--trust-soft));
+  --color-gold: hsl(var(--gold));
+  --color-gold-deep: hsl(var(--gold-deep));
+  --color-green: hsl(var(--green));
+  --color-ink: hsl(var(--ink));
+  --color-paper: hsl(var(--paper));
+  --color-paper-2: hsl(var(--paper-2));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-display: "Gilda Display", Georgia, serif;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: hsl(var(--gold-deep));
+    color: hsl(var(--navy));
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* ---- Partner marquee (spec) ---- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ---- Trust signals: metric pulse + reveal ---- */
+@keyframes trust-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--gold-deep) / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px hsl(var(--gold-deep) / 0);
+  }
+}
+.trust-pulse {
+  animation: trust-pulse 2.8s ease-out infinite;
+}
+
+@keyframes seal-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.seal-rotate {
+  animation: seal-rotate 26s linear infinite;
+}
+
+/* Authority depth shadow on light surfaces */
+.shadow-authority {
+  box-shadow:
+    0 1px 2px hsl(var(--navy) / 0.06),
+    0 12px 32px -12px hsl(var(--navy) / 0.18);
+}
+.shadow-authority-lg {
+  box-shadow:
+    0 1px 2px hsl(var(--navy) / 0.08),
+    0 28px 60px -22px hsl(var(--navy) / 0.35);
+}
+
+/* Animated gradient fallback shown behind/instead of the hero video */
+.hero-fallback {
+  background:
+    radial-gradient(60% 70% at 78% 30%, hsl(222 70% 22% / 0.9), transparent 60%),
+    radial-gradient(55% 60% at 18% 80%, hsl(40 60% 30% / 0.55), transparent 60%),
+    linear-gradient(135deg, #04060a 0%, #0a1322 45%, #060810 100%);
+  background-size: 200% 200%;
+  animation: hero-drift 24s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  from {
+    background-position: 0% 0%, 100% 100%, 0% 0%;
+  }
+  to {
+    background-position: 30% 25%, 70% 75%, 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

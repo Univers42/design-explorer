@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+/*
+ * SLAM DUNK — basketball sports brand.
+ * STYLE: Vibrant & Block-based.
+ *   - Bold block layout, geometric shapes, high color contrast, duotone.
+ *   - Hard offset shadows (no blur), thick ink borders, no/low radius.
+ *   - Neon palette: electric purple, vivid pink, sunburst orange, cyan, neon green.
+ *   - Display: Russo One (impact). Body: Chakra Petch (techy athletic).
+ *   - Animated halftone / diagonal-stripe patterns, bold color-shift hovers.
+ */
+:root {
+  --radius: 0px;
+
+  /* Surfaces: near-black ink + bright paper for block contrast */
+  --background: #faf6ea;        /* warm court paper */
+  --foreground: #0a0a0a;        /* ink */
+  --ink: #0a0a0a;
+  --paper: #faf6ea;
+
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+
+  /* Vibrant block palette */
+  --purple: #7b2ff7;
+  --pink: #ff1f8e;
+  --orange: #ff7a00;
+  --cyan: #00e0ff;
+  --green: #2bff88;
+  --yellow: #ffd400;
+
+  --primary: #ff1f8e;           /* vivid pink */
+  --primary-foreground: #0a0a0a;
+  --secondary: #00e0ff;         /* cyan */
+  --secondary-foreground: #0a0a0a;
+  --muted: #f0ead8;
+  --muted-foreground: #514c3e;
+  --accent: #ffd400;            /* sunburst */
+  --accent-foreground: #0a0a0a;
+
+  --destructive: #ff1f3d;
+  --border: #0a0a0a;            /* ink borders everywhere */
+  --input: #0a0a0a;
+  --ring: #7b2ff7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-purple: var(--purple);
+  --color-pink: var(--pink);
+  --color-orange: var(--orange);
+  --color-cyan: var(--cyan);
+  --color-green: var(--green);
+  --color-yellow: var(--yellow);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  --font-sans: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Russo One", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-marquee-rev: marquee-rev 28s linear infinite;
+  --animate-bounce-ball: bounce-ball 1.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  --animate-stripe: stripe 1.2s linear infinite;
+  --animate-spin-slow: spin-slow 14s linear infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-rev {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+@keyframes bounce-ball {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  10% { transform: translateY(0) scaleY(0.82); }
+  45% { transform: translateY(-46px) scaleY(1.04); }
+  90% { transform: translateY(0) scaleY(0.9); }
+}
+@keyframes stripe {
+  0% { background-position: 0 0; }
+  100% { background-position: 56px 0; }
+}
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Chakra Petch", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-green);
+    color: #0a0a0a;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Russo One", sans-serif;
+  }
+
+  /* Hard offset shadow — the signature block look (no blur). */
+  .shadow-block {
+    box-shadow: 6px 6px 0 0 var(--ink);
+  }
+  .shadow-block-lg {
+    box-shadow: 10px 10px 0 0 var(--ink);
+  }
+  .shadow-block-sm {
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+  .shadow-block-white {
+    box-shadow: 8px 8px 0 0 #faf6ea;
+  }
+  .border-ink {
+    border: 3px solid var(--ink);
+  }
+  .border-ink-thick {
+    border: 4px solid var(--ink);
+  }
+
+  /* Press / lift interaction for block buttons & cards */
+  .block-press {
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .block-press:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 0 var(--ink);
+  }
+  .block-press:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 var(--ink);
+  }
+
+  /* Animated diagonal stripe band */
+  .stripe-band {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--ink) 0,
+      var(--ink) 14px,
+      transparent 14px,
+      transparent 28px
+    );
+    background-size: 56px 56px;
+  }
+
+  /* Halftone dot pattern (duotone vibe) */
+  .halftone {
+    background-image: radial-gradient(var(--ink) 1.6px, transparent 1.8px);
+    background-size: 16px 16px;
+  }
+
+  /* Big grid pattern */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(10, 10, 10, 0.08) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(10, 10, 10, 0.08) 2px, transparent 2px);
+    background-size: 64px 64px;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 2px var(--ink);
+    color: transparent;
+  }
+  .text-stroke-paper {
+    -webkit-text-stroke: 2px var(--paper);
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-rev,
+  .animate-bounce-ball,
+  .animate-stripe,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

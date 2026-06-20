@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CELESTIA — HUD / Sci-Fi FUI design system
+   Deep-space black, neon cyan + holographic blue, alert amber.
+   Thin 1px wireframe lines, monospaced telemetry, glow, scanlines.
+   ============================================================ */
+
+@theme {
+  --color-void: #020409;
+  --color-deep: #04070f;
+  --color-panel: rgba(6, 14, 26, 0.72);
+
+  --color-hud: #00f0ff;          /* neon cyan */
+  --color-holo: #0a84ff;         /* holographic blue */
+  --color-alert: #ff3b3b;        /* alert red */
+  --color-amber: #ffb31a;        /* warning amber */
+  --color-plasma: #b06bff;       /* plasma violet accent */
+
+  --color-line: rgba(0, 240, 255, 0.22);
+  --color-line-strong: rgba(0, 240, 255, 0.55);
+  --color-ink: #cfeefc;
+  --color-ink-dim: #6f93a8;
+
+  --font-display: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "Exo 2", sans-serif;
+
+  --radius: 0px;
+
+  --animate-accordion-down: accordion-down 0.3s ease-out;
+  --animate-accordion-up: accordion-up 0.3s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* layered deep-space field: nebula glows + faint HUD grid */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(10, 132, 255, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 20%, rgba(176, 107, 255, 0.12), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(0, 240, 255, 0.1), transparent 60%),
+      linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+      radial-gradient(circle at 50% 50%, #050b16 0%, var(--color-void) 70%);
+    background-size:
+      100% 100%, 100% 100%, 100% 100%,
+      44px 44px, 44px 44px, 100% 100%;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-hud);
+    color: var(--color-void);
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-deep); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--color-holo), var(--color-hud));
+    border: 2px solid var(--color-deep);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+  .font-body { font-family: var(--font-body); }
+
+  /* --- neon glow helpers --- */
+  .glow-text {
+    text-shadow: 0 0 6px rgba(0, 240, 255, 0.7), 0 0 18px rgba(0, 240, 255, 0.35);
+  }
+  .glow-text-soft {
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
+  }
+  .glow-amber {
+    text-shadow: 0 0 6px rgba(255, 179, 26, 0.8), 0 0 16px rgba(255, 179, 26, 0.4);
+  }
+  .glow-box {
+    box-shadow:
+      0 0 0 1px var(--color-line-strong),
+      0 0 18px rgba(0, 240, 255, 0.18),
+      inset 0 0 24px rgba(0, 240, 255, 0.06);
+  }
+  .glow-box-strong {
+    box-shadow:
+      0 0 0 1px var(--color-hud),
+      0 0 28px rgba(0, 240, 255, 0.4),
+      inset 0 0 20px rgba(0, 240, 255, 0.1);
+  }
+
+  /* --- glass HUD panel --- */
+  .hud-panel {
+    background:
+      linear-gradient(180deg, rgba(8, 18, 34, 0.78), rgba(4, 9, 18, 0.78));
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--color-line);
+    position: relative;
+  }
+
+  /* --- decorative corner brackets (the FUI signature) --- */
+  .hud-bracket::before,
+  .hud-bracket::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--color-hud);
+    pointer-events: none;
+  }
+  .hud-bracket::before {
+    top: -1px; left: -1px;
+    border-right: none; border-bottom: none;
+  }
+  .hud-bracket::after {
+    bottom: -1px; right: -1px;
+    border-left: none; border-top: none;
+  }
+
+  /* chamfered (clipped-corner) frame — pure FUI */
+  .chamfer {
+    clip-path: polygon(
+      14px 0, 100% 0, 100% calc(100% - 14px),
+      calc(100% - 14px) 100%, 0 100%, 0 14px
+    );
+  }
+  .chamfer-lg {
+    clip-path: polygon(
+      22px 0, 100% 0, 100% calc(100% - 22px),
+      calc(100% - 22px) 100%, 0 100%, 0 22px
+    );
+  }
+
+  /* --- scanline overlay --- */
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 240, 255, 0.05) 0px,
+      rgba(0, 240, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    mix-blend-mode: overlay;
+    z-index: 2;
+  }
+
+  /* dotted tech divider */
+  .hud-divider {
+    background-image: repeating-linear-gradient(
+      90deg, var(--color-line-strong) 0 6px, transparent 6px 12px
+    );
+    height: 1px;
+  }
+
+  /* --- animations --- */
+  .anim-scan { animation: scan 6s linear infinite; }
+  .anim-blink { animation: blink 1.4s steps(1) infinite; }
+  .anim-flicker { animation: flicker 4s linear infinite; }
+  .anim-sweep { animation: sweep 4s linear infinite; }
+  .anim-spin-slow { animation: spinSlow 24s linear infinite; }
+  .anim-spin-rev { animation: spinSlow 36s linear infinite reverse; }
+  .anim-pulse-ring { animation: pulseRing 2.6s ease-out infinite; }
+  .anim-ticker { animation: ticker 32s linear infinite; }
+  .anim-rise { animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0.15; }
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    47% { opacity: 1; }
+    48% { opacity: 0.55; }
+    49% { opacity: 1; }
+    72% { opacity: 1; }
+    73% { opacity: 0.7; }
+    74% { opacity: 1; }
+  }
+  @keyframes sweep {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes spinSlow {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulseRing {
+    0% { transform: scale(0.6); opacity: 0.9; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

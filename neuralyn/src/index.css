@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   NEURALYN — "Gradient Mesh / Aurora Evolved"
+   Multi-stop flowing mesh gradients, aurora/northern-lights blobs,
+   iridescent holographic borders, prismatic shimmer, hue-rotate motion.
+   ========================================================================= */
+
+@theme {
+  --color-bg: #05030f;
+  --color-bg-2: #0a0820;
+  --color-fg: #f4f1ff;
+  --color-muted: #a9a3cf;
+  --color-card: #0d0a23;
+  --color-border: #221c4a;
+
+  /* Aurora mesh palette — iridescent / prismatic */
+  --color-aurora-cyan: #38f5ff;
+  --color-aurora-blue: #4f7bff;
+  --color-aurora-violet: #9b5cff;
+  --color-aurora-magenta: #ff4fd8;
+  --color-aurora-rose: #ff6aa9;
+  --color-aurora-lime: #5cffb1;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --radius: 1.25rem;
+
+  --flow-duration: 11s;
+  --shimmer-intensity: 0.35;
+
+  --animate-aurora-flow: aurora-flow var(--flow-duration) ease-in-out infinite;
+  --animate-mesh-drift: mesh-drift 16s ease-in-out infinite;
+  --animate-hue-shift: hue-shift 14s linear infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-shimmer: shimmer 4.5s linear infinite;
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.25s ease-out;
+}
+
+@keyframes aurora-flow {
+  0%,
+  100% {
+    background-position: 0% 50%, 100% 50%, 50% 0%;
+  }
+  50% {
+    background-position: 100% 50%, 0% 50%, 50% 100%;
+  }
+}
+
+@keyframes mesh-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-3%, 4%, 0) scale(0.96);
+  }
+}
+
+@keyframes hue-shift {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-aurora-violet);
+    color: #fff;
+  }
+
+  /* shadcn primitive aliases mapped to the aurora theme */
+  :root {
+    --background: var(--color-bg);
+    --foreground: var(--color-fg);
+    --primary: var(--color-aurora-violet);
+    --primary-foreground: #ffffff;
+    --secondary: var(--color-card);
+    --secondary-foreground: var(--color-fg);
+    --muted-foreground: var(--color-muted);
+    --accent: #15103a;
+    --accent-foreground: var(--color-fg);
+    --input: var(--color-border);
+    --ring: var(--color-aurora-cyan);
+    --destructive: #ff5c7a;
+  }
+}
+
+@layer utilities {
+  /* ---- The signature: a living aurora mesh background ---- */
+  .aurora-mesh {
+    position: absolute;
+    inset: -25%;
+    background:
+      radial-gradient(
+        42% 55% at 18% 28%,
+        color-mix(in oklab, var(--color-aurora-violet) 85%, transparent) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        48% 60% at 82% 22%,
+        color-mix(in oklab, var(--color-aurora-cyan) 80%, transparent) 0%,
+        transparent 62%
+      ),
+      radial-gradient(
+        55% 65% at 50% 92%,
+        color-mix(in oklab, var(--color-aurora-magenta) 80%, transparent) 0%,
+        transparent 66%
+      ),
+      radial-gradient(
+        40% 50% at 72% 78%,
+        color-mix(in oklab, var(--color-aurora-blue) 75%, transparent) 0%,
+        transparent 60%
+      );
+    background-size: 200% 200%, 200% 200%, 220% 220%, 200% 200%;
+    filter: saturate(1.25) blur(40px);
+    animation: var(--animate-aurora-flow);
+    will-change: background-position, transform;
+  }
+
+  /* A second conic prismatic layer blended via screen for holographic depth */
+  .aurora-prism {
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(
+      from 0deg at 50% 50%,
+      var(--color-aurora-cyan),
+      var(--color-aurora-blue),
+      var(--color-aurora-violet),
+      var(--color-aurora-magenta),
+      var(--color-aurora-rose),
+      var(--color-aurora-lime),
+      var(--color-aurora-cyan)
+    );
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    filter: blur(80px);
+    animation: var(--animate-mesh-drift), var(--animate-hue-shift);
+    will-change: transform, filter;
+  }
+
+  /* Soft individual aurora blob */
+  .aurora-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+
+  /* Iridescent text — prismatic gradient clipped to glyphs */
+  .text-iridescent {
+    background: linear-gradient(
+      100deg,
+      var(--color-aurora-cyan),
+      var(--color-aurora-violet) 35%,
+      var(--color-aurora-magenta) 60%,
+      var(--color-aurora-rose) 80%,
+      var(--color-aurora-cyan)
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-shimmer);
+  }
+
+  /* Holographic / iridescent border via gradient ring */
+  .holo-ring {
+    position: relative;
+    background: color-mix(in oklab, var(--color-card) 78%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: var(--radius);
+  }
+  .holo-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-aurora-cyan) 70%, transparent),
+      color-mix(in oklab, var(--color-aurora-violet) 55%, transparent) 45%,
+      transparent 60%,
+      color-mix(in oklab, var(--color-aurora-magenta) 60%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Liquid-glass pill from spec, aurora-tinted */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.02);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(155, 92, 255, 0.55) 0%,
+      rgba(56, 245, 255, 0.2) 25%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(255, 255, 255, 0) 55%,
+      rgba(255, 79, 216, 0.25) 78%,
+      rgba(56, 245, 255, 0.55) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Aurora gradient button surface */
+  .btn-aurora {
+    background: linear-gradient(
+      100deg,
+      var(--color-aurora-cyan),
+      var(--color-aurora-violet) 45%,
+      var(--color-aurora-magenta)
+    );
+    background-size: 200% auto;
+    color: #07041a;
+    transition:
+      background-position 0.5s ease,
+      box-shadow 0.3s ease,
+      transform 0.2s ease;
+    box-shadow:
+      0 8px 30px -8px color-mix(in oklab, var(--color-aurora-violet) 70%, transparent),
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  }
+  .btn-aurora:hover {
+    background-position: right center;
+    box-shadow:
+      0 12px 44px -8px color-mix(in oklab, var(--color-aurora-magenta) 75%, transparent),
+      0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  }
+
+  .grain {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 3px 3px;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 40px color-mix(in oklab, var(--color-aurora-violet) 50%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

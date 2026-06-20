@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NEXAR — Glassmorphism design system
+   Frosted glass surfaces over a vibrant looping video.
+   backdrop-blur + translucent white fills + 1px light borders
+   + layered z-depth + light-reflection sheen.
+   ============================================================ */
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  /* vibrant base so glass always has color to refract */
+  --color-ink: #0b1020;
+  --color-mist: #f4f7ff;
+  --color-aqua: #36e0d2;
+  --color-iris: #7c7cff;
+  --color-violet: #c08bff;
+  --color-rose: #ff7ac2;
+  --color-amber: #ffc36b;
+
+  --radius-glass: 1.5rem;
+}
+
+:root {
+  --glass-blur: 18px;
+  --glass-fill: rgba(255, 255, 255, 0.14);
+  --glass-fill-strong: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --glass-border-soft: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 8px 32px rgba(8, 12, 32, 0.28);
+  --glass-shadow-lg: 0 24px 70px rgba(8, 12, 32, 0.45);
+  --ease-glass: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  border-color: var(--glass-border-soft);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-mist);
+  background: #060814;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(124, 124, 255, 0.5);
+  color: #fff;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ---- The core glass primitive ---- */
+.glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+}
+
+/* top-edge specular highlight that sells the "glass" read */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.06) 18%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  -webkit-mask: linear-gradient(#000 0 0);
+  mix-blend-mode: screen;
+}
+
+.glass-strong {
+  background: var(--glass-fill-strong);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-lg);
+}
+
+.glass-tint-iris {
+  background:
+    linear-gradient(135deg, rgba(124, 124, 255, 0.28), rgba(54, 224, 210, 0.12)),
+    var(--glass-fill);
+}
+
+.glass-tint-rose {
+  background:
+    linear-gradient(135deg, rgba(255, 122, 194, 0.26), rgba(192, 139, 255, 0.14)),
+    var(--glass-fill);
+}
+
+/* frosted nav pill */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(8, 12, 32, 0.35);
+}
+
+/* gradient text accent */
+.text-gradient {
+  background: linear-gradient(100deg, #fff 0%, #c08bff 45%, #36e0d2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* glowing aurora blobs behind glass to give it color to refract */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---- motion ---- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+.animate-floaty {
+  animation: floaty 9s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-drift {
+  animation: drift 22s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.glass-sheen:hover::after {
+  animation: sheen 0.9s ease forwards;
+}
+
+@keyframes shimmer-dot {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-dot {
+  animation: shimmer-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-fade-up {
+    opacity: 1;
+  }
+}
+
+/* focus rings — visible on the glass */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid rgba(124, 124, 255, 0.9);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060814;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 124, 255, 0.4);
+  border-radius: 9999px;
+}

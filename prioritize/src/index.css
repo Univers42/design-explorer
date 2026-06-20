@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* ============================================================
+   PRIORITIZE — FLAT DESIGN
+   2D, bold solid colors, NO gradients, NO shadows on flat
+   surfaces, clean 1-2px lines, simple geometric shapes,
+   icon-heavy, typography-forward. Fast 150-200ms transitions.
+   Limited palette (4-6 solid colors max).
+   ============================================================ */
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-handwriting: "Caveat", cursive;
+
+  /* Flat palette — solid, bright, limited (6 colors) */
+  --color-canvas: #fdfdfd;        /* app background */
+  --color-surface: #ffffff;       /* cards / blocks */
+  --color-ink: #141414;           /* primary text */
+  --color-ink-soft: #6b7280;      /* gray-500 */
+  --color-ink-faint: #9ca3af;     /* gray-400 */
+
+  --color-flat-blue: #2563eb;     /* primary action */
+  --color-flat-green: #16a34a;    /* success / done */
+  --color-flat-orange: #f97316;   /* energy / now */
+  --color-flat-red: #d32f2f;      /* pin / urgent */
+  --color-flat-yellow: #fff188;   /* sticky note */
+  --color-flat-purple: #7c3aed;   /* category */
+
+  --color-line: rgba(20, 20, 20, 0.1);
+
+  /* shadcn token bridge (kept FLAT — minimal shadows) */
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-flat-blue);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #eef2ff;
+  --color-secondary-foreground: var(--color-flat-blue);
+  --color-accent: #f3f4f6;
+  --color-accent-foreground: var(--color-ink);
+  --color-muted: #f3f4f6;
+  --color-muted-foreground: var(--color-ink-soft);
+  --color-destructive: var(--color-flat-red);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-flat-blue);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-ink);
+
+  /* Flat radii — small, consistent */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-flat-blue);
+    color: #fff;
+  }
+
+  /* Flat scrollbar — solid, no gradient */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eef0f3;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c7ccd3;
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-flat-blue);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flat-blue);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Dotted noise field used inside the hero card */
+  .flat-dots {
+    background-color: #ffffff;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(0, 0, 0, 0.08) 1px,
+      transparent 0
+    );
+    background-size: 20px 20px;
+  }
+
+  /* Flat fast transition baseline (150-200ms) */
+  .flat-trans {
+    transition-property: color, background-color, border-color, transform, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: ease;
+  }
+}
+
+/* Radix accordion height animation */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 180ms ease; }
+.animate-accordion-up { animation: accordion-up 180ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

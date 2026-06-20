@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   VITARA — "Soft UI Evolution"
+   Evolved neumorphism: one muted surface, soft multi-layer extruded shadows
+   (light from top-left + dark from bottom-right) that are SOFTER than flat yet
+   CLEARER than pure neumorphism, improved-contrast pastel accents (WCAG AA+),
+   rounded 10-14px, focus-visible 3px outline, 200-300ms motion.
+   ============================================================================ */
+
+@theme {
+  --font-sans: "Manrope", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Inria Serif", Georgia, serif;
+
+  /* The single muted surface everything is extruded from */
+  --color-surface: #eef1f6;
+  --color-surface-2: #e6eaf1;
+  --color-surface-raised: #f3f6fb;
+
+  /* Improved-contrast pastel accents */
+  --color-soft-blue: #4f86c6;
+  --color-soft-blue-tint: #d7e6f7;
+  --color-soft-pink: #d96a8e;
+  --color-soft-pink-tint: #f6dbe5;
+  --color-soft-green: #3f9d7a;
+  --color-soft-green-tint: #d3eee2;
+  --color-soft-violet: #7b6bd6;
+  --color-soft-violet-tint: #e2ddf7;
+
+  /* Text hierarchy — AA+ on the muted surface */
+  --color-ink: #1f2733;
+  --color-ink-soft: #4a5568;
+  --color-ink-mute: #6b7688;
+
+  /* shadcn token bridge so copied ui/* components inherit the style */
+  --color-background: #eef1f6;
+  --color-foreground: #1f2733;
+  --color-primary: #2d3a4d;
+  --color-primary-foreground: #f3f6fb;
+  --color-secondary: #e6eaf1;
+  --color-secondary-foreground: #1f2733;
+  --color-accent: #d7e6f7;
+  --color-accent-foreground: #1f2733;
+  --color-muted: #e6eaf1;
+  --color-muted-foreground: #6b7688;
+  --color-destructive: #d96a8e;
+  --color-border: #d6dce6;
+  --color-input: #d6dce6;
+  --color-ring: #4f86c6;
+
+  --radius: 12px;
+
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.25s ease-out;
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* Word-by-word hero reveal (per spec) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeUp { animation: fadeUp 0.6s ease-out forwards; }
+
+/* spec utilities */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.07em;
+  }
+  ::selection {
+    background: var(--color-soft-blue-tint);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-soft-blue);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+@layer utilities {
+  /* === The signature Soft UI Evolution shadow set ===
+     Softer than flat, clearer than pure neumorphism: a real elevation read
+     plus the dual-source extruded depth. */
+  .soft-raised {
+    background: linear-gradient(145deg, var(--color-surface-raised), var(--color-surface-2));
+    box-shadow:
+      -8px -8px 18px rgba(255, 255, 255, 0.9),
+      8px 8px 20px rgba(163, 177, 198, 0.45),
+      0 2px 4px rgba(31, 39, 51, 0.04);
+  }
+  .soft-raised-sm {
+    background: linear-gradient(145deg, var(--color-surface-raised), var(--color-surface-2));
+    box-shadow:
+      -4px -4px 10px rgba(255, 255, 255, 0.85),
+      4px 4px 12px rgba(163, 177, 198, 0.4),
+      0 1px 2px rgba(31, 39, 51, 0.04);
+  }
+  .soft-inset {
+    background: var(--color-surface);
+    box-shadow:
+      inset -4px -4px 10px rgba(255, 255, 255, 0.85),
+      inset 5px 5px 12px rgba(163, 177, 198, 0.5);
+  }
+  .soft-flat {
+    background: var(--color-surface);
+    box-shadow:
+      -6px -6px 14px rgba(255, 255, 255, 0.8),
+      6px 6px 16px rgba(163, 177, 198, 0.4);
+  }
+  /* Pressed / active state (evolved: scale + invert to inset) */
+  .soft-press:active {
+    box-shadow:
+      inset -3px -3px 8px rgba(255, 255, 255, 0.8),
+      inset 4px 4px 10px rgba(163, 177, 198, 0.5);
+    transform: scale(0.985);
+  }
+  .transition-soft {
+    transition-property: box-shadow, transform, background-color, color, border-color, opacity;
+    transition-duration: 250ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-fadeUp { opacity: 1 !important; transform: none !important; }
+}

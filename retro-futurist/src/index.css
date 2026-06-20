@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Mainframe — retro-futurist, neon, cinematic (ui-ux-pro-max direction):
+ * deep indigo-black void + neon magenta / cyan / electric-blue, with a
+ * subtle CRT scanline atmosphere. Space Grotesk display, Chakra Petch UI,
+ * Space Mono for terminal/typewriter accents.
+ */
+:root {
+  --radius: 0.5rem;
+
+  --background: #05010f;
+  --foreground: #f4f1ff;
+
+  --card: #0c0820;
+  --card-foreground: #f4f1ff;
+  --popover: #0c0820;
+  --popover-foreground: #f4f1ff;
+
+  --primary: #ff2db9;
+  --primary-foreground: #07010f;
+  --secondary: #140d2e;
+  --secondary-foreground: #f4f1ff;
+  --muted: #140d2e;
+  --muted-foreground: #9b91c7;
+  --accent: #140d2e;
+  --accent-foreground: #f4f1ff;
+
+  --destructive: #ff4d6d;
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: #ff2db9;
+
+  /* neon palette */
+  --neon-magenta: #ff2db9;
+  --neon-cyan: #2df0ff;
+  --neon-blue: #5b6dff;
+  --neon-amber: #ffb13d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-magenta: var(--neon-magenta);
+  --color-cyan: var(--neon-cyan);
+  --color-blue: var(--neon-blue);
+  --color-amber: var(--neon-amber);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 10px);
+
+  --font-sans: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Chakra Petch", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Space Grotesk", sans-serif;
+  }
+  .font-mono {
+    font-family: "Space Mono", monospace;
+  }
+
+  .glass {
+    background: rgba(20, 13, 46, 0.5);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--neon-cyan) 0%,
+      #ffffff 38%,
+      var(--neon-magenta) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .neon-magenta {
+    color: var(--neon-magenta);
+    text-shadow: 0 0 12px rgba(255, 45, 185, 0.65);
+  }
+  .neon-cyan {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 12px rgba(45, 240, 255, 0.65);
+  }
+  .glow-magenta {
+    box-shadow: 0 0 0 1px rgba(255, 45, 185, 0.35),
+      0 0 28px -6px rgba(255, 45, 185, 0.6);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 0 1px rgba(45, 240, 255, 0.3),
+      0 0 28px -6px rgba(45, 240, 255, 0.55);
+  }
+
+  /* grid floor + scanline atmosphere */
+  .rf-grid {
+    background-image:
+      linear-gradient(rgba(91, 109, 255, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91, 109, 255, 0.12) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
+  }
+  .rf-scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.18) 0px,
+      rgba(0, 0, 0, 0.18) 1px,
+      transparent 2px,
+      transparent 3px
+    );
+  }
+
+  /* animated neon aurora fallback behind the cinematic video */
+  .rf-aurora {
+    width: 75vw;
+    height: 75vw;
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .rf-aurora-1 {
+    top: -22%;
+    left: -12%;
+    background: radial-gradient(circle, rgba(255, 45, 185, 0.6), transparent 60%);
+    animation: rf-drift-1 26s ease-in-out infinite alternate;
+  }
+  .rf-aurora-2 {
+    right: -14%;
+    bottom: -24%;
+    background: radial-gradient(circle, rgba(45, 240, 255, 0.5), transparent 60%);
+    animation: rf-drift-2 32s ease-in-out infinite alternate;
+  }
+  .rf-aurora-3 {
+    top: 20%;
+    right: 8%;
+    width: 45vw;
+    height: 45vw;
+    background: radial-gradient(circle, rgba(91, 109, 255, 0.45), transparent 60%);
+    animation: rf-drift-1 38s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes rf-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(12vw, 9vh) scale(1.15); }
+}
+@keyframes rf-drift-2 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-11vw, -7vh) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

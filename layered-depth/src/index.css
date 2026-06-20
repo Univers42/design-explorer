@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Qelora — "Layered Depth": dark, warm, editorial architecture studio.
+ * Spec palette: near-black #0e0c0a base, warm bone overlays, frosted glass.
+ * Type: Zimula Trial (Med/Bd) primary + Cinzel display accents (fallbacks
+ * so the site reads premium even if the trial webfont CDN is slow/blocked).
+ */
+:root {
+  --radius: 0.5rem;
+
+  /* Spec core */
+  --ink: #0e0c0a;
+  --ink-2: #100e0c;
+  --bone: #f5f0e6;
+  --bone-2: #ebe6da;
+
+  --background: #0e0c0a;
+  --foreground: #f5f0e6;
+
+  --card: #161310;
+  --card-foreground: #f5f0e6;
+  --popover: #14110e;
+  --popover-foreground: #f5f0e6;
+
+  /* warm brass accent for premium editorial feel */
+  --primary: #c9a36b;
+  --primary-foreground: #0e0c0a;
+  --secondary: #1c1815;
+  --secondary-foreground: #f5f0e6;
+  --muted: #1c1815;
+  --muted-foreground: #9a9085;
+  --accent: #1c1815;
+  --accent-foreground: #f5f0e6;
+
+  --destructive: #d4574a;
+  --border: rgba(245, 240, 230, 0.1);
+  --input: rgba(245, 240, 230, 0.16);
+  --ring: #c9a36b;
+
+  --brass: #c9a36b;
+  --brass-soft: #e0c79a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-bone: var(--bone);
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 10px);
+
+  --font-sans: "Zimula Trial Med", "Josefin Sans", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-display: "Cinzel", "Zimula Trial Bd", Georgia, serif;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.24s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--brass);
+    color: var(--ink);
+  }
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e0c0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(201, 163, 107, 0.35);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(201, 163, 107, 0.55);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .glass {
+    background: rgba(245, 240, 230, 0.05);
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    border: 1px solid rgba(245, 240, 230, 0.1);
+  }
+  .glass-bone {
+    background: rgba(248, 245, 240, 0.88);
+    backdrop-filter: blur(20px) saturate(120%);
+    -webkit-backdrop-filter: blur(20px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-gradient-brass {
+    background-image: linear-gradient(
+      100deg,
+      #f5f0e6 0%,
+      var(--brass-soft) 50%,
+      var(--brass) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Animated warm fallback that lives behind every video */
+  .qx-aura {
+    position: absolute;
+    width: 75vw;
+    height: 75vw;
+    border-radius: 9999px;
+    filter: blur(120px);
+    opacity: 0.45;
+    will-change: transform;
+  }
+  .qx-aura-1 {
+    top: -20%;
+    left: -12%;
+    background: radial-gradient(
+      circle,
+      rgba(201, 163, 107, 0.5),
+      transparent 62%
+    );
+    animation: qx-drift-1 30s ease-in-out infinite alternate;
+  }
+  .qx-aura-2 {
+    right: -14%;
+    bottom: -22%;
+    background: radial-gradient(
+      circle,
+      rgba(120, 92, 60, 0.55),
+      transparent 62%
+    );
+    animation: qx-drift-2 38s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes qx-drift-1 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(12vw, 9vh) scale(1.18);
+  }
+}
+@keyframes qx-drift-2 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-11vw, -7vh) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

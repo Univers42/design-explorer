@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ============================================================
+   PULSE — "Vibrant & Block-based"
+   Bold block layouts · neon/vivid palette · hard offset shadows
+   geometric shapes · big type · animated patterns · scroll-snap
+   ============================================================ */
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Vibrant block palette */
+  --color-ink: #0b0b0f;
+  --color-paper: #fdf7ec;        /* warm off-white canvas */
+  --color-neon: #39ff14;         /* neon green */
+  --color-purple: #bf00ff;       /* electric purple */
+  --color-pink: #ff1493;         /* vivid pink */
+  --color-cyan: #00ffff;         /* bright cyan */
+  --color-sun: #ffaa00;          /* sunburst */
+  --color-blue: #2b6bff;         /* electric blue */
+}
+
+:root {
+  --block-gap: 28px;
+  --radius-block: 22px;
+  --border-w: 3px;
+  --shadow-hard: 8px 8px 0 0 var(--color-ink);
+  --shadow-hard-lg: 12px 12px 0 0 var(--color-ink);
+  --shadow-hard-sm: 5px 5px 0 0 var(--color-ink);
+}
+
+* {
+  border-color: var(--color-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01";
+  /* animated dotted/grid pattern under everything */
+  background-image:
+    radial-gradient(var(--color-ink) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  background-position: 0 0;
+  animation: pulse-drift 28s linear infinite;
+}
+
+@keyframes pulse-drift {
+  from { background-position: 0 0; }
+  to   { background-position: 260px 260px; }
+}
+
+/* ---------- block primitives ---------- */
+.block {
+  border: var(--border-w) solid var(--color-ink);
+  border-radius: var(--radius-block);
+  box-shadow: var(--shadow-hard);
+}
+.block-sm { box-shadow: var(--shadow-hard-sm); }
+.block-lg { box-shadow: var(--shadow-hard-lg); }
+
+.block-hover {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.block-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 12px 12px 0 0 var(--color-ink);
+}
+.block-press {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.block-press:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+
+/* display type */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+.label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* marquee */
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* spin badge */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 14s linear infinite; }
+
+/* growing bar entrance */
+@keyframes bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* accordion (radix --radix-accordion-content-height) */
+@keyframes accordion-down {
+  from { height: 0; }
+  to   { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to   { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-accordion-up { animation: accordion-up 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* hero blob float */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50%      { transform: translateY(-14px) rotate(var(--rot, 0deg)); }
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+/* scroll-snap container */
+.snap-y {
+  scroll-snap-type: y proximity;
+}
+.snap-start { scroll-snap-align: start; scroll-margin-top: 96px; }
+
+/* focus visibility */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 3px;
+}
+
+/* utility: striped accent bar */
+.stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-ink) 0,
+    var(--color-ink) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  body { animation: none; }
+}

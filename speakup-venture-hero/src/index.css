@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   SPEAKUP — "PIXEL ART" design system
+   8-bit / 16-bit arcade aesthetic: crisp pixel grid, hard pixel-shadow
+   borders, NES-inspired palette, Press Start 2P + VT323, scanlines,
+   frame-by-frame sprite motion, image-rendering: pixelated.
+   ========================================================================= */
+
+@theme {
+  /* ----- NES / arcade palette ----- */
+  --color-void: #0b0420;        /* deep purple-black background */
+  --color-void-2: #160a36;      /* secondary surface */
+  --color-night: #1f1147;       /* card surface */
+  --color-ink: #07020f;         /* hard pixel shadow / outlines */
+
+  --color-paper: #f4f1ff;       /* light text */
+  --color-mist: #b8a9e8;        /* muted text */
+
+  --color-arcade-red: #ff3b54;  /* primary CTA red */
+  --color-arcade-blue: #2f7bff; /* secondary blue */
+  --color-coin: #ffd23f;        /* coin yellow */
+  --color-slime: #3ff07a;       /* score green */
+  --color-magenta: #ff5cd6;     /* accent magenta */
+  --color-cyan: #38e8ff;        /* accent cyan */
+  --color-orange: #ff9b3f;      /* accent orange */
+
+  --font-pixel: "Press Start 2P", system-ui, monospace;
+  --font-terminal: "VT323", monospace;
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  /* pixel grid unit */
+  --pixel: 4px;
+}
+
+/* Default everything to sharp rendering for the pixel aesthetic. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  background-color: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-terminal);
+  font-size: 20px;
+  /* hard, retro text rendering */
+  -webkit-font-smoothing: none;
+  text-rendering: geometricPrecision;
+}
+
+#root {
+  isolation: isolate;
+}
+
+img,
+svg,
+video {
+  image-rendering: pixelated;
+}
+
+::selection {
+  background: var(--color-coin);
+  color: var(--color-ink);
+}
+
+/* ---------- PIXEL UTILITIES ---------- */
+
+/* Hard stepped "pixel" drop shadow (no blur — that's the whole point). */
+.pixel-shadow {
+  box-shadow:
+    4px 0 0 0 var(--color-ink),
+    -4px 0 0 0 var(--color-ink),
+    0 4px 0 0 var(--color-ink),
+    0 -4px 0 0 var(--color-ink),
+    8px 8px 0 0 var(--color-ink);
+}
+.pixel-shadow-sm {
+  box-shadow:
+    4px 0 0 0 var(--color-ink),
+    -4px 0 0 0 var(--color-ink),
+    0 4px 0 0 var(--color-ink),
+    0 -4px 0 0 var(--color-ink),
+    4px 4px 0 0 var(--color-ink);
+}
+.pixel-shadow-lg {
+  box-shadow:
+    4px 0 0 0 var(--color-ink),
+    -4px 0 0 0 var(--color-ink),
+    0 4px 0 0 var(--color-ink),
+    0 -4px 0 0 var(--color-ink),
+    12px 12px 0 0 var(--color-ink);
+}
+
+/* Colored offset shadow (drop) for cards. */
+.drop-coin { box-shadow: 8px 8px 0 0 var(--color-coin); }
+.drop-red { box-shadow: 8px 8px 0 0 var(--color-arcade-red); }
+.drop-cyan { box-shadow: 8px 8px 0 0 var(--color-cyan); }
+.drop-magenta { box-shadow: 8px 8px 0 0 var(--color-magenta); }
+.drop-slime { box-shadow: 8px 8px 0 0 var(--color-slime); }
+
+/* A genuinely jagged "pixel" border via stepped clip-path corners. */
+.pixel-box {
+  position: relative;
+  background: var(--color-night);
+  border: var(--pixel) solid var(--color-ink);
+}
+
+/* "Pressed" interaction — nudge into the shadow like a real arcade button. */
+.pixel-press {
+  transition: transform 60ms steps(2), box-shadow 60ms steps(2);
+}
+.pixel-press:hover {
+  transform: translate(-2px, -2px);
+}
+.pixel-press:active {
+  transform: translate(4px, 4px);
+  box-shadow:
+    4px 0 0 0 var(--color-ink),
+    -4px 0 0 0 var(--color-ink),
+    0 4px 0 0 var(--color-ink),
+    0 -4px 0 0 var(--color-ink),
+    0 0 0 0 var(--color-ink) !important;
+}
+
+/* CRT scanline overlay. */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  z-index: 40;
+  mix-blend-mode: multiply;
+}
+
+/* Checkerboard "dither" backdrop, the classic 1-bit pattern. */
+.dither {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Pixel grid lines (the "tilemap"). */
+.tilegrid {
+  background-image:
+    linear-gradient(to right, rgba(184, 169, 232, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 169, 232, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Stepped (non-smooth) text shadow stack for "extruded pixel" headings. */
+.text-pixel-shadow {
+  text-shadow:
+    3px 3px 0 var(--color-ink),
+    6px 6px 0 rgba(7, 2, 15, 0.55);
+}
+.text-pixel-glow {
+  text-shadow:
+    0 0 0 var(--color-ink),
+    3px 3px 0 var(--color-ink);
+}
+
+/* ---------- SPRITE / FRAME-BY-FRAME ANIMATIONS ---------- */
+
+/* Blinking cursor / "PRESS START" — steps, no fade. */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.anim-blink { animation: blink 1s steps(1) infinite; }
+
+/* 2-frame coin spin via scaleX steps. */
+@keyframes coinspin {
+  0% { transform: scaleX(1); }
+  25% { transform: scaleX(0.25); }
+  50% { transform: scaleX(-1); }
+  75% { transform: scaleX(0.25); }
+  100% { transform: scaleX(1); }
+}
+.anim-coin { animation: coinspin 0.9s steps(4) infinite; }
+
+/* Sprite "bob" — discrete vertical hops, not a smooth float. */
+@keyframes bob {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+.anim-bob { animation: bob 0.8s steps(2) infinite; }
+
+/* Marquee scroll for the ticker. */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.anim-marquee { animation: marquee 22s linear infinite; }
+
+/* Color cycle for the headline (palette swap, hard steps). */
+@keyframes palettecycle {
+  0% { color: var(--color-coin); }
+  33% { color: var(--color-magenta); }
+  66% { color: var(--color-cyan); }
+  100% { color: var(--color-coin); }
+}
+.anim-palette { animation: palettecycle 2.4s steps(1) infinite; }
+
+/* Loading bar fill. */
+@keyframes loadbar {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+/* Reduced motion: kill the discrete loops. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accordion (radix) keyframes restyled hard/instant-ish. */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.18s steps(6); }
+.animate-accordion-up { animation: accordion-up 0.18s steps(6); }
+
+/* Focus ring — chunky pixel ring, never a soft halo. */
+*:focus-visible {
+  outline: var(--pixel) solid var(--color-coin);
+  outline-offset: var(--pixel);
+}

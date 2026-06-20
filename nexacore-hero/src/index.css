@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   NexaCore — SKEUOMORPHISM
+   A machined "control deck": brushed aluminium, glossy glass, embossed
+   bezels, leather/felt textures, real multi-layer shadows, LED indicators,
+   etched & engraved type, tactile press physics. Light, tangible, premium.
+   ========================================================================= */
+
+@theme {
+  --color-background: #d9d6cf;       /* warm aluminium / off-bone surface */
+  --color-foreground: #26241f;       /* engraved charcoal text */
+  --color-muted: #6d685e;            /* etched secondary text */
+
+  --color-panel: #e7e3da;            /* raised panel face */
+  --color-panel-low: #cdc8bd;        /* recessed channel */
+  --color-metal: #c4c0b6;            /* brushed metal mid-tone */
+
+  --color-brass: #c69a4e;            /* warm brass accent */
+  --color-brass-light: #efd49a;
+  --color-copper: #b06a3a;
+  --color-led: #4ade80;              /* status LED green */
+  --color-led-amber: #f6a609;
+  --color-rivet: #8d887c;
+
+  --color-ink: #1c1b17;              /* deep felt/leather ink */
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-bezel: 1.5rem;
+
+  --animate-led-pulse: led-pulse 2.4s ease-in-out infinite;
+  --animate-needle: needle 6s ease-in-out infinite;
+  --animate-shine: shine 5s linear infinite;
+}
+
+@layer base {
+  * {
+    border-color: rgba(40, 36, 28, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    /* Brushed-metal ground: warm radial sheen + fine vertical grain. */
+    background-color: #d4d0c8;
+    background-image:
+      radial-gradient(1200px 600px at 50% -10%, rgba(255, 252, 244, 0.9), transparent 60%),
+      radial-gradient(900px 500px at 100% 110%, rgba(198, 154, 78, 0.12), transparent 55%),
+      linear-gradient(180deg, #e3dfd6 0%, #d0ccc3 40%, #c6c2b8 100%),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.02) 1px 2px);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: #20140a;
+  }
+
+  /* Engraved display headings */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+
+  /* ---- TEXTURES ---- */
+  /* Fine noise/grain overlay (data-URI SVG fractal noise). */
+  .tex-noise {
+    position: relative;
+  }
+  .tex-noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Brushed-aluminium fill */
+  .tex-brushed {
+    background-color: #cfcabf;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 22%),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0) 30%),
+      repeating-linear-gradient(90deg,
+        rgba(255, 255, 255, 0.18) 0 1px,
+        rgba(0, 0, 0, 0.05) 1px 2px,
+        rgba(255, 255, 255, 0.06) 2px 3px);
+  }
+
+  /* Green leather / felt console inlay */
+  .tex-leather {
+    background-color: #1f3a2c;
+    background-image:
+      radial-gradient(120% 120% at 50% 0%, rgba(120, 200, 150, 0.16), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)' opacity='0.5'/%3E%3C/svg%3E");
+    background-blend-mode: overlay;
+  }
+
+  /* ---- COMPLEX 8–12 STOP GRADIENTS ---- */
+  .grad-brass {
+    background-image: linear-gradient(
+      160deg,
+      #fff2d4 0%,
+      #f3d79f 12%,
+      #e2bb6f 26%,
+      #c69a4e 40%,
+      #a87a36 55%,
+      #d6ac5c 68%,
+      #f0cf8e 80%,
+      #c89a4c 92%,
+      #8a6224 100%
+    );
+  }
+  .grad-steel {
+    background-image: linear-gradient(
+      175deg,
+      #ffffff 0%,
+      #f1efe9 10%,
+      #ddd9cf 24%,
+      #c9c4b9 40%,
+      #b6b1a5 52%,
+      #cdc8bd 64%,
+      #e6e2d9 78%,
+      #c4bfb4 90%,
+      #9c9789 100%
+    );
+  }
+
+  /* ---- MULTI-LAYER SHADOWS ---- */
+  /* Raised panel (extruded toward viewer) */
+  .sk-raised {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 -1px 0 rgba(0, 0, 0, 0.08) inset,
+      0 2px 3px rgba(0, 0, 0, 0.1),
+      0 10px 20px -6px rgba(0, 0, 0, 0.28),
+      0 26px 48px -18px rgba(0, 0, 0, 0.4);
+  }
+  /* Recessed / debossed channel (pressed in) */
+  .sk-inset {
+    box-shadow:
+      0 2px 5px rgba(0, 0, 0, 0.28) inset,
+      0 -1px 2px rgba(255, 255, 255, 0.7) inset,
+      0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  /* Pillowy raised button */
+  .sk-key {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.95) inset,
+      0 -2px 4px rgba(0, 0, 0, 0.18) inset,
+      0 3px 1px rgba(255, 255, 255, 0.5),
+      0 6px 12px -2px rgba(0, 0, 0, 0.4),
+      0 14px 22px -10px rgba(0, 0, 0, 0.5);
+  }
+  .sk-key-press {
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.35) inset,
+      0 1px 0 rgba(255, 255, 255, 0.4) inset;
+  }
+  /* Etched / engraved text (debossed into metal) */
+  .sk-engrave {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 -1px 1px rgba(0, 0, 0, 0.25);
+  }
+  /* Embossed light text on dark felt */
+  .sk-emboss-dark {
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6), 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Glossy glass reflection sweep */
+  .sk-gloss {
+    position: relative;
+    overflow: hidden;
+  }
+  .sk-gloss::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 48%;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  /* Stitched leather edge */
+  .sk-stitch {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.45) inset,
+      0 0 0 6px rgba(255, 255, 255, 0.02) inset;
+    border: 2px dashed rgba(214, 200, 160, 0.45);
+  }
+
+  /* LED dot */
+  .sk-led {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.3),
+      0 0 6px 1px currentColor,
+      0 0 14px 2px currentColor;
+  }
+}
+
+/* ---- KEYFRAMES ---- */
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; filter: brightness(1.1); }
+  50% { opacity: 0.55; filter: brightness(0.8); }
+}
+@keyframes needle {
+  0%, 100% { transform: rotate(-38deg); }
+  50% { transform: rotate(42deg); }
+}
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  60%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+/* Animated gradient fallback behind the hero video. */
+.nc-aurora {
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+.nc-aurora-1 {
+  top: -20%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(198, 154, 78, 0.7), transparent 65%);
+  animation: nc-float-1 18s ease-in-out infinite;
+}
+.nc-aurora-2 {
+  bottom: -25%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.45), transparent 65%);
+  animation: nc-float-2 22s ease-in-out infinite;
+}
+@keyframes nc-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8%, 10%) scale(1.12); }
+}
+@keyframes nc-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-10%, -8%) scale(0.92); }
+}
+
+/* Radix accordion height animation (used by ui/accordion). */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.25s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

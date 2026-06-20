@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ============================================================
+   RIVR — CYBERPUNK UI
+   Deep void background, neon cyan/magenta/lime, chamfered HUD
+   panels, CRT scanlines, glitch, terminal mono typography.
+   ============================================================ */
+
+@theme {
+  --color-void: #05060a;
+  --color-void-2: #0a0d16;
+  --color-panel: #0d1120;
+  --color-panel-2: #11162a;
+  --color-grid: rgba(0, 240, 255, 0.06);
+
+  --color-neon-cyan: #00f0ff;
+  --color-neon-magenta: #ff2bd6;
+  --color-neon-lime: #adff2f;
+  --color-neon-violet: #7c5cff;
+  --color-neon-amber: #ffb000;
+
+  --color-ink: #e6f7ff;
+  --color-ink-dim: #7e8aa6;
+  --color-ink-faint: #4a5570;
+
+  --color-border-neon: rgba(0, 240, 255, 0.22);
+  --color-border-hot: rgba(255, 43, 214, 0.28);
+
+  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* shadcn semantic color tokens (so Button/Input/Accordion utilities resolve) */
+  --color-background: #05060a;
+  --color-foreground: #e6f7ff;
+  --color-primary: #00f0ff;
+  --color-primary-foreground: #05060a;
+  --color-secondary: #11162a;
+  --color-secondary-foreground: #e6f7ff;
+  --color-accent: #11162a;
+  --color-accent-foreground: #00f0ff;
+  --color-muted: #0d1120;
+  --color-muted-foreground: #7e8aa6;
+  --color-destructive: #ff2b5c;
+  --color-border: rgba(0, 240, 255, 0.22);
+  --color-input: rgba(0, 240, 255, 0.22);
+  --color-ring: #00f0ff;
+
+  --shadow-neon-cyan: 0 0 0 1px rgba(0, 240, 255, 0.35),
+    0 0 24px rgba(0, 240, 255, 0.35), inset 0 0 22px rgba(0, 240, 255, 0.07);
+  --shadow-neon-magenta: 0 0 0 1px rgba(255, 43, 214, 0.4),
+    0 0 26px rgba(255, 43, 214, 0.4), inset 0 0 22px rgba(255, 43, 214, 0.08);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border-neon);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  :root {
+    font-family: var(--font-mono);
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--color-ink);
+    background-color: var(--color-void);
+    background-image:
+      radial-gradient(900px 500px at 12% -8%, rgba(0, 240, 255, 0.1), transparent 60%),
+      radial-gradient(800px 520px at 92% 4%, rgba(255, 43, 214, 0.09), transparent 60%),
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: var(--color-neon-magenta);
+    color: #05060a;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+  /* Neon scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #06080f; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00f0ff, #7c5cff);
+    border: 2px solid #06080f;
+    border-radius: 0;
+  }
+}
+
+/* ---------- HUD utilities ---------- */
+@utility chamfer {
+  clip-path: polygon(
+    14px 0, 100% 0, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0 100%, 0 14px
+  );
+}
+@utility chamfer-sm {
+  clip-path: polygon(
+    9px 0, 100% 0, 100% calc(100% - 9px),
+    calc(100% - 9px) 100%, 0 100%, 0 9px
+  );
+}
+@utility chamfer-lg {
+  clip-path: polygon(
+    24px 0, 100% 0, 100% calc(100% - 24px),
+    calc(100% - 24px) 100%, 0 100%, 0 24px
+  );
+}
+
+.neon-text {
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.6), 0 0 22px rgba(0, 240, 255, 0.35);
+}
+.neon-text-magenta {
+  text-shadow: 0 0 6px rgba(255, 43, 214, 0.6), 0 0 22px rgba(255, 43, 214, 0.4);
+}
+.neon-text-lime {
+  text-shadow: 0 0 6px rgba(173, 255, 47, 0.55), 0 0 20px rgba(173, 255, 47, 0.3);
+}
+
+/* ---------- CRT scanlines overlay (global) ---------- */
+.crt-scanlines::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+.crt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* CRT flicker */
+@keyframes crtFlicker {
+  0%, 100% { opacity: 0.5; }
+  48% { opacity: 0.46; }
+  50% { opacity: 0.58; }
+  52% { opacity: 0.47; }
+}
+.crt-flicker::before { animation: crtFlicker 4.5s infinite steps(1); }
+
+/* ---------- Glitch ---------- */
+@keyframes glitchShift {
+  0% { clip-path: inset(0 0 85% 0); transform: translate(0); }
+  20% { clip-path: inset(35% 0 40% 0); transform: translate(-2px, 1px); }
+  40% { clip-path: inset(70% 0 8% 0); transform: translate(2px, -1px); }
+  60% { clip-path: inset(15% 0 60% 0); transform: translate(-1px, 0); }
+  80% { clip-path: inset(55% 0 20% 0); transform: translate(1px, 1px); }
+  100% { clip-path: inset(0 0 85% 0); transform: translate(0); }
+}
+.glitch { position: relative; }
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch::before {
+  color: var(--color-neon-magenta);
+  animation: glitchShift 2.6s infinite linear alternate-reverse;
+  opacity: 0.85;
+  mix-blend-mode: screen;
+}
+.glitch::after {
+  color: var(--color-neon-cyan);
+  animation: glitchShift 3.1s infinite linear alternate-reverse;
+  opacity: 0.8;
+  mix-blend-mode: screen;
+}
+
+/* ---------- Scanner sweep line ---------- */
+@keyframes scanSweep {
+  0% { transform: translateY(-120%); }
+  100% { transform: translateY(120%); }
+}
+.scan-line {
+  background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.5), transparent);
+  animation: scanSweep 5s linear infinite;
+}
+
+/* ---------- Marquee ticker ---------- */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker 28s linear infinite; }
+
+/* ---------- Accordion ---------- */
+@keyframes accordion-down {
+  from { height: 0; } to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); } to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.25s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.25s ease-out; }
+
+/* ---------- Pulse glow for orbs ---------- */
+@keyframes orbPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+.orb-pulse { animation: orbPulse 7s ease-in-out infinite; }
+
+/* HUD corner brackets via background */
+.hud-corners {
+  position: relative;
+}
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--color-neon-cyan);
+  pointer-events: none;
+}
+.hud-corners::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.hud-corners::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================================
+   NIMBUS GRID — Signature style: "DIMENSIONAL LAYERING"
+   Depth through z-index stacking, a 4-level elevation shadow scale,
+   overlapping floating cards, backdrop-blur hierarchy and parallax.
+   Palette: warm-gold dark (per spec). The depth system is the personality.
+   ========================================================================= */
+
+@theme {
+  --color-bg: #17130d;
+  --color-bg-2: #1e1810;
+  --color-ink: #fff4d5;
+  --color-muted: #dacaa1;
+  --color-line: rgba(255, 240, 199, 0.28);
+  --color-glass: rgba(255, 239, 199, 0.16);
+  --color-glass-strong: rgba(255, 239, 199, 0.24);
+  --color-accent: #ead09a;
+  --color-accent-2: #ffd879;
+  --color-deep: #4d3f24;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius: 8px;
+
+  /* Dimensional Layering — 4-level elevation scale, warm-tinted shadows */
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --elevation-2: 0 6px 16px -4px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --elevation-3: 0 18px 40px -10px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.45);
+  --elevation-4: 0 40px 80px -16px rgba(0, 0, 0, 0.7), 0 14px 30px rgba(0, 0, 0, 0.5);
+
+  /* warm glow halos that read as "light above the surface" */
+  --glow-accent: 0 0 0 1px rgba(255, 216, 121, 0.25), 0 18px 50px -12px rgba(255, 216, 121, 0.35);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 216, 121, 0.18), transparent 28rem),
+    var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.375;
+  letter-spacing: 0.0175rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-accent-2);
+  color: var(--color-bg);
+}
+
+/* ---- Layered ambient field: stacked depth planes behind content ---- */
+.depth-field {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+  overflow: hidden;
+}
+.depth-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+}
+
+/* ---- The reusable "layer card" — the core of Dimensional Layering ---- */
+.layer-card {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--color-line);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 239, 199, 0.07),
+    rgba(255, 239, 199, 0.02)
+  );
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: var(--elevation-2);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* top inner highlight = the card catches light from above (depth cue) */
+.layer-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.12),
+    transparent 40%
+  );
+  mask: linear-gradient(#000, transparent 60%);
+}
+.layer-card.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--elevation-4), var(--glow-accent);
+}
+
+.elev-1 { box-shadow: var(--elevation-1); }
+.elev-2 { box-shadow: var(--elevation-2); }
+.elev-3 { box-shadow: var(--elevation-3); }
+.elev-4 { box-shadow: var(--elevation-4); }
+
+/* glass pill — header brand, nav cta */
+.glass-pill {
+  border: 1px solid var(--color-line);
+  background: var(--color-glass);
+  backdrop-filter: blur(18px) saturate(1.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    var(--elevation-2);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---- Hero shader background + fallback (per spec) ---- */
+.shader-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 120% at 30% 0%, #fff2be 0%, #f0d27c 32%, #846f43 70%, #17130d 100%);
+}
+.shader-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1422px;
+  height: 800px;
+  max-width: none;
+  border: 0;
+  transform: translate(-50%, -50%) scale(var(--shader-scale, 5));
+  z-index: -3;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* darkening veil over the shader so foreground layers read clearly */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(23, 19, 13, 0.1), rgba(23, 19, 13, 0.78)),
+    radial-gradient(80% 60% at 80% 20%, transparent, rgba(23, 19, 13, 0.6));
+}
+
+/* ---- Console card (mock terminal) ---- */
+.console-card {
+  border-radius: 5px;
+  border: 1px solid rgba(255, 240, 199, 0.18);
+  background: rgba(13, 16, 19, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--elevation-4), 0 0 0 1px rgba(255, 216, 121, 0.08);
+}
+.console-tab {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 244, 213, 0.55);
+  padding: 10px 8px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.console-tab.active {
+  color: var(--color-accent-2);
+  border-bottom-color: var(--color-accent-2);
+}
+.console-pane {
+  min-height: 153px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(255, 244, 213, 0.82);
+}
+.console-input {
+  height: 33px;
+  border: 1px solid rgba(255, 240, 199, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 239, 199, 0.04);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 244, 213, 0.85);
+}
+.console-input.select::after {
+  content: "⌄";
+  margin-left: auto;
+  color: var(--color-accent);
+}
+
+/* blinking cursor for typewriter */
+.typed-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 1px;
+  background: var(--color-accent-2);
+  vertical-align: -2px;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+/* nav link */
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04rem;
+  color: rgba(255, 244, 213, 0.6);
+  transition: color 0.2s ease;
+}
+.nav-link:hover {
+  color: var(--color-ink);
+}
+
+/* section eyebrow tag */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+}
+
+/* layered number badge that floats off the card edge */
+.float-badge {
+  font-family: var(--font-mono);
+  box-shadow: var(--elevation-3);
+}
+
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent-2);
+}
+
+/* parallax depth layers (mouse driven, set via JS custom props) */
+.parallax {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 240, 199, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 240, 199, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-soft { animation: float-soft 7s ease-in-out infinite; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 28s linear infinite; }
+
+/* accordion radix animations */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.3s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.3s ease-out; }

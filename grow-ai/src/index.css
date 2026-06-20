@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-sans/700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Grow — single dark theme (no light toggle). Violet primary on near-black.
+ * Tokens taken verbatim from the design spec (HSL).
+ */
+:root {
+  --background: hsl(260 87% 3%);
+  --foreground: hsl(40 6% 95%);
+  --card: hsl(240 6% 9%);
+  --card-foreground: hsl(40 6% 95%);
+  --popover: hsl(240 6% 9%);
+  --popover-foreground: hsl(40 6% 95%);
+  --primary: hsl(262 83% 58%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(240 4% 16%);
+  --secondary-foreground: hsl(40 6% 95%);
+  --muted: hsl(240 4% 16%);
+  --muted-foreground: hsl(240 5% 65%);
+  --accent: hsl(262 83% 58%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(240 4% 20%);
+  --input: hsl(240 4% 20%);
+  --ring: hsl(262 83% 58%);
+  --radius: 0.75rem;
+  --hero-heading: hsl(40 10% 96%);
+  --hero-sub: hsl(40 6% 82%);
+
+  /* raw channels for alpha math */
+  --primary-raw: 262 83% 58%;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-hero-heading: var(--hero-heading);
+  --color-hero-sub: var(--hero-sub);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "Geist Sans", "Inter", system-ui, sans-serif;
+  --font-display: "General Sans", "Geist Sans", system-ui, sans-serif;
+
+  --animate-marquee: marquee 20s linear infinite;
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Geist Sans", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  /* Liquid Glass utility (verbatim from spec) */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Slightly stronger glass for cards/panels */
+  .glass {
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .text-display {
+    font-family: var(--font-display);
+  }
+
+  .hero-gradient-text {
+    background-image: linear-gradient(223deg, #e8e8e9 0%, #3a7bbf 104.15%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Animated aurora / mesh background — graceful "video" replacement */
+  .g-aurora {
+    width: 70vw;
+    height: 70vw;
+    border-radius: 9999px;
+    filter: blur(110px);
+    will-change: transform;
+    pointer-events: none;
+  }
+  .g-aurora-1 {
+    top: -22%;
+    left: -12%;
+    opacity: 0.55;
+    background: radial-gradient(
+      circle,
+      hsl(262 83% 58% / 0.6),
+      transparent 60%
+    );
+    animation: g-drift-1 30s ease-in-out infinite alternate;
+  }
+  .g-aurora-2 {
+    right: -16%;
+    top: 6%;
+    opacity: 0.45;
+    background: radial-gradient(
+      circle,
+      hsl(212 70% 50% / 0.5),
+      transparent 60%
+    );
+    animation: g-drift-2 38s ease-in-out infinite alternate;
+  }
+  .g-aurora-3 {
+    bottom: -28%;
+    left: 22%;
+    opacity: 0.35;
+    background: radial-gradient(
+      circle,
+      hsl(280 80% 55% / 0.45),
+      transparent 60%
+    );
+    animation: g-drift-1 44s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes g-drift-1 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(12vw, 8vh) scale(1.18);
+  }
+}
+@keyframes g-drift-2 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-10vw, 10vh) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

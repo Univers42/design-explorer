@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/*
+ * Wirefare — clean light fintech (money transfer).
+ * Inter (spec). White body, neutral-900 ink.
+ * ui-ux-pro-max direction: Exaggerated Minimalism — oversized type, high
+ * contrast, generous whitespace; a single loud animated-gradient CTA card.
+ */
+:root {
+  --radius: 0.875rem;
+
+  --background: #ffffff;
+  --foreground: #171717; /* neutral-900 */
+
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5; /* neutral-100 */
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373; /* neutral-500 */
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --border: #e5e5e5; /* neutral-200 */
+  --input: #e5e5e5;
+  --ring: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Animated gradient CTA (spec). @property lets the custom props interpolate
+ * smoothly; five radial blobs drift across wide paths AND pulse in size.
+ * ------------------------------------------------------------------------- */
+@property --c5-x1 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+@property --c5-y1 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+@property --c5-x2 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+@property --c5-y2 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+@property --c5-x3 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+@property --c5-y3 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+@property --c5-x4 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+@property --c5-y4 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+@property --c5-x5 { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --c5-y5 { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --c5-s1 { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --c5-s2 { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --c5-s3 { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --c5-s4 { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --c5-s5 { syntax: '<percentage>'; inherits: false; initial-value: 65%; }
+
+.c5-animated-gradient {
+  --c5-x1: 10%; --c5-y1: 10%;
+  --c5-x2: 90%; --c5-y2: 10%;
+  --c5-x3: 10%; --c5-y3: 90%;
+  --c5-x4: 90%; --c5-y4: 90%;
+  --c5-x5: 50%; --c5-y5: 50%;
+  --c5-s1: 55%; --c5-s2: 55%; --c5-s3: 55%; --c5-s4: 55%; --c5-s5: 65%;
+  background-color: #ff8e53;
+  background-image:
+    radial-gradient(circle at var(--c5-x1) var(--c5-y1), #fff1aa 0px, transparent var(--c5-s1)),
+    radial-gradient(circle at var(--c5-x2) var(--c5-y2), #ff4b2b 0px, transparent var(--c5-s2)),
+    radial-gradient(circle at var(--c5-x3) var(--c5-y3), #8aff8a 0px, transparent var(--c5-s3)),
+    radial-gradient(circle at var(--c5-x4) var(--c5-y4), #ffd000 0px, transparent var(--c5-s4)),
+    radial-gradient(circle at var(--c5-x5) var(--c5-y5), #ff1493 0px, transparent var(--c5-s5));
+  animation:
+    c5-blob1 5s ease-in-out infinite,
+    c5-blob2 6s ease-in-out infinite,
+    c5-blob3 5.5s ease-in-out infinite,
+    c5-blob4 6.5s ease-in-out infinite,
+    c5-blob5 4s ease-in-out infinite,
+    c5-size1 3.5s ease-in-out infinite,
+    c5-size2 4.2s ease-in-out infinite,
+    c5-size3 3.8s ease-in-out infinite,
+    c5-size4 4.6s ease-in-out infinite,
+    c5-size5 4s ease-in-out infinite;
+}
+
+@keyframes c5-blob1 {
+  0%, 100% { --c5-x1: 10%; --c5-y1: 12%; }
+  50%      { --c5-x1: 38%; --c5-y1: 34%; }
+}
+@keyframes c5-blob2 {
+  0%, 100% { --c5-x2: 88%; --c5-y2: 10%; }
+  50%      { --c5-x2: 58%; --c5-y2: 40%; }
+}
+@keyframes c5-blob3 {
+  0%, 100% { --c5-x3: 12%; --c5-y3: 88%; }
+  50%      { --c5-x3: 42%; --c5-y3: 60%; }
+}
+@keyframes c5-blob4 {
+  0%, 100% { --c5-x4: 90%; --c5-y4: 88%; }
+  50%      { --c5-x4: 62%; --c5-y4: 58%; }
+}
+@keyframes c5-blob5 {
+  0%, 100% { --c5-x5: 50%; --c5-y5: 50%; }
+  33%      { --c5-x5: 30%; --c5-y5: 70%; }
+  66%      { --c5-x5: 70%; --c5-y5: 30%; }
+}
+@keyframes c5-size1 {
+  0%, 100% { --c5-s1: 50%; }
+  50%      { --c5-s1: 72%; }
+}
+@keyframes c5-size2 {
+  0%, 100% { --c5-s2: 58%; }
+  50%      { --c5-s2: 40%; }
+}
+@keyframes c5-size3 {
+  0%, 100% { --c5-s3: 52%; }
+  50%      { --c5-s3: 74%; }
+}
+@keyframes c5-size4 {
+  0%, 100% { --c5-s4: 60%; }
+  50%      { --c5-s4: 44%; }
+}
+@keyframes c5-size5 {
+  0%, 100% { --c5-s5: 64%; }
+  50%      { --c5-s5: 84%; }
+}
+
+@layer utilities {
+  .tracking-tighter-custom {
+    letter-spacing: -0.05em;
+  }
+  .animate-scroll {
+    animation: scroll 38s linear infinite;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .c5-animated-gradient,
+  .animate-scroll {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

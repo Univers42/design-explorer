@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FORMA — BAUHAUS DESIGN SYSTEM
+   Strict geometry · primary color blocking · hard offset shadows
+   Red #D02020 · Blue #1040C0 · Yellow #F0C020 · Ink #121212
+   Canvas off-white #F0F0F0 · 2px black borders · 0 radius blocks
+   ============================================================ */
+
+@theme {
+  --color-bg: #f0ece2;
+  --color-paper: #f6f3ea;
+  --color-ink: #121212;
+  --color-red: #d02020;
+  --color-blue: #1040c0;
+  --color-yellow: #f0c020;
+  --color-cream: #ffffff;
+
+  --color-red-deep: #a51616;
+  --color-blue-deep: #0a2f99;
+
+  --font-display: "Outfit", "Arial Black", sans-serif;
+  --font-body: "Work Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --shadow-hard: 6px 6px 0px 0px #121212;
+  --shadow-hard-sm: 4px 4px 0px 0px #121212;
+  --shadow-hard-lg: 10px 10px 0px 0px #121212;
+  --shadow-hard-red: 6px 6px 0px 0px #d02020;
+  --shadow-hard-blue: 6px 6px 0px 0px #1040c0;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    /* Bauhaus dot-grid texture on the canvas */
+    background-image: radial-gradient(circle, rgba(18, 18, 18, 0.09) 1.3px, transparent 1.3px);
+    background-size: 26px 26px;
+  }
+
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  /* Visible, chunky focus ring — Bauhaus, no subtlety */
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  button, a, [role="button"], summary {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body { font-family: var(--font-body); }
+  .font-mono { font-family: var(--font-mono); }
+
+  .border-ink { border-color: var(--color-ink); }
+
+  .shadow-hard { box-shadow: var(--shadow-hard); }
+  .shadow-hard-sm { box-shadow: var(--shadow-hard-sm); }
+  .shadow-hard-lg { box-shadow: var(--shadow-hard-lg); }
+  .shadow-hard-red { box-shadow: var(--shadow-hard-red); }
+  .shadow-hard-blue { box-shadow: var(--shadow-hard-blue); }
+
+  /* Mechanical press — instant, no easing. The Bauhaus interaction signature. */
+  .press {
+    transition: none;
+  }
+  .press:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 #121212 !important;
+  }
+
+  /* Diagonal warning stripes — constructivist hazard band */
+  .stripes-yellow {
+    background-image: repeating-linear-gradient(
+      45deg,
+      #121212 0 14px,
+      #f0c020 14px 28px
+    );
+  }
+  .stripes-red {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #121212 0 12px,
+      #d02020 12px 24px
+    );
+  }
+
+  /* Half-circle Bauhaus motif */
+  .half-top { border-radius: 9999px 9999px 0 0; }
+  .half-right { border-radius: 0 9999px 9999px 0; }
+  .half-left { border-radius: 9999px 0 0 9999px; }
+  .quarter-tr { border-radius: 0 9999px 0 0; }
+  .quarter-bl { border-radius: 0 0 0 9999px; }
+}
+
+/* ---- Animations ---- */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes bauhaus-shift {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+.anim-spin-slow { animation: spin-slow 20s linear infinite; }
+.anim-spin-rev { animation: spin-rev 28s linear infinite; }
+.anim-float { animation: float-y 6s ease-in-out infinite; }
+.anim-marquee { animation: marquee 24s linear infinite; }
+
+/* Animated Bauhaus gradient — used as the HLS video fallback */
+.bauhaus-bg-anim {
+  background: linear-gradient(125deg, #d02020 0%, #d02020 33%, #1040c0 33%, #1040c0 66%, #f0c020 66%, #f0c020 100%);
+  background-size: 300% 300%;
+  animation: bauhaus-shift 14s ease-in-out infinite;
+}
+
+/* Accordion (radix) */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.22s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.22s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

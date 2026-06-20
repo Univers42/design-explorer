@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ============================================================
+   3D JACK PORTFOLIO — "3D Product Preview" signature style
+   Dark cinematic stage (#0C0C0C) + brushed-silver gradient text,
+   Kanit display type, neutral product backdrops, orbit/drag-to-spin
+   3D product previews, hotspot annotations, material switcher.
+   ============================================================ */
+
+@theme {
+  --color-stage: #0c0c0c;
+  --color-stage-2: #111214;
+  --color-panel: #161719;
+  --color-panel-2: #1c1d20;
+  --color-ink: #d7e2ea;
+  --color-ink-dim: #8a929b;
+  --color-silver-lo: #646973;
+  --color-silver-hi: #bbccd7;
+  --color-line: rgba(215, 226, 234, 0.1);
+  --color-line-strong: rgba(215, 226, 234, 0.22);
+  --color-hotspot: #6db4ff;
+  --color-accent: #c7d5df;
+
+  --font-display: "Kanit", sans-serif;
+  --font-body: "Kanit", sans-serif;
+
+  --radius-stage: 1.75rem;
+
+  --shadow-orbit: 0 40px 120px -30px rgba(0, 0, 0, 0.9);
+  --shadow-float: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    background: var(--color-stage);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-silver-hi);
+    color: #0c0c0c;
+  }
+
+  /* Custom dark scrollbar to keep the stage feel */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0c0c0c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2c30;
+    border-radius: 999px;
+    border: 2px solid #0c0c0c;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3d42;
+  }
+}
+
+@layer utilities {
+  /* Brushed-silver gradient text — the spec's signature .hero-heading */
+  .silver-text {
+    background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .silver-text-soft {
+    background: linear-gradient(180deg, #8a929b 0%, #d7e2ea 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Studio stage: neutral product backdrop with a soft radial spotlight,
+     the canonical 3D-product-preview surface. */
+  .product-stage {
+    background:
+      radial-gradient(120% 90% at 50% 8%, rgba(199, 213, 223, 0.1) 0%, rgba(199, 213, 223, 0) 55%),
+      radial-gradient(140% 120% at 50% 120%, #050506 0%, #131417 60%, #1a1c1f 100%);
+  }
+
+  /* The reflective floor / shadow under a 3D product */
+  .stage-floor {
+    background: radial-gradient(60% 70% at 50% 0%, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 75%);
+    filter: blur(2px);
+  }
+
+  /* Soft framed panel edge used across cards */
+  .panel-edge {
+    border: 1px solid var(--color-line);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      var(--shadow-float);
+  }
+
+  /* Hotspot pulse ring used on 3D annotations */
+  .hotspot-ring {
+    box-shadow: 0 0 0 0 rgba(109, 180, 255, 0.55);
+    animation: hotspotPulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .perspective-near {
+    perspective: 900px;
+  }
+
+  .perspective-far {
+    perspective: 1600px;
+  }
+
+  /* Conic chrome ring used behind 3D viewers */
+  .chrome-halo {
+    background: conic-gradient(
+      from 200deg,
+      #1a1c1f 0deg,
+      #3b4048 70deg,
+      #bbccd7 130deg,
+      #646973 200deg,
+      #2a2c30 280deg,
+      #1a1c1f 360deg
+    );
+  }
+}
+
+@keyframes hotspotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(109, 180, 255, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(109, 180, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(109, 180, 255, 0);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+.animate-float-y {
+  animation: floatY 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

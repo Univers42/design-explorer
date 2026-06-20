@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ============================================================
+   STELLAR LAUNCH — CLAYMORPHISM
+   Puffy 3D pastel clay: chunky radii, multi-layer inner+outer
+   shadows, soft squish springs, drifting blobs. Cool lavender
+   surface (never pure white). Product = Launchex Awards.
+   ============================================================ */
+
+@theme {
+  /* ---- Clay surface palette (cool, never #fff) ---- */
+  --color-clay-bg: #efe9fb;
+  --color-clay-bg-2: #f6f1ff;
+  --color-clay-surface: #ffffff;
+  --color-clay-ink: #2c2342;
+  --color-clay-muted: #6b6480;
+
+  /* ---- Pastel clay accents ---- */
+  --color-clay-violet: #8b5cf6;
+  --color-clay-violet-deep: #6d28d9;
+  --color-clay-pink: #f472b6;
+  --color-clay-pink-deep: #db2777;
+  --color-clay-blue: #7dd3fc;
+  --color-clay-blue-deep: #38bdf8;
+  --color-clay-mint: #6ee7b7;
+  --color-clay-peach: #fdba74;
+  --color-clay-lemon: #fde68a;
+
+  /* ---- shadcn token bridge (so copied ui/* keep working) ---- */
+  --color-background: var(--color-clay-bg);
+  --color-foreground: var(--color-clay-ink);
+  --color-primary: var(--color-clay-violet);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #ede4ff;
+  --color-secondary-foreground: var(--color-clay-ink);
+  --color-accent: #ffe1f1;
+  --color-accent-foreground: var(--color-clay-ink);
+  --color-muted: #e8e1f7;
+  --color-muted-foreground: var(--color-clay-muted);
+  --color-destructive: #f43f5e;
+  --color-border: #e4dbf6;
+  --color-input: #e4dbf6;
+  --color-ring: var(--color-clay-violet);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-clay-ink);
+
+  --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-heading: "Nunito", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --radius-clay: 32px;
+  --radius-clay-lg: 44px;
+  --radius-clay-xl: 56px;
+
+  --ease-squish: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-blob: blob 18s ease-in-out infinite;
+  --animate-float-slow: floaty 7s ease-in-out infinite;
+  --animate-pop-in: popIn 0.6s var(--ease-squish) both;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-clay-bg);
+    color: var(--color-clay-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-clay-violet);
+    color: #fff;
+  }
+  /* visible focus ring everywhere */
+  :focus-visible {
+    outline: 3px solid var(--color-clay-violet);
+    outline-offset: 3px;
+    border-radius: 14px;
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  /* numeric font-weight helpers used across the clay components */
+  .font-400 { font-weight: 400; }
+  .font-500 { font-weight: 500; }
+  .font-600 { font-weight: 600; }
+  .font-700 { font-weight: 700; }
+  .font-800 { font-weight: 800; }
+  .font-900 { font-weight: 900; }
+  .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  /* ---- THE core clay look: puffy outer + inner highlight/shadow ---- */
+  .clay {
+    background: linear-gradient(145deg, #ffffff, #f3edff);
+    box-shadow:
+      12px 12px 28px rgba(124, 58, 237, 0.18),
+      -10px -10px 24px rgba(255, 255, 255, 0.9),
+      inset 4px 4px 8px rgba(255, 255, 255, 0.85),
+      inset -6px -6px 12px rgba(124, 58, 237, 0.12);
+  }
+  .clay-pressed {
+    box-shadow:
+      inset 7px 7px 14px rgba(124, 58, 237, 0.22),
+      inset -6px -6px 12px rgba(255, 255, 255, 0.85);
+  }
+  /* colored clay chips — set --c1/--c2 inline */
+  .clay-chip {
+    background: linear-gradient(145deg, var(--c1), var(--c2));
+    box-shadow:
+      8px 8px 18px rgba(124, 58, 237, 0.22),
+      -6px -6px 14px rgba(255, 255, 255, 0.55),
+      inset 3px 3px 6px rgba(255, 255, 255, 0.55),
+      inset -5px -5px 10px rgba(0, 0, 0, 0.12);
+  }
+  .clay-btn {
+    background: linear-gradient(145deg, var(--color-clay-violet), var(--color-clay-violet-deep));
+    color: #fff;
+    box-shadow:
+      8px 8px 18px rgba(109, 40, 217, 0.34),
+      -5px -5px 12px rgba(255, 255, 255, 0.45),
+      inset 3px 3px 6px rgba(255, 255, 255, 0.45),
+      inset -5px -5px 10px rgba(76, 29, 149, 0.5);
+    transition: transform 0.18s var(--ease-squish), box-shadow 0.18s ease, filter 0.18s ease;
+  }
+  .clay-btn:hover {
+    filter: saturate(1.1) brightness(1.04);
+    transform: translateY(-2px);
+  }
+  .clay-btn:active {
+    transform: scale(0.94) translateY(0);
+    box-shadow:
+      inset 6px 6px 12px rgba(76, 29, 149, 0.55),
+      inset -4px -4px 9px rgba(255, 255, 255, 0.35);
+  }
+  .clay-soft {
+    background: linear-gradient(145deg, #ffffff, #f1ebff);
+    box-shadow:
+      6px 6px 16px rgba(124, 58, 237, 0.14),
+      -6px -6px 14px rgba(255, 255, 255, 0.9);
+    transition: transform 0.25s var(--ease-squish), box-shadow 0.25s ease;
+  }
+  .clay-soft:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      14px 16px 30px rgba(124, 58, 237, 0.2),
+      -8px -8px 18px rgba(255, 255, 255, 0.95);
+  }
+  .text-gradient-clay {
+    background: linear-gradient(294deg, var(--color-clay-violet-deep) 10%, var(--color-clay-pink) 60%, var(--color-clay-blue-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .squish {
+    transition: transform 0.18s var(--ease-squish);
+  }
+  .squish:active {
+    transform: scale(0.93);
+  }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(22px, -18px) scale(1.06); }
+  66% { transform: translate(-16px, 14px) scale(0.96); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.8) translateY(16px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.25s var(--ease-squish); }
+.animate-accordion-up { animation: accordion-up 0.2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

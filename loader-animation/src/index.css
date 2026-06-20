@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LoomKit — SKEUOMORPHISM design system
+   Real-world materials: brushed metal, aged leather, frosted
+   glass, embossed plastic. Multi-layer shadows, 8-12 stop
+   gradients, grain/noise overlays, tactile press motion.
+   ============================================================ */
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Material palette — leather / brass / walnut / cream */
+  --color-cream: #efe7d6;
+  --color-parchment: #e3d6bd;
+  --color-leather: #6b4f33;
+  --color-leather-dark: #3a2a18;
+  --color-walnut: #2a1d10;
+  --color-brass: #c9a44c;
+  --color-brass-light: #f4d98a;
+  --color-brass-dark: #8a6d22;
+  --color-steel: #b8bcc4;
+  --color-steel-dark: #6b7079;
+  --color-ink: #2c2014;
+  --color-ink-soft: #5a4a36;
+  --color-felt: #2f5d4a;
+  --color-felt-light: #3c7560;
+
+  --radius-tactile: 1.25rem;
+}
+
+@layer base {
+  * {
+    border-color: rgba(58, 42, 24, 0.18);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Walnut desk surface — deep wood gradient + grain */
+    background-color: #1b120a;
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(201, 164, 76, 0.16) 0%, rgba(201, 164, 76, 0) 45%),
+      repeating-linear-gradient(
+        91deg,
+        rgba(0, 0, 0, 0.05) 0px,
+        rgba(0, 0, 0, 0.05) 1px,
+        rgba(255, 255, 255, 0.015) 2px,
+        rgba(255, 255, 255, 0.015) 4px
+      ),
+      linear-gradient(
+        160deg,
+        #3a2615 0%,
+        #2c1c0e 18%,
+        #36230f 36%,
+        #25180b 54%,
+        #321f0f 72%,
+        #20130a 88%,
+        #160d06 100%
+      );
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-walnut);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brass-light);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  /* ---- Fine paper / leather grain overlay ---- */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  /* ---- Brushed-metal surface (fine horizontal grain) ---- */
+  .brushed {
+    background-color: #c4c8d0;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.55) 0px,
+        rgba(255, 255, 255, 0) 1px,
+        rgba(0, 0, 0, 0.07) 2px,
+        rgba(0, 0, 0, 0) 3px
+      ),
+      linear-gradient(
+        180deg,
+        #eef1f6 0%,
+        #d6dae2 14%,
+        #aeb4bf 30%,
+        #c7ccd5 48%,
+        #9aa0ac 64%,
+        #c2c7d0 80%,
+        #8f95a1 100%
+      );
+  }
+
+  /* ---- Aged leather panel ---- */
+  .leather {
+    background-color: #5a4029;
+    background-image:
+      radial-gradient(140% 120% at 20% 0%, rgba(255, 224, 170, 0.22) 0%, rgba(255, 224, 170, 0) 40%),
+      radial-gradient(120% 120% at 90% 110%, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 50%),
+      linear-gradient(
+        155deg,
+        #7a5836 0%,
+        #604227 22%,
+        #4d3320 44%,
+        #5c3e24 60%,
+        #412c19 80%,
+        #2f1f12 100%
+      );
+  }
+
+  /* ---- Cream parchment card (the bright readable surface) ---- */
+  .parchment {
+    background-color: #efe7d6;
+    background-image:
+      radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 45%),
+      radial-gradient(140% 120% at 100% 100%, rgba(120, 92, 52, 0.18) 0%, rgba(120, 92, 52, 0) 55%),
+      linear-gradient(
+        160deg,
+        #f6f0e2 0%,
+        #efe7d6 30%,
+        #e7dcc6 60%,
+        #ddd0b6 100%
+      );
+  }
+
+  /* ---- Brass / gold metal (buttons, dials) ---- */
+  .brass {
+    background-color: #c9a44c;
+    background-image: linear-gradient(
+      180deg,
+      #fbeaad 0%,
+      #f0cf78 16%,
+      #d6ab4e 34%,
+      #b88c34 52%,
+      #d9b257 68%,
+      #a87f2b 86%,
+      #8a6722 100%
+    );
+  }
+
+  /* ---- Green felt (poker-table style accent surface) ---- */
+  .felt {
+    background-color: #2f5d4a;
+    background-image:
+      radial-gradient(120% 100% at 50% -10%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 50%),
+      linear-gradient(160deg, #3c7560 0%, #2f5d4a 50%, #234538 100%);
+  }
+
+  /* ====== Multi-layer realistic shadows ====== */
+
+  /* Raised / extruded object resting on the desk */
+  .raise {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.28),
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 6px 10px rgba(0, 0, 0, 0.35),
+      0 18px 36px rgba(0, 0, 0, 0.45),
+      0 36px 70px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Inset / carved well (screens, inputs, tracks) */
+  .inset-well {
+    box-shadow:
+      inset 0 3px 7px rgba(0, 0, 0, 0.55),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  /* Brass / metal beveled edge */
+  .bevel-brass {
+    box-shadow:
+      inset 0 1px 1px rgba(255, 248, 220, 0.95),
+      inset 0 -3px 5px rgba(90, 60, 12, 0.7),
+      0 2px 3px rgba(0, 0, 0, 0.4),
+      0 8px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Engraved (debossed) text on metal/leather */
+  .engrave-light {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55), 0 -1px 1px rgba(0, 0, 0, 0.25);
+  }
+  .engrave-dark {
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6), 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .emboss-brass {
+    text-shadow: 0 1px 0 rgba(255, 244, 200, 0.7), 0 2px 4px rgba(70, 48, 10, 0.55);
+  }
+
+  /* Glass screen sheen */
+  .glass-screen {
+    background:
+      linear-gradient(120deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.08) 100%);
+  }
+
+  /* Stitched seam border (leather) */
+  .stitch {
+    border: 1.5px dashed rgba(244, 217, 138, 0.6);
+    outline: 1px solid rgba(0, 0, 0, 0.25);
+    outline-offset: -7px;
+  }
+
+  /* Tactile press — physical button depress */
+  .tactile {
+    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.25s ease, filter 0.25s ease;
+  }
+  .tactile:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+  .tactile:active {
+    transform: translateY(2px) scale(0.985);
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.5),
+      inset 0 1px 1px rgba(255, 255, 255, 0.5),
+      0 1px 2px rgba(0, 0, 0, 0.3);
+    filter: brightness(0.97);
+  }
+
+  /* Spinning brass gauge needle for the hero */
+  @keyframes sweep {
+    0% { transform: rotate(-130deg); }
+    100% { transform: rotate(130deg); }
+  }
+  .needle-sweep {
+    animation: sweep 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+    transform-origin: bottom center;
+  }
+
+  @keyframes tick {
+    0%, 90%, 100% { transform: scaleX(1); }
+    95% { transform: scaleX(1.4); }
+  }
+
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+  .spin-slow {
+    animation: spin-slow 8s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

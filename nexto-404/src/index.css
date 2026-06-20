@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   NEXTO 404 — NEUMORPHISM (Soft UI)
+   One muted clay surface. No hard borders. Every surface is sculpted from
+   the background with a dual light source: light from the top-left, shadow
+   to the bottom-right. Extruded = resting. Inset = pressed / input.
+   ========================================================================= */
+
+@theme {
+  --color-clay: #e4e9f0;
+  --color-clay-hi: #f3f7fd;
+  --color-clay-lo: #c5ccd8;
+  --color-clay-deep: #aeb6c4;
+
+  --color-ink: #3b4252;
+  --color-ink-soft: #5b6473;
+  --color-ink-mute: #8b94a6;
+
+  --color-violet: #6c63ff;
+  --color-violet-deep: #5249e6;
+  --color-violet-soft: #8e87ff;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-soft: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-light: #f7fbff;
+  --shadow-dark: #bac2d0;
+}
+
+@layer base {
+  :root {
+    /* tokens the components/JSX rely on */
+    --clay: #e4e9f0;
+    --clay-hi: #f7fbff;
+    --clay-lo: #bac2d0;
+    --ink: #3b4252;
+    --ink-soft: #5b6473;
+    --ink-mute: #8b94a6;
+    --violet: #6c63ff;
+  }
+
+  * {
+    border-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--clay);
+    /* faint sculpted ambience so the flat clay never reads as dead space */
+    background-image:
+      radial-gradient(110% 80% at 12% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+      radial-gradient(120% 90% at 100% 100%, rgba(150, 160, 180, 0.28) 0%, transparent 55%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: rgba(108, 99, 255, 0.22);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgba(108, 99, 255, 0.55);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* =========================================================================
+   NEUMORPHIC PRIMITIVES
+   ========================================================================= */
+@layer utilities {
+  /* Extruded — the default sculpted-out surface */
+  .neu-raised {
+    background: var(--clay);
+    box-shadow:
+      8px 8px 18px var(--shadow-dark),
+      -8px -8px 18px var(--shadow-light);
+  }
+  .neu-raised-sm {
+    background: var(--clay);
+    box-shadow:
+      5px 5px 11px var(--shadow-dark),
+      -5px -5px 11px var(--shadow-light);
+  }
+  .neu-raised-lg {
+    background: var(--clay);
+    box-shadow:
+      14px 14px 30px var(--shadow-dark),
+      -12px -12px 26px var(--shadow-light);
+  }
+
+  /* Inset — concave, carved into the surface (inputs, wells, pressed) */
+  .neu-inset {
+    background: var(--clay);
+    box-shadow:
+      inset 6px 6px 12px var(--shadow-dark),
+      inset -6px -6px 12px var(--shadow-light);
+  }
+  .neu-inset-sm {
+    background: var(--clay);
+    box-shadow:
+      inset 4px 4px 8px var(--shadow-dark),
+      inset -4px -4px 8px var(--shadow-light);
+  }
+
+  /* Convex — gently domed surface (gradient top-light) */
+  .neu-convex {
+    background: linear-gradient(145deg, #eef3fa, #d5dbe6);
+    box-shadow:
+      8px 8px 18px var(--shadow-dark),
+      -8px -8px 18px var(--shadow-light);
+  }
+
+  /* Interactive press */
+  .neu-press {
+    transition:
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+  .neu-press:hover {
+    box-shadow:
+      6px 6px 13px var(--shadow-dark),
+      -6px -6px 13px var(--shadow-light);
+  }
+  .neu-press:active {
+    transform: scale(0.97);
+    box-shadow:
+      inset 5px 5px 10px var(--shadow-dark),
+      inset -5px -5px 10px var(--shadow-light);
+  }
+
+  /* Accent (violet) pill button — keeps soft extrusion but tinted shadow */
+  .neu-accent {
+    background: linear-gradient(145deg, #7a72ff, #5b52f0);
+    color: #fff;
+    box-shadow:
+      6px 6px 14px rgba(74, 66, 180, 0.45),
+      -5px -5px 12px rgba(255, 255, 255, 0.7);
+    transition:
+      box-shadow 180ms ease,
+      transform 180ms ease,
+      filter 180ms ease;
+  }
+  .neu-accent:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow:
+      8px 8px 18px rgba(74, 66, 180, 0.5),
+      -6px -6px 14px rgba(255, 255, 255, 0.75);
+  }
+  .neu-accent:active {
+    transform: scale(0.97);
+    box-shadow:
+      inset 4px 4px 9px rgba(58, 50, 150, 0.55),
+      inset -4px -4px 9px rgba(255, 255, 255, 0.18);
+  }
+
+  /* Gradient text fill for playful decorations (per spec) */
+  .neu-gradient-fill {
+    background: linear-gradient(to bottom, #f7b2fb 50%, #786ef1 80%, #5588fb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 2px 4px rgba(120, 110, 241, 0.3));
+  }
+
+  .text-ink {
+    color: var(--ink);
+  }
+  .text-ink-soft {
+    color: var(--ink-soft);
+  }
+  .text-ink-mute {
+    color: var(--ink-mute);
+  }
+}
+
+/* =========================================================================
+   MOTION
+   ========================================================================= */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+.anim-float-a {
+  animation: floatSlow 5s ease-in-out 0.3s infinite;
+}
+.anim-float-b {
+  animation: floatSlow 4.5s ease-in-out 1s infinite;
+}
+.anim-float-c {
+  animation: floatSlow 6s ease-in-out 0.6s infinite;
+}
+
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -24px, 0) scale(1.06);
+  }
+}
+.anim-orb {
+  animation: orbDrift 14s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.anim-pulse-ring {
+  animation: pulseRing 2.6s ease-out infinite;
+}
+
+/* Accordion (radix) */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.25s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

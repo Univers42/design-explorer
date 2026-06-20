@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LUMINA — Glassmorphism design system
+   Frosted glass · backdrop blur · vibrant aurora · light reflection
+   ============================================================ */
+
+/* Exact font from spec */
+@font-face {
+  font-family: "Helvetica Regular";
+  src: url("https://db.onlinewebfonts.com/t/a64ff11d2c24584c767f6257e880dc65.eot");
+  src: url("https://db.onlinewebfonts.com/t/a64ff11d2c24584c767f6257e880dc65.eot?#iefix") format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/a64ff11d2c24584c767f6257e880dc65.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/a64ff11d2c24584c767f6257e880dc65.woff") format("woff"),
+    url("https://db.onlinewebfonts.com/t/a64ff11d2c24584c767f6257e880dc65.ttf") format("truetype"),
+    url("https://db.onlinewebfonts.com/t/a64ff11d2c24584c767f6257e880dc65.svg#Helvetica Regular") format("svg");
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Helvetica Regular", "Helvetica Neue", Helvetica, ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Vibrant background palette (glass needs a colourful base) */
+  --color-ink: #060914;
+  --color-ink-2: #0b1224;
+
+  --color-violet: #8b6cff;
+  --color-violet-2: #b794ff;
+  --color-cyan: #4fd6ff;
+  --color-aqua: #5ff2d4;
+  --color-magenta: #ff7ad9;
+  --color-amber: #ffd089;
+
+  --color-glass: rgba(255, 255, 255, 0.08);
+  --color-glass-strong: rgba(255, 255, 255, 0.14);
+  --color-glass-border: rgba(255, 255, 255, 0.22);
+
+  --radius-glass: 1.5rem;
+
+  --shadow-glass: 0 8px 40px rgba(3, 6, 18, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  --shadow-glow: 0 0 60px rgba(139, 108, 255, 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-glass-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    color: rgba(255, 255, 255, 0.92);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+
+  /* Frosted scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+    background-clip: content-box;
+  }
+}
+
+/* ============================================================
+   Vibrant aurora background — the colourful base that glass reads against
+   ============================================================ */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(closest-side at 18% 22%, rgba(139, 108, 255, 0.55), transparent 70%),
+    radial-gradient(closest-side at 82% 18%, rgba(79, 214, 255, 0.45), transparent 70%),
+    radial-gradient(closest-side at 30% 88%, rgba(255, 122, 217, 0.4), transparent 70%),
+    radial-gradient(closest-side at 78% 80%, rgba(95, 242, 212, 0.35), transparent 72%),
+    linear-gradient(160deg, #070b1a 0%, #0a0f24 50%, #05070f 100%);
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+  will-change: transform;
+}
+
+/* ============================================================
+   Glass surfaces — frosted, translucent, light-reflecting
+   ============================================================ */
+.glass {
+  background: var(--color-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+}
+.glass-strong {
+  background: var(--color-glass-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Specular sheen on the top edge of a glass card */
+.glass-sheen {
+  position: relative;
+}
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 18%,
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+/* Interactive glass — lifts and brightens on hover */
+.glass-hover {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-6px);
+  background: var(--color-glass-strong);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 18px 60px rgba(3, 6, 18, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 0 50px rgba(139, 108, 255, 0.25);
+}
+
+.text-glow {
+  text-shadow: 0 0 40px rgba(139, 108, 255, 0.5),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--color-violet-2) 0%,
+    var(--color-cyan) 45%,
+    var(--color-aqua) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ============================================================
+   The exact "liquid glass" effect from the spec (footer + CTA)
+   ============================================================ */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Slightly thicker liquid-glass for big surfaces */
+.liquid-glass-xl {
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* ============================================================
+   Accordion (radix) animations
+   ============================================================ */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.3s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.3s ease-out;
+}
+
+/* Marquee for the trusted-by strip */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* Slow floating drift for aurora blobs */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(40px, -30px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-30px, 24px, 0) scale(0.95);
+  }
+}
+.animate-drift {
+  animation: drift 22s ease-in-out infinite;
+}
+.animate-drift-slow {
+  animation: drift 34s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-drift,
+  .animate-drift-slow {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

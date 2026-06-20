@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/*
+  TASKORA — "Minimalism & Swiss Style"
+  -------------------------------------------------------------
+  Swiss International Typographic Style:
+  - Strict modular grid (12 columns), 8px base unit, mathematical spacing
+  - High contrast monochrome: paper #FAFAF7 + ink #0A0A0A
+  - ONE vibrant accent only: Swiss/International red #E8401E
+  - Helvetica-feel sans (Inter) + Instrument Serif accent for "Workflow"
+  - JetBrains Mono for labels/data (uppercase, wide tracking) — the
+    "objective information" voice of Swiss design
+  - Sharp corners (radius 0), hairline rules, no glassmorphism, no gradients
+  - Restraint: motion is subtle (200-250ms), flat surfaces, generous whitespace
+*/
+
+@theme {
+  --color-paper: #fafaf7;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #2b2b2b;
+  --color-rule: #1a1a1a;
+  --color-hair: #e2e1da;
+  --color-mute: #6a6a64;
+  --color-accent: #e8401e;
+  --color-accent-ink: #ffffff;
+  --color-panel: #ffffff;
+  --color-grid-line: #ededea;
+
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 0px;
+  --spacing-unit: 8px;
+
+  --shadow-hard: 6px 6px 0 0 #0a0a0a;
+  --shadow-hard-accent: 6px 6px 0 0 #e8401e;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-hair);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  /* Visible Swiss focus ring — sharp, accent, no blur */
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0;
+  }
+}
+
+@layer utilities {
+  /* Mono "objective information" label — the Swiss data voice */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* The signature blueprint grid: hairline columns over the page */
+  .swiss-grid-lines {
+    background-image: linear-gradient(
+      to right,
+      var(--color-grid-line) 1px,
+      transparent 1px
+    );
+    background-size: calc(100% / 12) 100%;
+  }
+
+  .ink-panel {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Tight Swiss display tracking */
+  .tracking-swiss {
+    letter-spacing: -0.04em;
+  }
+
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Subtle bar grow for the dashboard chart */
+  @keyframes bar-rise {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
+
+/* Accordion (radix) — Swiss sharp, no easing flourish */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}

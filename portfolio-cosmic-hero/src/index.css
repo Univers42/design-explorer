@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/*
+ * COSMIC — BRUTALISM (ui-ux-pro-max direction)
+ * Raw, unpolished, stark, high-contrast. Pure primaries on rich black + cream.
+ * 0px radius. Hard 3-4px borders. Solid offset shadows (no blur). Mono labels.
+ * Space Grotesk (display/body) + Space Mono (labels/code).
+ */
+:root {
+  /* Brutalist palette — primaries, black, white/cream */
+  --ink: #0b0b0b; /* rich black */
+  --paper: #f4f1e6; /* cream */
+  --white: #ffffff;
+
+  --red: #ff3b1d; /* hazard red */
+  --blue: #1d4ed8; /* electric blue */
+  --yellow: #ffe600; /* signal yellow */
+  --magenta: #ff2fb0; /* cosmic magenta */
+  --lime: #b6ff2f;
+
+  --border: #0b0b0b;
+  --border-w: 3px;
+  --shadow-off: 8px;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-white: var(--white);
+  --color-red: var(--red);
+  --color-blue: var(--blue);
+  --color-yellow: var(--yellow);
+  --color-magenta: var(--magenta);
+  --color-lime: var(--lime);
+
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-border: var(--border);
+  --color-ring: var(--red);
+
+  /* Everything is sharp in brutalism */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.001s linear;
+  --animate-accordion-up: accordion-up 0.001s linear;
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-marquee-rev: marquee-rev 26s linear infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes cosmic-drift-1 {
+  from { transform: translate(0, 0); }
+  to { transform: translate(10vw, 8vh); }
+}
+@keyframes cosmic-drift-2 {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-9vw, -6vh); }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    /* brutalism: instant, no easing */
+    transition-duration: 0s;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: none;
+    overflow-x: hidden;
+    /* subtle hard grid texture in the background */
+    background-image:
+      linear-gradient(to right, rgba(11, 11, 11, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 11, 11, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  ::selection {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+}
+
+@layer utilities {
+  /* Hard offset shadow — the brutalist signature (solid, no blur) */
+  .shadow-brutal {
+    box-shadow: var(--shadow-off) var(--shadow-off) 0 0 var(--ink);
+  }
+  .shadow-brutal-sm {
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+  .shadow-brutal-lg {
+    box-shadow: 12px 12px 0 0 var(--ink);
+  }
+  .shadow-brutal-red {
+    box-shadow: 8px 8px 0 0 var(--red);
+  }
+  .shadow-brutal-blue {
+    box-shadow: 8px 8px 0 0 var(--blue);
+  }
+  .shadow-brutal-yellow {
+    box-shadow: 8px 8px 0 0 var(--yellow);
+  }
+  .shadow-brutal-white {
+    box-shadow: 8px 8px 0 0 var(--white);
+  }
+  .border-brutal {
+    border: var(--border-w) solid var(--border);
+  }
+  .border-brutal-2 {
+    border: 2px solid var(--border);
+  }
+
+  /* mechanical press — move into the shadow */
+  .press:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 0 var(--ink);
+  }
+
+  .label-mono {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+  }
+
+  /* striped hazard bar */
+  .stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--ink) 0,
+      var(--ink) 12px,
+      var(--yellow) 12px,
+      var(--yellow) 24px
+    );
+  }
+
+  /* outline text for oversized brutalist display */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--ink);
+  }
+  .text-outline-paper {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--paper);
+  }
+
+  /* animated star/space fallback behind the HLS hero video */
+  .cosmic-noise {
+    background:
+      radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 60%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 40% 80%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 85% 25%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 55% 15%, #fff 50%, transparent 51%);
+    background-repeat: repeat;
+    background-size: 240px 240px;
+    opacity: 0.5;
+  }
+  .cosmic-blob {
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    filter: blur(0); /* brutalism: no soft blur — hard color planes */
+    opacity: 1;
+  }
+  .cosmic-blob-1 {
+    top: -10%;
+    left: -8%;
+    background: var(--blue);
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 0 60%);
+    animation: cosmic-drift-1 30s ease-in-out infinite alternate;
+  }
+  .cosmic-blob-2 {
+    right: -12%;
+    bottom: -14%;
+    background: var(--red);
+    clip-path: polygon(30% 0, 100% 40%, 100% 100%, 0 100%);
+    animation: cosmic-drift-2 36s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

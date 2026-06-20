@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ============================================================
+   HAUL! — BRUTALISM
+   Raw, hard borders. Offset shadows with zero blur. Pure
+   primary-ish color blocking on cream. Space Grotesk + mono.
+   0px radius everywhere. Instant / mechanical motion.
+   ============================================================ */
+
+@theme {
+  --color-paper: #f3efe3;        /* warm cream canvas */
+  --color-ink: #0a0a0a;          /* rich black */
+  --color-ink-soft: #2a2a2a;
+  --color-acid: #dfe104;         /* acid yellow */
+  --color-red: #ff3b1d;          /* hot red */
+  --color-blue: #2348ff;         /* electric blue */
+  --color-pink: #ff5da2;         /* pop pink */
+  --color-white: #ffffff;
+
+  --font-display: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 0px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    /* Subtle structural grid baked into the page — brutalist "visible grid" */
+    background-image:
+      linear-gradient(rgba(10, 10, 10, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 10, 10, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-ink);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Hard offset shadow — the brutalist signature (no blur) */
+  .shadow-brutal {
+    box-shadow: 6px 6px 0 0 var(--color-ink);
+  }
+  .shadow-brutal-sm {
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .shadow-brutal-lg {
+    box-shadow: 10px 10px 0 0 var(--color-ink);
+  }
+  .shadow-brutal-acid {
+    box-shadow: 8px 8px 0 0 var(--color-acid);
+  }
+  .shadow-brutal-red {
+    box-shadow: 8px 8px 0 0 var(--color-red);
+  }
+  .border-brutal {
+    border: 3px solid var(--color-ink);
+  }
+  .border-brutal-thick {
+    border: 5px solid var(--color-ink);
+  }
+
+  /* Mechanical press: slam the element into its own shadow */
+  .press {
+    transition: transform 90ms steps(2, end), box-shadow 90ms steps(2, end),
+      background-color 90ms steps(2, end), color 90ms steps(2, end);
+  }
+  .press:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .press:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 2px var(--color-ink);
+    color: transparent;
+  }
+
+  /* Infinite hard-clip marquee — Linear, no fade edges */
+  .marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    will-change: transform;
+    animation: marquee 18s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .diag-stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--color-ink) 0,
+      var(--color-ink) 10px,
+      var(--color-acid) 10px,
+      var(--color-acid) 20px
+    );
+  }
+
+  /* radix accordion height animation (kept instant-ish for brutalist feel) */
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  .animate-accordion-down { animation: accordion-down 0.18s ease-out; }
+  .animate-accordion-up { animation: accordion-up 0.18s ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track { animation: none !important; }
+}

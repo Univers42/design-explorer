@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DesignPro — "E-Ink / Paper"
+   High-contrast ink-on-paper. Matte, monochrome, reading-first.
+   Serif display, mono labels, 1px ink rules, NO gradients/fades.
+   Motion is sparse + sharp (ink-wipe reveals, page turns).
+   ============================================================ */
+
+@theme {
+  /* paper + ink palette */
+  --color-paper: #fdfbf7;        /* off-white sheet */
+  --color-paper-2: #f5f3ed;      /* second sheet / panels */
+  --color-paper-3: #ebe8df;      /* deepest paper / pressed */
+  --color-ink: #1a1a1a;          /* primary ink */
+  --color-ink-2: #2d2d2d;        /* heavy text */
+  --color-pencil: #4a4a4a;       /* secondary / pencil grey */
+  --color-pencil-2: #6b675f;     /* muted captions */
+  --color-rule: #1a1a1a;         /* hairline rules = ink */
+  --color-rule-soft: #d9d5cb;    /* faint rule */
+  --color-stamp: #b3331f;        /* the single non-mono accent: red ink stamp */
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Spectral", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* sharp, paper-like radii — mostly none */
+  --radius-sheet: 2px;
+
+  --shadow-press: 0 1px 0 0 #1a1a1a;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    border-color: var(--color-rule-soft);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* paper grain: layered noise + faint fibre lines, fixed so it reads as one sheet */
+    background-image:
+      repeating-linear-gradient(0deg, rgba(26, 26, 26, 0.018) 0px, rgba(26, 26, 26, 0.018) 1px, transparent 1px, transparent 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    background-blend-mode: multiply;
+    background-attachment: fixed, fixed;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  /* visible focus ring — square ink outline, on-brand */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  a, button, [role="button"], summary {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  /* mono eyebrow / label */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-pencil);
+  }
+
+  /* a printed sheet: hairline ink border on paper */
+  .sheet {
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule);
+  }
+
+  /* hard offset "stacked sheets" shadow (no blur — it's print, not glass) */
+  .stack {
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .stack-sm {
+    box-shadow: 3px 3px 0 0 var(--color-ink);
+  }
+
+  /* faint fold/crease line */
+  .rule-ink { border-color: var(--color-rule); }
+  .rule-soft { border-color: var(--color-rule-soft); }
+
+  /* halftone dot field — the e-ink dithered look */
+  .halftone {
+    background-image: radial-gradient(var(--color-ink) 1px, transparent 1.2px);
+    background-size: 6px 6px;
+  }
+  .halftone-fine {
+    background-image: radial-gradient(var(--color-ink) 0.8px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  /* duotone the video into the ink/paper world */
+  .eink-media {
+    filter: grayscale(1) contrast(1.25) brightness(1.05);
+    mix-blend-mode: multiply;
+  }
+
+  /* ink-wipe reveal: a sweep that uncovers text, sharp not faded */
+  .ink-wipe {
+    animation: ink-wipe 0.9s steps(28, end) both;
+  }
+  @keyframes ink-wipe {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  /* page-turn entrance for sheets */
+  .page-in {
+    animation: page-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* blinking ink caret for the headline (e-reader cursor) */
+  .caret::after {
+    content: "";
+    display: inline-block;
+    width: 0.07em;
+    height: 0.82em;
+    margin-left: 0.06em;
+    background: var(--color-ink);
+    vertical-align: -0.06em;
+    animation: blink 1.06s steps(1, end) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* slow refresh "e-ink flash" on hover for cards */
+  .refresh {
+    transition: none;
+  }
+  .refresh:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .refresh:hover .label,
+  .refresh:hover .pencil { color: var(--color-paper-3); }
+
+  .pencil { color: var(--color-pencil); }
+
+  /* underline that draws like a pen stroke on hover */
+  .pen-link {
+    background-image: linear-gradient(var(--color-ink), var(--color-ink));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.18s ease-out;
+  }
+  .pen-link:hover { background-size: 100% 1px; }
+}
+
+/* radix accordion height vars */
+@keyframes accordion-down { from { height: 0 } to { height: var(--radix-accordion-content-height) } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
+.animate-accordion-down { animation: accordion-down 0.2s ease-out }
+.animate-accordion-up { animation: accordion-up 0.2s ease-out }
+
+/* the e-ink philosophy: respect reduced motion AND keep transitions sharp anyway */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

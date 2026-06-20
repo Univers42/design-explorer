@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   EQUILIBRIUM — "E-Ink / Paper"
+   High contrast ink-on-paper. Matte. Monochrome. Reading-first.
+   No gradients. No smooth fades. Distinct, sharp "page-turn" motion.
+   Grain + halftone texture. Serif for reading, mono for labels.
+   ===================================================================== */
+
+@theme {
+  --color-paper: #fdfbf7;          /* warm paper white */
+  --color-paper-2: #f4f1ea;        /* deeper sheet */
+  --color-paper-3: #eae5da;        /* shadowed margin */
+  --color-ink: #1a1a1a;            /* ink black */
+  --color-ink-soft: #2d2d2d;       /* heavy pencil */
+  --color-pencil: #4a4a4a;         /* pencil grey */
+  --color-faint: #8a8479;          /* faded ink */
+  --color-rule: #d8d2c4;           /* hairline rule */
+  --color-rule-strong: #1a1a1a;    /* ink rule */
+  --color-stamp: #b23a2e;          /* the ONLY accent: red ink stamp */
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Spectral", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-sheet: 2px;             /* paper barely rounds */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-rule);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    /* The paper itself: warm sheet + faint vertical fibre + halftone grain */
+    background-image:
+      /* grain noise */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* visible, square focus ring — E-ink has no glow */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer utilities {
+  /* ---- paper sheet: a printed card with a hard ink border, no blur shadow ---- */
+  .sheet {
+    background-color: var(--color-paper);
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-sheet);
+    box-shadow: 5px 5px 0 0 var(--color-ink);
+  }
+  .sheet-soft {
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sheet);
+  }
+
+  /* ---- ink button: a printed stamp; press = flatten the offset ---- */
+  .ink-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.4rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-sheet);
+    cursor: pointer;
+    transition-property: transform, box-shadow, background-color, color;
+    transition-duration: 0ms; /* sharp, no fade */
+  }
+  .ink-btn-solid {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .ink-btn-solid:hover { box-shadow: 2px 2px 0 0 var(--color-ink); transform: translate(2px, 2px); }
+  .ink-btn-solid:active { box-shadow: 0 0 0 0 var(--color-ink); transform: translate(4px, 4px); }
+  .ink-btn-ghost {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .ink-btn-ghost:hover { box-shadow: 2px 2px 0 0 var(--color-ink); transform: translate(2px, 2px); }
+  .ink-btn-ghost:active { box-shadow: 0 0 0 0 var(--color-ink); transform: translate(4px, 4px); }
+
+  /* ---- typographic labels: printed metadata ---- */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-pencil);
+  }
+
+  /* ---- halftone dot field (e-ink dithering) ---- */
+  .halftone {
+    background-image: radial-gradient(var(--color-ink) 1px, transparent 1.4px);
+    background-size: 7px 7px;
+  }
+  .halftone-fade {
+    background-image: radial-gradient(var(--color-pencil) 0.9px, transparent 1.2px);
+    background-size: 9px 9px;
+  }
+
+  /* ---- dashed cut line ---- */
+  .cut-line {
+    border-top: 1.5px dashed var(--color-ink);
+  }
+
+  /* ---- the red ink stamp accent ---- */
+  .stamp {
+    color: var(--color-stamp);
+    border-color: var(--color-stamp);
+  }
+
+  /* ---- drop cap for editorial reading ---- */
+  .dropcap::first-letter {
+    font-family: var(--font-display);
+    font-weight: 600;
+    float: left;
+    font-size: 3.4rem;
+    line-height: 0.78;
+    padding: 0.1rem 0.5rem 0 0;
+    color: var(--color-ink);
+  }
+}
+
+/* ---- accordion (radix) — instant, no eased height fade ---- */
+@keyframes ink-down { from { height: 0 } to { height: var(--radix-accordion-content-height) } }
+@keyframes ink-up   { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
+.animate-accordion-down { animation: ink-down 120ms steps(6, end); }
+.animate-accordion-up   { animation: ink-up 120ms steps(6, end); }
+
+/* ---- page-turn reveal: a hard wipe, not a soft fade ---- */
+@keyframes page-turn {
+  from { opacity: 0; transform: translateY(10px); clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; transform: translateY(0);    clip-path: inset(0 0 0 0); }
+}
+
+/* ---- e-ink refresh flicker (used sparingly on the hero mark) ---- */
+@keyframes eink-refresh {
+  0%, 100% { filter: none; }
+  48% { filter: invert(1); }
+  50% { filter: invert(1) contrast(1.4); }
+  52% { filter: invert(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

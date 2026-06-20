@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   METRX — "Bitcoin DeFi" design system
+   Void/dark-matter surfaces, Bitcoin orange + digital gold,
+   glassmorphic blur, monospace ledgers, gradient balances.
+   ============================================================ */
+
+@theme {
+  /* Void + dark matter */
+  --color-void: #030304;
+  --color-surface: #0f1115;
+  --color-surface-2: #14171d;
+  --color-ledger: #0a0c10;
+
+  /* Bitcoin palette */
+  --color-bitcoin: #f7931a;
+  --color-burnt: #ea580c;
+  --color-gold: #ffd600;
+
+  /* Text */
+  --color-fg: #ffffff;
+  --color-fg-muted: #94a3b8;
+
+  /* Token aliases used by shadcn ui components */
+  --color-background: #030304;
+  --color-foreground: #ffffff;
+  --color-card: #0f1115;
+  --color-card-foreground: #ffffff;
+  --color-primary: #f7931a;
+  --color-primary-foreground: #0a0c10;
+  --color-secondary: #14171d;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #14171d;
+  --color-muted-foreground: #94a3b8;
+  --color-accent: #1a1d24;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-border: rgba(247, 147, 26, 0.16);
+  --color-input: rgba(148, 163, 184, 0.16);
+  --color-ring: #f7931a;
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  --shadow-glow: 0 0 0 1px rgba(247, 147, 26, 0.25), 0 18px 60px -20px rgba(247, 147, 26, 0.55);
+  --shadow-glow-gold: 0 0 0 1px rgba(255, 214, 0, 0.25), 0 18px 60px -22px rgba(255, 214, 0, 0.5);
+
+  --animate-pulse-dot: pulseDot 2s ease-in-out infinite;
+  --animate-float-slow: floatSlow 9s ease-in-out infinite;
+  --animate-grid-drift: gridDrift 24s linear infinite;
+  --animate-ticker: ticker 32s linear infinite;
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.25s ease-out;
+  --animate-sheen: sheen 3.5s ease-in-out infinite;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-void);
+  color: var(--color-fg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* dark-matter radial wash */
+  background-image:
+    radial-gradient(900px 600px at 78% -10%, rgba(247, 147, 26, 0.14), transparent 60%),
+    radial-gradient(700px 500px at 8% 8%, rgba(234, 88, 12, 0.10), transparent 55%),
+    radial-gradient(800px 700px at 50% 120%, rgba(255, 214, 0, 0.06), transparent 60%);
+}
+
+/* hairline orange grid backdrop */
+.defi-grid {
+  background-image:
+    linear-gradient(rgba(247, 147, 26, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 147, 26, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility font-heading { font-family: var(--font-heading); }
+@utility font-mono { font-family: var(--font-mono); }
+
+@utility glass {
+  background: rgba(15, 17, 21, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(247, 147, 26, 0.14);
+}
+
+@utility text-gradient-btc {
+  background-image: linear-gradient(100deg, #ffd600 0%, #f7931a 45%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility btc-cta {
+  background-image: linear-gradient(100deg, #ea580c 0%, #f7931a 100%);
+  color: #0a0c10;
+  box-shadow: var(--shadow-glow);
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@keyframes gridDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 44px 44px, 44px 44px; }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes sheen {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  60%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+::selection { background: rgba(247, 147, 26, 0.3); color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: #050607; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ea580c, #f7931a);
+  border-radius: 999px;
+  border: 3px solid #050607;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bitcoin);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

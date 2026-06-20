@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/*
+  NEXORA — "Vintage Analog / Retro Film"
+  Faded cream + warm sepia + muted teal + soft pink.
+  Film grain overlay, light leaks, VHS tracking, polaroid frames,
+  sepia/contrast/desaturate filter stack on all footage.
+*/
+
+@theme {
+  --color-cream: #f5e6c8;        /* faded cream paper */
+  --color-cream-deep: #ecd8b0;
+  --color-sepia: #d4a574;        /* warm sepia */
+  --color-sepia-deep: #b9824f;
+  --color-rust: #a85a31;         /* burnt orange ink */
+  --color-teal: #4a7b7c;         /* muted teal */
+  --color-teal-deep: #34595a;
+  --color-pink: #e8b4b8;         /* soft faded pink */
+  --color-ink: #3a2a1c;          /* warm brown-black ink */
+  --color-ink-soft: #5a4632;
+  --color-film: #1c1208;         /* dark film border / leader */
+
+  --font-display: "Abril Fatface", Georgia, serif;
+  --font-body: "Bitter", Georgia, serif;
+  --font-type: "Special Elite", "Courier New", monospace;
+
+  --radius-polaroid: 2px;
+
+  --shadow-polaroid: 0 1px 0 rgba(255,255,255,0.55) inset,
+                     0 14px 30px -10px rgba(28,18,8,0.45),
+                     0 3px 8px rgba(28,18,8,0.25);
+  --shadow-stamp: 3px 3px 0 0 var(--color-ink);
+
+  --animate-accordion-down: accordion-down 0.3s ease-out;
+  --animate-accordion-up: accordion-up 0.3s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in oklab, var(--color-ink) 18%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    /* aged-paper warmth: a subtle radial vignette + warm tint */
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(232,180,184,0.18), transparent 55%),
+      radial-gradient(90% 70% at 110% 10%, rgba(74,123,124,0.14), transparent 50%),
+      radial-gradient(140% 120% at 50% 120%, rgba(28,18,8,0.22), transparent 60%);
+  }
+
+  ::selection {
+    background: var(--color-rust);
+    color: var(--color-cream);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ============================ FILM GRAIN ============================ */
+/* SVG fractal-noise grain that crawls — the signature analog texture */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: -120%;
+  z-index: 60;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  animation: grain 0.5s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -4%); }
+  75% { transform: translate(-2%, 3%); }
+  100% { transform: translate(3%, -1%); }
+}
+
+/* ============================ LIGHT LEAKS ========================== */
+.leak {
+  pointer-events: none;
+  position: fixed;
+  z-index: 55;
+  mix-blend-mode: screen;
+  filter: blur(40px);
+  opacity: 0.55;
+}
+.leak-1 {
+  top: -10%; right: -8%;
+  width: 46vw; height: 46vw;
+  background: radial-gradient(circle, rgba(255,176,120,0.85), rgba(255,120,90,0.25) 45%, transparent 70%);
+  animation: leak-pulse 11s ease-in-out infinite;
+}
+.leak-2 {
+  bottom: -14%; left: -10%;
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(232,180,184,0.7), rgba(168,90,49,0.18) 50%, transparent 72%);
+  animation: leak-pulse 14s ease-in-out infinite reverse;
+}
+@keyframes leak-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1) translate(0,0); }
+  50% { opacity: 0.65; transform: scale(1.12) translate(2%, -2%); }
+}
+
+/* ============================ SCANLINES =========================== */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(28,18,8,0.06) 0px,
+    rgba(28,18,8,0.06) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  z-index: 5;
+}
+
+/* ====================== VINTAGE FOOTAGE FILTER ==================== */
+/* The analog colour-grade for every video / image */
+.film-grade {
+  filter: sepia(0.42) saturate(0.78) contrast(1.12) brightness(0.96) hue-rotate(-8deg);
+}
+/* tint + vignette laid over footage so it reads as developed film */
+.film-tint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(120% 120% at 50% 50%, transparent 52%, rgba(28,18,8,0.55) 100%),
+    linear-gradient(180deg, rgba(212,165,116,0.22), rgba(74,123,124,0.16));
+  mix-blend-mode: multiply;
+}
+.film-tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 2px, transparent 3px
+  );
+  opacity: 0.5;
+}
+
+/* ============================ POLAROID ============================ */
+.polaroid {
+  background: #fbf4e3;
+  padding: 0.85rem 0.85rem 3.2rem;
+  border-radius: var(--radius-polaroid);
+  box-shadow: var(--shadow-polaroid);
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02) translateY(-4px) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset,
+              0 26px 50px -14px rgba(28,18,8,0.55),
+              0 6px 14px rgba(28,18,8,0.3);
+}
+
+/* polaroid handwritten-ish caption uses the typewriter face */
+.polaroid-caption {
+  font-family: var(--font-type);
+  color: var(--color-ink-soft);
+}
+
+/* ====================== STAMP / TICKET BORDER ==================== */
+.ticket {
+  border: 1.5px dashed color-mix(in oklab, var(--color-ink) 45%, transparent);
+}
+.stamp-btn {
+  box-shadow: var(--shadow-stamp);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.stamp-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 0 var(--color-ink); }
+.stamp-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 0 var(--color-ink); }
+
+/* ====================== VHS TRACKING (title) ===================== */
+.vhs {
+  position: relative;
+  display: inline-block;
+}
+.vhs::before,
+.vhs::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vhs::before { color: rgba(232,180,184,0.55); transform: translate(-2px, 0); mix-blend-mode: multiply; }
+.vhs::after { color: rgba(74,123,124,0.5); transform: translate(2px, 0); mix-blend-mode: multiply; }
+.vhs:hover::before { animation: vhs-jitter 0.4s steps(2) 2; }
+.vhs:hover::after { animation: vhs-jitter 0.4s steps(2) 2 reverse; }
+@keyframes vhs-jitter {
+  0% { transform: translate(-2px, 0) skewX(0deg); }
+  50% { transform: translate(-5px, 1px) skewX(-3deg); }
+  100% { transform: translate(-2px, 0) skewX(0deg); }
+}
+
+/* ====================== FADE-IN ON REVEAL ======================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ====================== POLAROID DEVELOP FLASH ================== */
+@keyframes develop {
+  0% { filter: sepia(1) saturate(0) brightness(1.4) contrast(0.6); opacity: 0.2; }
+  100% { filter: none; opacity: 1; }
+}
+.develop { animation: develop 1.6s ease-out both; }
+
+/* sprocket holes strip */
+.sprockets {
+  background:
+    radial-gradient(circle at 50% 50%, var(--color-cream) 0 28%, transparent 30%);
+  background-size: 18px 28px;
+  background-repeat: repeat-y;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay, .leak, .vhs::before, .vhs::after, .develop { animation: none !important; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}

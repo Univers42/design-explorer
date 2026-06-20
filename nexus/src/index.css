@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NEXUS — "Dimensional Layering"
+   Depth-first system: stacked z-planes, 4-level elevation scale,
+   overlapping floating cards, parallax, backdrop blur for hierarchy.
+   Neutral light base + deep enterprise navy + electric cyan accent.
+   ============================================================ */
+
+@theme {
+  /* --- surfaces (the stacked planes) --- */
+  --color-background: #eef1f6;        /* deepest backdrop */
+  --color-surface-0: #e6eaf2;         /* recessed plane */
+  --color-surface-1: #f2f5fa;         /* base card plane */
+  --color-surface-2: #ffffff;         /* raised card plane */
+  --color-surface-3: #ffffff;         /* floating / overlay plane */
+
+  --color-foreground: #0b1730;        /* near-navy ink */
+  --color-muted: #e2e8f2;
+  --color-muted-foreground: #5a6781;
+  --color-border: #d8dfeb;
+  --color-border-strong: #c2ccde;
+
+  /* --- brand: enterprise navy + electric cyan --- */
+  --color-primary: #0a1832;
+  --color-primary-foreground: #f4f8ff;
+  --color-accent: #1f6feb;            /* electric blue */
+  --color-accent-2: #15c8e0;          /* cyan */
+  --color-accent-foreground: #ffffff;
+  --color-ring: #1f6feb;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0b1730;
+  --color-destructive: #dc2626;
+  --color-success: #16a34a;
+
+  /* --- type --- */
+  --font-akshar: "Akshar", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* --- radii --- */
+  --radius-sm: 0.5rem;
+  --radius: 0.85rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* --- THE DIMENSIONAL ELEVATION SCALE (4 levels) ---
+     stacked, multi-layer shadows that read as real height above the page. */
+  --elevation-1:
+    0 1px 2px rgba(11, 23, 48, 0.06),
+    0 2px 4px rgba(11, 23, 48, 0.05);
+  --elevation-2:
+    0 2px 4px rgba(11, 23, 48, 0.06),
+    0 6px 12px rgba(11, 23, 48, 0.08);
+  --elevation-3:
+    0 4px 8px rgba(11, 23, 48, 0.07),
+    0 14px 28px rgba(11, 23, 48, 0.12);
+  --elevation-4:
+    0 8px 16px rgba(11, 23, 48, 0.10),
+    0 28px 56px rgba(11, 23, 48, 0.20),
+    0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* the deep layered backdrop — overlapping radial planes that build depth */
+  .layer-bg {
+    background:
+      radial-gradient(60% 50% at 12% 8%, rgba(31, 111, 235, 0.10), transparent 70%),
+      radial-gradient(50% 45% at 92% 0%, rgba(21, 200, 224, 0.10), transparent 70%),
+      radial-gradient(70% 60% at 50% 120%, rgba(10, 24, 50, 0.06), transparent 70%),
+      var(--color-background);
+  }
+
+  /* subtle dotted grid plane (a far-back layer) */
+  .grid-plane {
+    background-image: radial-gradient(rgba(11, 23, 48, 0.07) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  /* elevation utilities — the spatial hierarchy */
+  .elev-1 { box-shadow: var(--elevation-1); }
+  .elev-2 { box-shadow: var(--elevation-2); }
+  .elev-3 { box-shadow: var(--elevation-3); }
+  .elev-4 { box-shadow: var(--elevation-4); }
+
+  /* a floating, layered card: highlight top edge + soft elevation */
+  .layer-card {
+    position: relative;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elevation-2);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .layer-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), transparent 40%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .layer-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--elevation-4);
+  }
+
+  /* glass overlay plane — backdrop blur establishes a near layer */
+  .glass-plane {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  /* gradient heading clip (spec heading-gradient) */
+  .heading-gradient {
+    background: linear-gradient(
+      120deg,
+      #0a1832 0%,
+      #123a7a 45%,
+      #1f6feb 75%,
+      #15c8e0 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* notched button (spec) with corner decorations */
+  .notched-btn {
+    position: relative;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: var(--elevation-3);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .notched-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--elevation-4);
+    background: #0f234a;
+  }
+  .notched-btn .corner {
+    position: absolute;
+    width: 10px;
+    height: 1px;
+    background: var(--color-accent-2);
+  }
+}
+
+@layer utilities {
+  .font-akshar { font-family: var(--font-akshar); }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) translateZ(0); }
+    50% { transform: translateY(-14px); }
+  }
+  .animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+
+  @keyframes float-slower {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+  .animate-float-slower { animation: float-slower 9s ease-in-out infinite; }
+
+  @keyframes drift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-drift {
+    background-size: 240% 240%;
+    animation: drift 14s ease infinite;
+  }
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  .animate-accordion-down { animation: accordion-down 0.25s ease-out; }
+  .animate-accordion-up { animation: accordion-up 0.25s ease-out; }
+
+  .perspective { perspective: 1400px; }
+}

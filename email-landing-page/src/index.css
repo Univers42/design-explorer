@@ -1,0 +1,242 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap");
+@import "tailwindcss";
+
+/* ============================================================
+   AURA — 3D & HYPERREALISM design system
+   Depth, realistic textures, multi-layer shadows, physics lighting,
+   skeuomorphic / tactile surfaces. Palette: deep navy + gold + silver,
+   forest + burgundy accents (per assigned style).
+   ============================================================ */
+
+@theme {
+  --color-ink: #050608;          /* near-black void */
+  --color-abyss: #0a0f1c;        /* deep navy base */
+  --color-navy: #001f3f;         /* style deep navy */
+  --color-navy-2: #06294a;
+  --color-steel: #14233d;
+  --color-gold: #ffd700;         /* style gold */
+  --color-gold-deep: #c79a1f;
+  --color-amber: #f4b740;
+  --color-silver: #c0c0c0;       /* style silver */
+  --color-silver-2: #e9eef5;
+  --color-forest: #228b22;       /* style forest green */
+  --color-burgundy: #800020;     /* style burgundy */
+  --color-emerald: #2fd083;
+  --color-paper: #f4f1ea;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+
+  --perspective: 1400px;
+  --radius-bevel: 1.4rem;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: color-mix(in oklab, var(--color-silver) 14%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 700px at 18% -10%, rgba(0, 31, 63, 0.55), transparent 60%),
+    radial-gradient(1000px 800px at 92% 8%, rgba(128, 0, 32, 0.18), transparent 55%),
+    radial-gradient(900px 900px at 50% 120%, rgba(34, 139, 34, 0.12), transparent 60%),
+    linear-gradient(180deg, #06090f 0%, #050608 40%, #04060c 100%);
+  color: var(--color-silver-2);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-gold) 38%, transparent);
+  color: #1a1304;
+}
+
+/* ---- realistic, layered shadows -------------------------------------- */
+.shadow-extrude {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 -1px 0 0 rgba(0, 0, 0, 0.55) inset,
+    0 2px 4px -1px rgba(0, 0, 0, 0.5),
+    0 8px 16px -4px rgba(0, 0, 0, 0.55),
+    0 26px 50px -12px rgba(0, 0, 0, 0.7),
+    0 50px 90px -28px rgba(0, 8, 24, 0.75);
+}
+
+.shadow-press {
+  box-shadow:
+    0 2px 6px -2px rgba(0, 0, 0, 0.6),
+    0 10px 22px -8px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.shadow-gold {
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 0, 0.35) inset,
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 8px 18px -6px rgba(199, 154, 31, 0.55),
+    0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+.shadow-float {
+  box-shadow:
+    0 20px 45px -15px rgba(0, 0, 0, 0.7),
+    0 60px 120px -40px rgba(0, 10, 30, 0.8);
+}
+
+/* ---- tactile surfaces (skeuomorphic) -------------------------------- */
+.surface-glass {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 38%, rgba(0, 0, 0, 0.18)),
+    rgba(10, 16, 28, 0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(192, 192, 192, 0.16);
+}
+
+.surface-metal {
+  background:
+    linear-gradient(135deg, #1a2740 0%, #0c1526 38%, #060b16 70%, #0e1a30 100%);
+  border: 1px solid rgba(192, 192, 192, 0.18);
+}
+
+.bevel-gold {
+  background:
+    linear-gradient(180deg, #ffe680 0%, #ffd700 28%, #e6b800 60%, #b98b15 100%);
+  color: #241a02;
+}
+
+.bezel-top {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ---- text treatments ------------------------------------------------- */
+.text-chrome {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e9eef5 28%,
+    #aab4c4 52%,
+    #ffffff 60%,
+    #8d97a8 78%,
+    #cfd6e2 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45)) drop-shadow(0 8px 24px rgba(0, 18, 48, 0.6));
+}
+
+.text-gilded {
+  background: linear-gradient(180deg, #fff3c4 0%, #ffd700 40%, #c79a1f 72%, #8a6a12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5));
+}
+
+/* ---- 3D scene helpers ----------------------------------------------- */
+.scene {
+  perspective: var(--perspective);
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* film grain noise overlay */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.06;
+}
+
+/* animated floating physics motion */
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+@keyframes tilt-breathe {
+  0%, 100% { transform: rotateX(7deg) rotateY(-14deg); }
+  50% { transform: rotateX(4deg) rotateY(-9deg); }
+}
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.anim-float { animation: float-y 7s var(--ease-soft) infinite; }
+.anim-tilt { animation: tilt-breathe 11s ease-in-out infinite; }
+.anim-orbit { animation: orbit 26s linear infinite; }
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: sheen 5.5s ease-in-out infinite;
+}
+
+/* custom scrollbar to feel built */
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-track { background: #05080f; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #28344c, #0e1626);
+  border-radius: 99px;
+  border: 2px solid #05080f;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #3a4a6a, #16223a); }
+
+/* accordion motion */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.32s var(--ease-soft); }
+.animate-accordion-up { animation: accordion-up 0.32s var(--ease-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

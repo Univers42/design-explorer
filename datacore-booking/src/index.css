@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/*
+ * Datacore — booking & scheduling SaaS.
+ * STYLE: Bento Box Grid (the whole personality of this site).
+ *   - Modular tiles in an asymmetric CSS grid with varied spans (1x1, 2x1, 2x2).
+ *   - Large rounded corners (radius 24px), crisp 1px tile borders, soft shadows.
+ *   - Neutral-ish surface system + a single brand accent (spec purple #7b39fc).
+ *   - Hover: scale(1.02) + shadow expansion + accent border glow.
+ * Fonts (spec): Manrope (UI/nav), Instrument Serif (headlines), Inter (body),
+ *   Cabin (buttons/tags), JetBrains Mono (data labels — bento dashboards love mono).
+ */
+:root {
+  --radius: 1.5rem; /* 24px — the bento card radius */
+
+  /* Deep ink surface so accent tiles & the hero video pop (style: neutral base + brand accent). */
+  --background: #0e0b16;
+  --foreground: #f4f2fb;
+
+  /* Tile surfaces — layered greys/violets that read as distinct "boxes". */
+  --card: #181226;
+  --card-2: #1f1733;
+  --card-foreground: #f4f2fb;
+  --popover: #181226;
+  --popover-foreground: #f4f2fb;
+
+  --primary: #7b39fc;        /* spec purple */
+  --primary-foreground: #ffffff;
+  --primary-soft: #9b6bff;
+  --secondary: #2b2344;      /* spec dark purple */
+  --secondary-foreground: #f6f7f9;
+
+  --muted: #221a36;
+  --muted-foreground: #a79fc4;
+  --accent: #2b2344;
+  --accent-foreground: #f4f2fb;
+
+  /* Extra bento tile accent hues (vibrant icons per the style guidance). */
+  --mint: #3dd7b0;
+  --gold: #ffc24b;
+  --pink: #ff6fae;
+  --sky: #59b8ff;
+
+  --destructive: #ff5470;
+  --border: #2a2340;
+  --border-strong: #3a3157;
+  --input: #2a2340;
+  --ring: #7b39fc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-mint: var(--mint);
+  --color-gold: var(--gold);
+  --color-pink: var(--pink);
+  --color-sky: var(--sky);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 12px);
+  --radius-md: calc(var(--radius) - 8px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 16px);
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-cabin: "Cabin", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.6s ease-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  80%, 100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    /* faint dotted grid behind the whole page — reads as graph paper for the bento boxes */
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(123, 57, 252, 0.18), transparent 55%),
+      radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: auto, 26px 26px;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* ===== The bento tile primitive — used everywhere ===== */
+  .bento {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+      0 10px 30px -18px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .bento-hover:hover {
+    transform: scale(1.02);
+    border-color: var(--color-border-strong);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 24px 60px -24px rgba(123, 57, 252, 0.45);
+  }
+  /* accent tile: filled with the brand purple */
+  .bento-accent {
+    background:
+      radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, 0.22), transparent 45%),
+      linear-gradient(135deg, #8a4cff 0%, #7b39fc 45%, #5b22d6 100%);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  /* second-surface tile (slightly lighter) for visual rhythm */
+  .bento-2 {
+    background: var(--color-card-2);
+  }
+
+  /* subtle dotted-grid texture inside a tile */
+  .tile-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+  }
+
+  /* tag / pill — Cabin, per spec */
+  .pill {
+    font-family: var(--font-cabin);
+  }
+}
+
+@layer utilities {
+  .font-serif { font-family: var(--font-serif); }
+  .font-cabin { font-family: var(--font-cabin); }
+  .font-mono { font-family: var(--font-mono); }
+  .font-body { font-family: var(--font-body); }
+
+  /* spec: glassmorphism tagline pill on the hero */
+  .glass-pill {
+    background: rgba(85, 80, 110, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(164, 132, 215, 0.5);
+  }
+
+  .text-balance { text-wrap: balance; }
+
+  /* dotted divider line, mono-feel */
+  .mono-label {
+    font-family: var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bento-hover:hover { transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * VANTA — Dark Mode (OLED) signature system.
+ * True #000000 canvas, #0a0a0a / #121212 elevated tiers, hairline white borders,
+ * gold (#E8C36B) + violet (#8B5CF6) neon accents used SPARINGLY with minimal glow.
+ * Display: Instrument Serif (cinema title), UI: Inter, mono labels: JetBrains Mono.
+ */
+:root {
+  --radius: 0.5rem;
+
+  /* OLED tiers — pure black canvas, slightly raised surfaces */
+  --background: #000000;
+  --foreground: #f5f5f5;
+
+  --surface-1: #080808;
+  --surface-2: #101010;
+  --surface-3: #161616;
+
+  --card: #0a0a0a;
+  --card-foreground: #f5f5f5;
+  --popover: #0a0a0a;
+  --popover-foreground: #f5f5f5;
+
+  /* gold is the primary neon accent */
+  --primary: #e8c36b;
+  --primary-foreground: #000000;
+  --secondary: #121212;
+  --secondary-foreground: #f5f5f5;
+  --muted: #121212;
+  --muted-foreground: #8a8a8a;
+  --accent: #161616;
+  --accent-foreground: #f5f5f5;
+
+  --destructive: #ef4444;
+  /* hairline borders — barely-there white */
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #e8c36b;
+
+  --gold: #e8c36b;
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 10px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.24s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: #000000;
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--gold);
+    color: #000;
+  }
+  /* OLED-friendly hairline scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1c1c1c;
+    border-radius: 8px;
+    border: 2px solid #000;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a2a2a;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Hairline elevated panel — the OLED card look */
+  .oled-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  /* gradient hairline top edge to fake light catching an OLED bezel */
+  .top-sheen {
+    position: relative;
+  }
+  .top-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+  }
+
+  /* MINIMAL glow — the OLED checklist item, used sparingly */
+  .glow-gold {
+    text-shadow: 0 0 12px rgba(232, 195, 107, 0.45);
+  }
+  .glow-violet {
+    text-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+  }
+  .ring-glow-gold {
+    box-shadow: 0 0 0 1px rgba(232, 195, 107, 0.35),
+      0 0 28px -6px rgba(232, 195, 107, 0.4);
+  }
+
+  /* high-contrast metallic display fill for the cinema title */
+  .text-cinema {
+    background-image: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #d8d8d8 45%,
+      #8a8a8a 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gold-grad {
+    background-image: linear-gradient(110deg, #f4e2ad, var(--gold) 55%, #b8902f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* the "true black" letterbox bars on the hero, cinema feel */
+  .letterbox::before,
+  .letterbox::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 7vh;
+    background: #000;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .letterbox::before {
+    top: 0;
+  }
+  .letterbox::after {
+    bottom: 0;
+  }
+
+  /* faint film grain overlay (no external asset) */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.9) 0.5px,
+      transparent 0.6px
+    );
+    background-size: 3px 3px;
+  }
+
+  /* slow ambient violet/gold blobs (kept low-opacity for OLED) */
+  .ambient {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(110px);
+    will-change: transform;
+    pointer-events: none;
+  }
+  .ambient-gold {
+    background: radial-gradient(circle, rgba(232, 195, 107, 0.16), transparent 62%);
+    animation: drift-a 30s ease-in-out infinite alternate;
+  }
+  .ambient-violet {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.16), transparent 62%);
+    animation: drift-b 38s ease-in-out infinite alternate;
+  }
+
+  .scanline {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(10vw, 8vh) scale(1.18);
+  }
+}
+@keyframes drift-b {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-9vw, -6vh) scale(1.12);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(232, 195, 107, 0.5);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 6px rgba(232, 195, 107, 0);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

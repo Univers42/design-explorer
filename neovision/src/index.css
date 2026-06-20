@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * NeoVision — Dark Mode (OLED) next-gen tech vision (ui-ux-pro-max direction):
+ * gold trust #F59E0B + purple tech #8B5CF6 on deep midnight #070B16,
+ * Space Grotesk display + Inter body. Minimal glow, high readability.
+ */
+:root {
+  --radius: 1rem;
+
+  --background: #070b16;
+  --foreground: #f8fafc;
+
+  --card: #0d1326;
+  --card-foreground: #f8fafc;
+  --popover: #0b1020;
+  --popover-foreground: #f8fafc;
+
+  --primary: #f59e0b;
+  --primary-foreground: #0f172a;
+  --secondary: #161e36;
+  --secondary-foreground: #f8fafc;
+  --muted: #161e36;
+  --muted-foreground: #94a3b8;
+  --accent: #8b5cf6;
+  --accent-foreground: #f8fafc;
+
+  --destructive: #ef4444;
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: #f59e0b;
+
+  --gold: #f59e0b;
+  --gold-2: #fbbf24;
+  --violet: #8b5cf6;
+  --violet-2: #a78bfa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-violet: var(--violet);
+  --color-violet-2: var(--violet-2);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(245, 158, 11, 0.3);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-strong {
+    background: rgba(13, 19, 38, 0.72);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #fff 0%,
+      var(--gold-2) 50%,
+      var(--violet-2) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-glow {
+    text-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+  }
+  .ring-glow {
+    box-shadow:
+      0 0 0 1px rgba(245, 158, 11, 0.25),
+      0 0 28px -6px rgba(245, 158, 11, 0.4);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
+
+  /* Animated aurora fallback behind the hero video */
+  .nv-aurora {
+    width: 70vw;
+    height: 70vw;
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .nv-aurora-1 {
+    top: -22%;
+    left: -12%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.5), transparent 60%);
+    animation: nv-drift-1 30s ease-in-out infinite alternate;
+  }
+  .nv-aurora-2 {
+    right: -14%;
+    bottom: -24%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.5), transparent 60%);
+    animation: nv-drift-2 36s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes nv-drift-1 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(14vw, 10vh) scale(1.18);
+  }
+}
+@keyframes nv-drift-2 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-12vw, -8vh) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

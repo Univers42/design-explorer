@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   ZENITH — "Minimalist Monochrome"
+   Pure black (#000) + pure white (#FFF). Zero radius. No shadows.
+   Depth = 1–4px black borders + instant color inversion + paper noise.
+   Type IS the design: Playfair Display (display) / Source Serif 4 (body) /
+   JetBrains Mono (labels). 100% serif + mono. No UI sans-serif anywhere.
+   ========================================================================= */
+
+@theme {
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-muted: #f5f5f5;
+  --color-muted-fg: #525252;
+  --color-hairline: #e5e5e5;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Source Serif 4", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius: 0px;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+    border-radius: 0 !important; /* zero radius on EVERY element, modals included */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #000;
+    color: #fff; /* inversion on selection */
+  }
+
+  :focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+  }
+}
+
+@layer components {
+  /* JetBrains Mono uppercase labels — tags, dates, eyebrows */
+  .label {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+    font-size: 0.6875rem;
+  }
+
+  /* Full-bleed 4px black section divider */
+  .rule-thick { border-bottom: 4px solid #000; }
+  .rule-thin { border-bottom: 1px solid #000; }
+  .rule-hair { border-bottom: 1px solid var(--color-hairline); }
+
+  /* Hard-edge button: solid black, inverts to white-on-black-outline on hover.
+     transition-none = instant inversion, true to the style. */
+  .btn-ink {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: #000;
+    color: #fff;
+    border: 2px solid #000;
+    padding: 0.95rem 1.75rem;
+    cursor: pointer;
+    transition: none;
+  }
+  .btn-ink:hover { background: #fff; color: #000; }
+
+  .btn-paper {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+    padding: 0.95rem 1.75rem;
+    cursor: pointer;
+    transition: none;
+  }
+  .btn-paper:hover { background: #000; color: #fff; }
+}
+
+/* Paper noise texture overlay — opacity ~0.04, fixed full-bleed */
+.paper-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Inverted sections (dark by section only) */
+.inverted {
+  background: #000;
+  color: #fff;
+}
+.inverted * { border-color: #fff; }
+.inverted ::selection { background: #fff; color: #000; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

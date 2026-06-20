@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ======================================================================
+   WILD DAISY — "Organic Biophilic"
+   Nature-grown botanical perfume. Earth tones, organic curves, daisy
+   meadow palette, flowing blobs, soft natural shadows, breathing motion.
+   ====================================================================== */
+
+@theme {
+  /* --- Biophilic palette: meadow, soil, sky, cream --- */
+  --color-forest: #2f5d3a;        /* deep leaf green */
+  --color-forest-deep: #1d3d26;   /* shadow under canopy */
+  --color-moss: #6f8f4e;          /* soft moss */
+  --color-sage: #b7c79c;          /* dried sage */
+  --color-earth: #8b5e3c;         /* damp soil / stem */
+  --color-clay: #c08552;          /* terracotta clay */
+  --color-sky: #87ceeb;           /* open meadow sky */
+  --color-sky-soft: #cfeaf5;      /* hazy sky */
+  --color-petal: #fbfaf3;         /* daisy petal white */
+  --color-pollen: #f2c14e;        /* daisy heart yellow */
+  --color-pollen-deep: #e2a32f;
+  --color-cream: #f4f1e4;         /* page beige */
+  --color-cream-deep: #ece6d1;
+  --color-bark: #332023;          /* near-black bark text (spec HERO_TEXT) */
+
+  /* fonts */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Raleway", ui-sans-serif, system-ui, sans-serif;
+
+  /* organic radii — varied, never uniform */
+  --radius-leaf: 1.5rem;
+  --radius-pebble: 2rem 2.5rem 2.25rem 2.75rem;
+  --radius-blob: 42% 58% 63% 37% / 41% 44% 56% 59%;
+
+  /* soft natural shadows */
+  --shadow-soft: 0 8px 32px rgba(45, 60, 35, 0.08);
+  --shadow-leaf: 0 18px 48px -16px rgba(31, 61, 38, 0.28);
+  --shadow-bloom: 0 24px 70px -22px rgba(31, 61, 38, 0.35);
+}
+
+@layer base {
+  :root {
+    /* shadcn token bridge, tuned to the biophilic palette */
+    --background: var(--color-cream);
+    --foreground: var(--color-bark);
+    --primary: var(--color-forest);
+    --primary-foreground: var(--color-petal);
+    --secondary: var(--color-sage);
+    --secondary-foreground: var(--color-forest-deep);
+    --accent: var(--color-pollen);
+    --accent-foreground: var(--color-bark);
+    --muted: var(--color-cream-deep);
+    --muted-foreground: #5f6b52;
+    --destructive: #b4452f;
+    --border: rgba(47, 93, 58, 0.18);
+    --input: rgba(47, 93, 58, 0.22);
+    --ring: var(--color-moss);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-bark);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* subtle organic grain + soft meadow light wash */
+    background-image:
+      radial-gradient(120% 80% at 8% -5%, rgba(135, 206, 235, 0.20), transparent 45%),
+      radial-gradient(110% 70% at 100% 0%, rgba(242, 193, 78, 0.16), transparent 42%),
+      radial-gradient(120% 90% at 50% 120%, rgba(111, 143, 78, 0.16), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    color: var(--color-forest-deep);
+  }
+
+  ::selection {
+    background: var(--color-pollen);
+    color: var(--color-bark);
+  }
+
+  /* visible focus rings everywhere */
+  :focus-visible {
+    outline: 3px solid var(--color-moss);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+}
+
+/* ---------- organic film grain overlay ---------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.10;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- biophilic motion ---------- */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+  50% { transform: rotate(2.5deg) translateY(-6px); }
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(14px, -18px) rotate(6deg); }
+  66% { transform: translate(-10px, 10px) rotate(-5deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  33% { border-radius: 60% 40% 38% 62% / 56% 60% 40% 44%; }
+  66% { border-radius: 38% 62% 56% 44% / 62% 38% 62% 38%; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-breathe { animation: breathe 6s ease-in-out infinite; }
+.anim-sway { animation: sway 7s ease-in-out infinite; transform-origin: bottom center; }
+.anim-drift { animation: drift 18s ease-in-out infinite; }
+.anim-morph { animation: morph 14s ease-in-out infinite; }
+.anim-spin-slow { animation: spin-slow 34s linear infinite; }
+
+.blob { border-radius: var(--radius-blob); }
+
+/* daisy-stem divider helper */
+.leaf-shadow { box-shadow: var(--shadow-leaf); }
+.bloom-shadow { box-shadow: var(--shadow-bloom); }
+.soft-shadow { box-shadow: var(--shadow-soft); }
+
+/* accordion (radix) animations */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.28s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.28s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

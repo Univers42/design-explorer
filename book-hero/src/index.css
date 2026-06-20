@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Book Hero — VIBRANT LIGHT Glassmorphism.
+ * A literary launch page seen through frosted glass: a luminous sunset-to-violet
+ * gradient sky behind every surface, panes of translucent white with heavy
+ * backdrop-blur, 1px light-catching borders, top-edge specular highlights and
+ * soft floating depth. Display: Fraunces (literary serif). Body: Inter.
+ */
+:root {
+  --radius: 1.4rem;
+
+  /* The luminous "sky" the glass sits on */
+  --background: #fbf3ff;
+  --foreground: #2a1648;
+
+  /* Glass tokens */
+  --glass-fill: rgba(255, 255, 255, 0.45);
+  --glass-fill-strong: rgba(255, 255, 255, 0.62);
+  --glass-fill-faint: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-border-dim: rgba(255, 255, 255, 0.4);
+  --glass-blur: 18px;
+
+  --card: rgba(255, 255, 255, 0.5);
+  --card-foreground: #2a1648;
+  --popover: rgba(255, 255, 255, 0.85);
+  --popover-foreground: #2a1648;
+
+  /* Vibrant accents that read against frosted white */
+  --primary: #7c3aed; /* violet */
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.5);
+  --secondary-foreground: #2a1648;
+  --muted: rgba(255, 255, 255, 0.4);
+  --muted-foreground: #6b5b8a;
+  --accent: rgba(255, 255, 255, 0.5);
+  --accent-foreground: #2a1648;
+
+  --destructive: #e11d48;
+  --border: rgba(255, 255, 255, 0.5);
+  --input: rgba(255, 255, 255, 0.55);
+  --ring: #c026d3;
+
+  --violet: #7c3aed;
+  --fuchsia: #c026d3;
+  --coral: #fb7185;
+  --peach: #fbbf24;
+  --teal: #2dd4bf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-violet: var(--violet);
+  --color-fuchsia: var(--fuchsia);
+  --color-coral: var(--coral);
+  --color-peach: var(--peach);
+  --color-teal: var(--teal);
+
+  --radius-sm: calc(var(--radius) - 10px);
+  --radius-md: calc(var(--radius) - 6px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.24s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* Vibrant background = the whole point of glassmorphism. A fixed,
+       layered sunset/violet/teal sky that all the glass blurs. */
+    background-color: #fbf3ff;
+    background-image:
+      radial-gradient(48rem 48rem at 8% -6%, rgba(251, 191, 36, 0.55), transparent 60%),
+      radial-gradient(42rem 42rem at 98% 4%, rgba(251, 113, 133, 0.6), transparent 62%),
+      radial-gradient(54rem 54rem at 78% 92%, rgba(124, 58, 237, 0.55), transparent 60%),
+      radial-gradient(46rem 46rem at 2% 96%, rgba(45, 212, 191, 0.5), transparent 60%),
+      linear-gradient(160deg, #fff7fb 0%, #f6ecff 48%, #eef3ff 100%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgba(124, 58, 237, 0.22);
+    color: #2a1648;
+  }
+}
+
+@layer utilities {
+  /* The signature pane: frosted glass + light-catching border + specular top edge */
+  .glass {
+    background: var(--glass-fill);
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.65) inset,
+      0 18px 50px -22px rgba(76, 29, 149, 0.45),
+      0 2px 10px -4px rgba(124, 58, 237, 0.18);
+  }
+  .glass-strong {
+    background: var(--glass-fill-strong);
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.75) inset,
+      0 28px 70px -28px rgba(76, 29, 149, 0.5);
+  }
+  .glass-faint {
+    background: var(--glass-fill-faint);
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    border: 1px solid var(--glass-border-dim);
+  }
+  /* Diagonal specular sheen overlaid on glass surfaces */
+  .glass-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .glass-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0) 28%,
+      rgba(255, 255, 255, 0) 72%,
+      rgba(255, 255, 255, 0.18) 100%
+    );
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--violet) 0%,
+      var(--fuchsia) 45%,
+      var(--coral) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  /* Floating colour blobs that live behind the glass (the "vibrant background") */
+  .bh-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.55;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .bh-blob-violet {
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.8), transparent 62%);
+    animation: bh-drift-1 26s ease-in-out infinite alternate;
+  }
+  .bh-blob-coral {
+    background: radial-gradient(circle, rgba(251, 113, 133, 0.85), transparent 62%);
+    animation: bh-drift-2 32s ease-in-out infinite alternate;
+  }
+  .bh-blob-teal {
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.8), transparent 62%);
+    animation: bh-drift-3 30s ease-in-out infinite alternate;
+  }
+  .bh-float {
+    animation: bh-float 9s ease-in-out infinite;
+  }
+}
+
+@keyframes bh-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(8vw, 6vh) scale(1.18); }
+}
+@keyframes bh-drift-2 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-7vw, -5vh) scale(1.12); }
+}
+@keyframes bh-drift-3 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(6vw, -7vh) scale(1.2); }
+}
+@keyframes bh-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

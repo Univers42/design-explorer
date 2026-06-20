@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VISUAL — "Kinetic Typography"
+   Type IS the visual. Oversized animated display, scroll-reveal,
+   gradient text fills, marquee, letter-by-letter motion, typing.
+   Palette: rich black canvas, paper-white type, electric accent.
+   Fonts: Syncopate (wide display) + Space Grotesk (body) + Space Mono (labels)
+   ============================================================ */
+
+@theme {
+  --color-ink: #060606;
+  --color-ink-2: #0d0d0f;
+  --color-paper: #f4f4ee;
+  --color-paper-dim: #b8b8b0;
+  --color-accent: #e8ff2f;      /* acid electric */
+  --color-accent-2: #ff4d2e;    /* vermillion */
+  --color-accent-3: #2f8bff;    /* cobalt */
+  --color-line: #232327;
+
+  /* shadcn-style color tokens so copied ui/* components resolve in Tailwind v4 */
+  --color-background: #060606;
+  --color-foreground: #f4f4ee;
+  --color-primary: #e8ff2f;
+  --color-primary-foreground: #0a0a0a;
+  --color-secondary: #18181b;
+  --color-secondary-foreground: #f4f4ee;
+  --color-accent-foreground: #f4f4ee;
+  --color-muted: #18181b;
+  --color-muted-foreground: #b8b8b0;
+  --color-destructive: #ff4d2e;
+  --color-border: #232327;
+  --color-input: #232327;
+  --color-ring: #e8ff2f;
+
+  --font-display: "Syncopate", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --radius: 0px;
+
+  --text-animation-duration: 1s;
+  --letter-delay: 0.04s;
+  --typing-speed: 90ms;
+
+  --animate-marquee: marquee 24s linear infinite;
+  --animate-marquee-rev: marquee-rev 28s linear infinite;
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.25s ease-out;
+}
+
+/* shadcn token bridge (so copied ui/* components render in-theme) */
+@layer base {
+  :root {
+    --background: var(--color-ink);
+    --foreground: var(--color-paper);
+    --primary: var(--color-accent);
+    --primary-foreground: #0a0a0a;
+    --secondary: #18181b;
+    --secondary-foreground: var(--color-paper);
+    --accent: #18181b;
+    --accent-foreground: var(--color-paper);
+    --muted: #18181b;
+    --muted-foreground: var(--color-paper-dim);
+    --destructive: var(--color-accent-2);
+    --border: var(--color-line);
+    --input: var(--color-line);
+    --ring: var(--color-accent);
+    --radius: 0px;
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #0a0a0a;
+  }
+
+  /* film-grain + faint baseline grid overlay for the studio feel */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.05;
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* ---------- Type tokens ---------- */
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-mono { font-family: var(--font-mono); }
+
+.label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.7rem;
+  color: var(--color-paper-dim);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  font-size: 0.7rem;
+}
+
+/* ---------- Hero kinetic display ---------- */
+.hero-line {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.6rem, 13vw, 12rem);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 7vw, 5.5rem);
+}
+
+/* gradient text fill that drifts (kinetic fill) */
+.text-fill-kinetic {
+  background: linear-gradient(
+    100deg,
+    var(--color-paper) 0%,
+    var(--color-accent) 35%,
+    var(--color-accent-3) 60%,
+    var(--color-paper) 100%
+  );
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: fill-drift 6s linear infinite;
+}
+
+/* outline (stroke) type — letters as objects */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-paper);
+  text-stroke: 1.5px var(--color-paper);
+}
+.text-outline-accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-accent);
+}
+
+/* letter-by-letter reveal */
+.char {
+  display: inline-block;
+  transform: translateY(110%) rotate(8deg);
+  opacity: 0;
+  animation: char-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* typing caret line */
+.typed {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 0.12em solid var(--color-accent);
+  animation:
+    typing 2.4s steps(28, end) 0.4s 1 both,
+    caret 0.8s step-end infinite;
+}
+
+/* scroll reveal base (toggled by IntersectionObserver -> .in) */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* word-mask reveal (clip up) */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.word-mask > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in .word-mask > span,
+.word-mask.in > span {
+  transform: none;
+}
+
+/* hard offset card / button (raw studio block) */
+.block-hard {
+  border: 2px solid var(--color-paper);
+  background: var(--color-ink-2);
+  box-shadow: 8px 8px 0 0 var(--color-accent);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.block-hard:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 12px 12px 0 0 var(--color-accent);
+}
+
+/* marquee rows */
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes char-in {
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes fill-drift {
+  to { background-position: 280% 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes caret {
+  50% { border-color: transparent; }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-y { animation: float-y 5s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 14s linear infinite; }
+
+/* focus ring */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* reduced motion: kill the kinetics, keep type readable */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .char { transform: none; opacity: 1; }
+  .typed { border-right: none; width: auto; }
+  .reveal { opacity: 1; transform: none; }
+  .word-mask > span { transform: none; }
+  .text-fill-kinetic { animation: none; }
+  html { scroll-behavior: auto; }
+}

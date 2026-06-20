@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   VIZE — NEUMORPHISM / SOFT UI
+   One muted clay surface (#E0E5EC). Depth comes ONLY from a
+   single virtual light source (top-left): light highlight +
+   dark cast shadow. Convex = extruded resting state.
+   Concave = inset (inputs / pressed / active).
+   No hard borders. No black shadows. No alternate backgrounds.
+   ============================================================ */
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Single clay surface + its shadow twins */
+  --color-clay: #e0e5ec;
+  --color-clay-deep: #d1d9e6;     /* concave / inset wells */
+  --color-clay-edge: #c8d0e0;     /* hairline plate seams */
+  --color-light: #ffffff;         /* top-left highlight */
+  --color-shadow: #a3b1c6;        /* bottom-right cast shadow */
+
+  --color-ink: #2d3a4b;           /* primary text */
+  --color-ink-soft: #5a6b80;      /* secondary text */
+  --color-ink-faint: #8a99ad;     /* tertiary / captions */
+
+  --color-accent: #6c63ff;        /* the one saturated note */
+  --color-accent-deep: #574fd6;
+  --color-accent-soft: #ecebff;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-clay text-ink font-sans antialiased;
+    /* subtle radial breathing on the clay so the surface feels alive */
+    background-image:
+      radial-gradient(1200px 700px at 12% -8%, #eef1f6 0%, transparent 55%),
+      radial-gradient(1100px 800px at 108% 12%, #d6dde8 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  /* visible focus ring — neumorphism is low-contrast, so keep this loud */
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-accent) 65%, transparent);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}
+
+@layer utilities {
+  /* ---- CONVEX: the default extruded plate (rests above the surface) ---- */
+  .neu {
+    background: var(--color-clay);
+    box-shadow:
+      9px 9px 18px var(--color-shadow),
+      -9px -9px 18px var(--color-light);
+  }
+  .neu-sm {
+    background: var(--color-clay);
+    box-shadow:
+      5px 5px 11px var(--color-shadow),
+      -5px -5px 11px var(--color-light);
+  }
+  .neu-lg {
+    background: var(--color-clay);
+    box-shadow:
+      16px 16px 32px var(--color-shadow),
+      -16px -16px 32px var(--color-light);
+  }
+
+  /* a convex plate that also carries a faint inner sheen (premium hero card) */
+  .neu-plate {
+    background: linear-gradient(145deg, #eaeef4, #d4dbe6);
+    box-shadow:
+      18px 18px 36px var(--color-shadow),
+      -18px -18px 36px var(--color-light),
+      inset 1px 1px 1px rgba(255, 255, 255, 0.45);
+  }
+
+  /* ---- CONCAVE / INSET: pressed-in wells (inputs, pills, active) ---- */
+  .neu-inset {
+    background: var(--color-clay-deep);
+    box-shadow:
+      inset 6px 6px 12px var(--color-shadow),
+      inset -6px -6px 12px var(--color-light);
+  }
+  .neu-inset-sm {
+    background: var(--color-clay-deep);
+    box-shadow:
+      inset 3px 3px 6px var(--color-shadow),
+      inset -3px -3px 6px var(--color-light);
+  }
+
+  /* pressable convex -> sinks to concave on click; respects reduced motion */
+  .neu-press {
+    background: var(--color-clay);
+    box-shadow:
+      6px 6px 13px var(--color-shadow),
+      -6px -6px 13px var(--color-light);
+    transition: box-shadow 180ms ease, transform 180ms ease, color 180ms ease;
+  }
+  .neu-press:hover {
+    box-shadow:
+      8px 8px 16px var(--color-shadow),
+      -8px -8px 16px var(--color-light);
+  }
+  .neu-press:active {
+    transform: scale(0.97);
+    box-shadow:
+      inset 5px 5px 10px var(--color-shadow),
+      inset -5px -5px 10px var(--color-light);
+  }
+
+  /* the saturated accent button — still soft, never flat */
+  .neu-accent {
+    background: linear-gradient(145deg, #7a72ff, #5d54e6);
+    color: #fff;
+    box-shadow:
+      6px 6px 13px var(--color-shadow),
+      -6px -6px 13px var(--color-light),
+      inset 1px 1px 1px rgba(255, 255, 255, 0.35);
+    transition: box-shadow 180ms ease, transform 180ms ease;
+  }
+  .neu-accent:hover {
+    box-shadow:
+      8px 8px 18px var(--color-shadow),
+      -8px -8px 18px var(--color-light),
+      inset 1px 1px 1px rgba(255, 255, 255, 0.45);
+  }
+  .neu-accent:active {
+    transform: scale(0.97);
+    box-shadow:
+      inset 4px 4px 9px rgba(70, 62, 180, 0.55),
+      inset -3px -3px 8px rgba(255, 255, 255, 0.25);
+  }
+
+  /* soft circular icon coin */
+  .neu-coin {
+    background: var(--color-clay);
+    box-shadow:
+      5px 5px 10px var(--color-shadow),
+      -5px -5px 10px var(--color-light);
+  }
+
+  /* engraved / debossed text — the classic neumorphic "stamped" headline */
+  .neu-engrave {
+    color: #c2cad7;
+    text-shadow:
+      1px 1px 1px rgba(255, 255, 255, 0.7),
+      -1px -1px 1px rgba(163, 177, 198, 0.55);
+  }
+
+  .text-balance { text-wrap: balance; }
+}
+
+/* radix accordion height animation (used by ui/accordion) */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 240ms ease-out; }
+.animate-accordion-up { animation: accordion-up 240ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .neu-press:active, .neu-accent:active { transform: none; }
+}

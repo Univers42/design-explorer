@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CURSOR — developer portal platform
+   STYLE: "Interactive Cursor Design"
+   Custom cursor + magnetic pull + cursor morph on hover +
+   blend-mode difference cursor + trail + click feedback.
+   Palette: code-dark canvas, neon-green "run" accent, electric
+   cyan secondary. Mono display (JetBrains) + IBM Plex body.
+   ============================================================ */
+
+@theme {
+  --color-bg: #07070b;
+  --color-bg-soft: #0c0d14;
+  --color-surface: #11131d;
+  --color-surface-2: #161826;
+  --color-line: #23263a;
+  --color-line-bright: #313654;
+
+  --color-fg: #f4f6ff;
+  --color-muted: #9aa3c4;
+  --color-faint: #5d6488;
+
+  /* cursor accent colors — high contrast for visibility */
+  --color-acid: #adff2f;   /* signature neon "run" green */
+  --color-cyan: #34e7e4;   /* electric cyan secondary */
+  --color-violet: #8b7bff; /* tertiary glow */
+
+  --color-primary: #adff2f;
+  --color-primary-foreground: #07070b;
+  --color-ring: #adff2f;
+  --color-destructive: #ff5470;
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 14px;
+
+  /* Interactive Cursor Design system variables */
+  --cursor-size: 14px;
+  --cursor-hover-scale: 3.4;
+  --magnetic-distance: 120px;
+  --trail-fade: 0.12;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 600px at 12% -10%, rgba(173, 255, 47, 0.08), transparent 60%),
+      radial-gradient(800px 600px at 92% 6%, rgba(52, 231, 228, 0.07), transparent 60%),
+      var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Hide the native cursor on pointer devices — the custom cursor takes over.
+     Touch / no-hover devices keep the OS cursor (accessibility fallback). */
+  @media (hover: hover) and (pointer: fine) {
+    body.cursor-ready,
+    body.cursor-ready * {
+      cursor: none !important;
+    }
+  }
+
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-mono);
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+}
+
+/* ---------- Custom cursor elements ---------- */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border-radius: 9999px;
+  background: var(--color-acid);
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  mix-blend-mode: difference;
+  transition: width 0.22s ease, height 0.22s ease, background 0.22s ease,
+    border-radius 0.22s ease, opacity 0.2s ease;
+  will-change: transform, width, height;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(173, 255, 47, 0.5);
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease, opacity 0.25s ease, background 0.28s ease;
+  will-change: transform;
+}
+
+/* cursor morph on hover over interactive targets */
+body.cursor-hover .cursor-dot {
+  width: calc(var(--cursor-size) * var(--cursor-hover-scale));
+  height: calc(var(--cursor-size) * var(--cursor-hover-scale));
+  background: var(--color-cyan);
+}
+body.cursor-hover .cursor-ring {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+/* cursor morphs into a "type bar" over text inputs */
+body.cursor-text .cursor-dot {
+  width: 3px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--color-acid);
+  mix-blend-mode: normal;
+}
+body.cursor-text .cursor-ring {
+  opacity: 0;
+}
+
+/* "view" label cursor over media */
+body.cursor-view .cursor-dot {
+  width: 78px;
+  height: 78px;
+  background: rgba(173, 255, 47, 0.14);
+  border: 1px solid var(--color-acid);
+  mix-blend-mode: normal;
+}
+body.cursor-view .cursor-ring {
+  opacity: 0;
+}
+
+/* click feedback */
+body.cursor-down .cursor-ring {
+  width: 22px;
+  height: 22px;
+  border-color: var(--color-cyan);
+  background: rgba(52, 231, 228, 0.12);
+}
+
+/* trail dots */
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9997;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-acid);
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot, .cursor-ring, .cursor-trail { display: none !important; }
+}
+
+/* ---------- Liquid glass (from spec) ---------- */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(173, 255, 47, 0.55) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(52, 231, 228, 0.18) 80%,
+    rgba(173, 255, 47, 0.5) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- Bottom blur overlay (from spec) ---------- */
+.bottom-blur {
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 45%);
+  mask-image: linear-gradient(to top, black 0%, transparent 45%);
+}
+
+/* ---------- Blur-fade-up entrance (from spec) ---------- */
+@keyframes blurFadeUp {
+  from {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+.animate-blur-fade-up {
+  opacity: 0;
+  animation: blurFadeUp 1s ease-out forwards;
+}
+
+/* ---------- Surface helpers ---------- */
+.panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
+    var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(173, 255, 47, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(173, 255, 47, 0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+.text-acid-glow {
+  text-shadow: 0 0 28px rgba(173, 255, 47, 0.35);
+}
+
+.scan {
+  position: relative;
+  overflow: hidden;
+}
+.scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(173, 255, 47, 0.12) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.scan:hover::after {
+  transform: translateX(120%);
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret::after {
+  content: "_";
+  color: var(--color-acid);
+  animation: blink 1.05s steps(1) infinite;
+}
+
+/* ---------- Accordion (radix) ---------- */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.25s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.25s ease-out; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-blur-fade-up { opacity: 1 !important; }
+  .cursor-trail { display: none !important; }
+}

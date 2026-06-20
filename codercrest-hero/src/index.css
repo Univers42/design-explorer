@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CoderCrest — "AI-Native UI"
+   minimal chrome · conversational layout · streaming text ·
+   typing indicators (3-dot pulse) · context cards (left accent) ·
+   chat bubbles · single AI accent (#6366F1) + success green (#10B981)
+   ============================================================ */
+
+@theme {
+  --color-bg: #0b0e14;
+  --color-surface: #11141d;
+  --color-surface-2: #161a26;
+  --color-line: #232838;
+  --color-line-soft: #1b2030;
+
+  --color-ink: #eef1f8;
+  --color-ink-dim: #aab2c8;
+  --color-ink-mute: #6b7390;
+
+  /* single AI accent + success */
+  --color-ai: #6366f1;      /* AI Purple */
+  --color-ai-soft: #818cf8;
+  --color-ai-deep: #4f46e5;
+  --color-ok: #10b981;      /* Success / "human" pulse */
+  --color-ok-soft: #34d399;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-card: 16px;
+  --radius-chip: 999px;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* faint AI grid + radial wash for "minimal chrome" ambient depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 78% -8%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(800px 520px at 6% 6%, rgba(16, 185, 129, 0.08), transparent 55%),
+    linear-gradient(transparent 0 31px, var(--color-line-soft) 31px 32px),
+    linear-gradient(90deg, transparent 0 31px, var(--color-line-soft) 31px 32px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  -webkit-mask-image: linear-gradient(#000, #000), radial-gradient(1100px 700px at 50% 0%, #000 35%, transparent 78%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(1100px 760px at 50% 0%, #000 35%, transparent 80%);
+  opacity: 0.9;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.32);
+  color: #fff;
+}
+
+/* focus ring — AI accent */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ai-soft);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ---- HLS gradient fallback (under the Mux stream) ---- */
+.cc-aurora {
+  filter: blur(72px);
+  border-radius: 50%;
+  opacity: 0.6;
+  will-change: transform;
+}
+.cc-aurora-1 {
+  top: -18%;
+  left: 8%;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle at 30% 30%, #6366f1, transparent 62%);
+  animation: cc-float-1 17s ease-in-out infinite;
+}
+.cc-aurora-2 {
+  bottom: -22%;
+  right: 4%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle at 60% 60%, #10b981, transparent 62%);
+  animation: cc-float-2 21s ease-in-out infinite;
+}
+@keyframes cc-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(7%, 6%) scale(1.12); }
+}
+@keyframes cc-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, -8%) scale(1.08); }
+}
+
+/* ---- gradient text helper ---- */
+.cc-grad-text {
+  background: linear-gradient(90deg, #6b6f8a 0%, #d4d8ec 50%, #6b6f8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+  line-height: 1.1;
+}
+.cc-grad-ai {
+  background: linear-gradient(90deg, #818cf8 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- typing indicator (3-dot pulse) — signature AI-native cue ---- */
+.cc-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cc-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-ai-soft);
+  animation: cc-blink 1.3s ease-in-out infinite;
+}
+.cc-typing span:nth-child(2) { animation-delay: 0.18s; }
+.cc-typing span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes cc-blink {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* ---- streaming text reveal (typewriter caret) ---- */
+.cc-caret::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  margin-left: 2px;
+  translate: 0 0.14em;
+  background: var(--color-ai-soft);
+  animation: cc-caret 1s steps(2) infinite;
+}
+@keyframes cc-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---- live status dot ---- */
+.cc-live {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-ok);
+}
+.cc-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-ok);
+  animation: cc-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes cc-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* ---- context card (left-accent, AI-native) ---- */
+.cc-card {
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+.cc-card-accent {
+  border-left: 2px solid var(--color-ai);
+}
+
+/* ---- soft AI glass for nav / chat ---- */
+.cc-glass {
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-line);
+}
+
+/* ---- green-glow CTA (from spec) ---- */
+.cc-cta {
+  background: #0b0e14;
+  border-radius: 10px;
+  outline: 1px solid #30463c;
+  outline-offset: -1px;
+  box-shadow: 0 6px 24px 6px rgba(39, 243, 169, 0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.cc-cta:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 32px 8px rgba(39, 243, 169, 0.22);
+}
+.cc-cta:active { transform: scale(0.98); }
+
+/* shimmer sweep for "AI-generated" cards */
+.cc-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.cc-shimmer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(129, 140, 248, 0.12) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+}
+.cc-shimmer:hover::before { transform: translateX(120%); }
+
+/* accordion motion (radix) */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.24s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.24s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

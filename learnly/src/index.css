@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/*
+ * Learnly — STORYTELLING-DRIVEN online learning platform.
+ * Direction (ui-ux-pro-max "Storytelling-Driven"): narrative flow, chapter-like
+ * structure, scroll-triggered reveals, timeline progression, warm/emotional
+ * palette, serif narrative typography, image-text alternating.
+ *
+ * Aesthetic: a warm "manuscript / storybook" — cream paper, ink text, a glowing
+ * ember accent (peach->amber, honouring spec accent #fdb181) plus a deep plum
+ * "twilight" for night chapters. Display = Fraunces (opsz/ital narrative serif),
+ * body = Inter, chapter labels = JetBrains Mono uppercase.
+ */
+:root {
+  --radius: 1.25rem;
+
+  /* Paper / ink */
+  --background: #f7f1e7;        /* warm cream paper */
+  --paper: #fbf6ee;
+  --paper-edge: #efe4d2;
+  --foreground: #2a2118;        /* warm ink */
+  --ink-soft: #6b5d4a;
+
+  --card: #fffaf2;
+  --card-foreground: #2a2118;
+  --popover: #fffaf2;
+  --popover-foreground: #2a2118;
+
+  /* Ember accent (the story's "light") */
+  --primary: #c2552b;           /* terracotta ember — strong CTA */
+  --primary-foreground: #fdf3e7;
+  --ember: #fdb181;             /* spec accent — peach glow */
+  --ember-deep: #f08a4b;
+  --gold: #d99a2b;
+
+  /* Twilight (night chapters) */
+  --twilight: #2a2440;
+  --twilight-2: #3a2f55;
+  --plum: #7c5cff;
+
+  --secondary: #f2e7d4;
+  --secondary-foreground: #4a3b28;
+  --muted: #efe4d2;
+  --muted-foreground: #8a7a64;
+  --accent: #fdb181;
+  --accent-foreground: #46260f;
+
+  --destructive: #c0392b;
+  --border: #e3d6c0;
+  --input: #ddcfb6;
+  --ring: #c2552b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-paper: var(--paper);
+  --color-paper-edge: var(--paper-edge);
+  --color-foreground: var(--foreground);
+  --color-ink-soft: var(--ink-soft);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ember: var(--ember);
+  --color-ember-deep: var(--ember-deep);
+  --color-gold: var(--gold);
+  --color-twilight: var(--twilight);
+  --color-twilight-2: var(--twilight-2);
+  --color-plum: var(--plum);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.24s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--ember);
+    color: var(--accent-foreground);
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+
+  /* Optical-size narrative display: big, tight, expressive */
+  .narrative-xl {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  /* Chapter label — mono, uppercase, wide */
+  .chapter-label {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  /* Paper grain + subtle vignette */
+  .paper-grain {
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(253, 177, 129, 0.10), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(42, 33, 24, 0.015) 0 1px, transparent 1px 3px);
+  }
+
+  /* The glowing "story light" used behind hero focal points */
+  .ember-glow {
+    background:
+      radial-gradient(closest-side, rgba(253, 177, 129, 0.55), rgba(240, 138, 75, 0.18) 55%, transparent 75%);
+    filter: blur(2px);
+  }
+
+  /* Hand-drawn underline accent for narrative emphasis */
+  .ink-underline {
+    background-image: linear-gradient(transparent 60%, rgba(253, 177, 129, 0.65) 60%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  /* Timeline spine */
+  .story-spine {
+    background: linear-gradient(to bottom,
+      transparent,
+      var(--ember-deep) 8%,
+      var(--gold) 50%,
+      var(--ember-deep) 92%,
+      transparent);
+  }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* Slow drifting motion for ambient story shapes */
+  .drift-slow { animation: drift 18s ease-in-out infinite; }
+  .drift-slower { animation: drift 26s ease-in-out infinite; }
+  .twinkle { animation: twinkle 4s ease-in-out infinite; }
+  .marquee { animation: marquee 38s linear infinite; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -22px, 0); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.25); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drift-slow, .drift-slower, .twinkle, .marquee {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

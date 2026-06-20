@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DigiTwist — Chromatic Aberration / RGB Split
+   Pure-black canvas, RGB channel offsets, glitch timing,
+   scan lines, analog noise. Red #FF0000 / Green #00FF00 /
+   Blue #0000FF channels split around white type.
+   ============================================================ */
+
+@theme {
+  --color-ink: #000000;
+  --color-ink-2: #050508;
+  --color-paper: #f4f4f6;
+
+  --color-chan-r: #ff003c;
+  --color-chan-g: #00ff85;
+  --color-chan-b: #2b6bff;
+  --color-cyan: #00e5ff;
+  --color-magenta: #ff00d4;
+
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --rgb-offset: 3px;
+  --glitch-duration: 2.6s;
+  --scanline-opacity: 0.06;
+
+  --radius-pill: 9999px;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: #000000;
+  color: #f4f4f6;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-chan-r);
+  color: #000;
+}
+
+/* Visible focus rings everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+/* ---------- Global scan-line + noise overlays ---------- */
+.dt-scanlines::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, var(--scanline-opacity)) 0px,
+    rgba(255, 255, 255, var(--scanline-opacity)) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+  animation: scan-drift 8s linear infinite;
+}
+
+.dt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise-flicker 0.6s steps(3) infinite;
+}
+
+@keyframes scan-drift {
+  from {
+    background-position-y: 0;
+  }
+  to {
+    background-position-y: 60px;
+  }
+}
+
+@keyframes noise-flicker {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-2%, 1%);
+  }
+  66% {
+    transform: translate(2%, -1%);
+  }
+  100% {
+    transform: translate(-1%, 2%);
+  }
+}
+
+/* ---------- RGB-split text (the signature) ---------- */
+/* White core with red/cyan/blue channel shadows offset apart. */
+.rgb-split {
+  position: relative;
+  color: #ffffff;
+  text-shadow:
+    calc(var(--rgb-offset) * -1) 0 var(--color-chan-r),
+    var(--rgb-offset) 0 var(--color-cyan);
+}
+
+.rgb-split-strong {
+  position: relative;
+  color: #ffffff;
+  text-shadow:
+    -4px 0 rgba(255, 0, 60, 0.9),
+    4px 0 rgba(0, 229, 255, 0.9),
+    0 0 1px rgba(255, 255, 255, 0.4);
+  animation: rgb-breathe var(--glitch-duration) ease-in-out infinite;
+}
+
+@keyframes rgb-breathe {
+  0%,
+  100% {
+    text-shadow:
+      -4px 0 rgba(255, 0, 60, 0.9),
+      4px 0 rgba(0, 229, 255, 0.9);
+  }
+  50% {
+    text-shadow:
+      -7px 1px rgba(255, 0, 60, 0.95),
+      7px -1px rgba(0, 229, 255, 0.95);
+  }
+}
+
+/* ---------- Glitch text — layered ::before/::after channels ---------- */
+.glitch {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch::before {
+  color: var(--color-chan-r);
+  mix-blend-mode: screen;
+  animation: glitch-anim-1 var(--glitch-duration) infinite linear alternate-reverse;
+}
+.glitch::after {
+  color: var(--color-cyan);
+  mix-blend-mode: screen;
+  animation: glitch-anim-2 calc(var(--glitch-duration) * 1.3) infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% {
+    transform: translate(0);
+    clip-path: inset(0 0 85% 0);
+  }
+  20% {
+    transform: translate(-3px, 1px);
+    clip-path: inset(40% 0 30% 0);
+  }
+  40% {
+    transform: translate(-5px, -1px);
+    clip-path: inset(10% 0 70% 0);
+  }
+  60% {
+    transform: translate(-2px, 2px);
+    clip-path: inset(60% 0 10% 0);
+  }
+  80% {
+    transform: translate(-4px, 0);
+    clip-path: inset(20% 0 55% 0);
+  }
+  100% {
+    transform: translate(0);
+    clip-path: inset(0 0 95% 0);
+  }
+}
+
+@keyframes glitch-anim-2 {
+  0% {
+    transform: translate(0);
+    clip-path: inset(80% 0 5% 0);
+  }
+  25% {
+    transform: translate(4px, -1px);
+    clip-path: inset(15% 0 60% 0);
+  }
+  50% {
+    transform: translate(2px, 1px);
+    clip-path: inset(50% 0 25% 0);
+  }
+  75% {
+    transform: translate(5px, 0);
+    clip-path: inset(30% 0 45% 0);
+  }
+  100% {
+    transform: translate(0);
+    clip-path: inset(70% 0 10% 0);
+  }
+}
+
+/* Hover-triggered glitch shake for interactive elements */
+.glitch-hover {
+  position: relative;
+  transition: transform 0.12s steps(2);
+}
+.glitch-hover:hover {
+  animation: shake-glitch 0.32s steps(2) 1;
+  text-shadow:
+    -3px 0 var(--color-chan-r),
+    3px 0 var(--color-cyan);
+}
+@keyframes shake-glitch {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2px, 1px);
+  }
+  50% {
+    transform: translate(2px, -1px);
+  }
+  75% {
+    transform: translate(-1px, 1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* RGB-split on images / boxes via drop-shadow channel offsets */
+.rgb-box {
+  filter: drop-shadow(-3px 0 rgba(255, 0, 60, 0.55))
+    drop-shadow(3px 0 rgba(0, 229, 255, 0.55));
+}
+.rgb-box-hover {
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.rgb-box-hover:hover {
+  filter: drop-shadow(-6px 0 rgba(255, 0, 60, 0.8))
+    drop-shadow(6px 0 rgba(0, 229, 255, 0.8));
+  transform: translateY(-4px);
+}
+
+/* Aberrated panel border */
+.rgb-frame {
+  position: relative;
+  background: rgba(5, 5, 8, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rgb-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border: 1px solid var(--color-chan-r);
+  transform: translate(-2px, 0);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+}
+.rgb-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border: 1px solid var(--color-cyan);
+  transform: translate(2px, 0);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+}
+
+/* ---------- Animated chromatic gradient (video fallback) ---------- */
+.dt-aurora {
+  position: absolute;
+  inset: -20%;
+  filter: blur(110px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.dt-aurora-r {
+  background: radial-gradient(closest-side, rgba(255, 0, 60, 0.9), transparent 70%);
+  animation: drift-r 14s ease-in-out infinite;
+}
+.dt-aurora-g {
+  background: radial-gradient(closest-side, rgba(0, 255, 133, 0.7), transparent 70%);
+  animation: drift-g 18s ease-in-out infinite;
+}
+.dt-aurora-b {
+  background: radial-gradient(closest-side, rgba(43, 107, 255, 0.9), transparent 70%);
+  animation: drift-b 16s ease-in-out infinite;
+}
+@keyframes drift-r {
+  0%, 100% { transform: translate(-15%, -10%) scale(1); }
+  50% { transform: translate(10%, 8%) scale(1.25); }
+}
+@keyframes drift-g {
+  0%, 100% { transform: translate(20%, 10%) scale(1.1); }
+  50% { transform: translate(-12%, -8%) scale(0.9); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(10%, 20%) scale(1); }
+  50% { transform: translate(-15%, -12%) scale(1.3); }
+}
+
+/* Marquee for logo / ticker strip */
+.dt-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Grid backdrop */
+.dt-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Accordion radix animations */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.25s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.25s ease-out; }
+
+/* Honour reduced motion: kill the loud stuff */
+@media (prefers-reduced-motion: reduce) {
+  .rgb-split-strong,
+  .glitch::before,
+  .glitch::after,
+  .dt-aurora-r,
+  .dt-aurora-g,
+  .dt-aurora-b,
+  .dt-marquee,
+  .dt-scanlines::before,
+  .dt-scanlines::after {
+    animation: none !important;
+  }
+  .glitch-hover:hover {
+    animation: none !important;
+  }
+}

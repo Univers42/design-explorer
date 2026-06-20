@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NOVA//FORGE — HUD / Sci-Fi FUI design system
+   Deep void • neon cyan + holographic blue • alert red
+   1px tactical lines • glow • scanlines • chamfered corners
+   ============================================================ */
+
+@theme {
+  /* core palette */
+  --color-void: #03060a;
+  --color-deep: #05090f;
+  --color-panel: #070d16;
+  --color-grid: rgba(0, 229, 255, 0.06);
+
+  --color-cyan: #00e5ff;
+  --color-cyan-dim: #18a3b8;
+  --color-blue: #2f7bff;
+  --color-holo: #0080ff;
+  --color-alert: #ff2d5e;
+  --color-amber: #ffb020;
+  --color-lime: #7dff8a;
+
+  --color-ink: #d6f4ff;
+  --color-muted: #6f93a6;
+  --color-faint: #3a5566;
+
+  /* shadcn token bridge (consumed by ui/* components) */
+  --color-background: #03060a;
+  --color-foreground: #d6f4ff;
+  --color-primary: #00e5ff;
+  --color-primary-foreground: #03060a;
+  --color-secondary: #070d16;
+  --color-secondary-foreground: #d6f4ff;
+  --color-muted-foreground: #6f93a6;
+  --color-accent: rgba(0, 229, 255, 0.12);
+  --color-accent-foreground: #00e5ff;
+  --color-destructive: #ff2d5e;
+  --color-border: rgba(0, 229, 255, 0.22);
+  --color-input: rgba(0, 229, 255, 0.18);
+  --color-ring: #00e5ff;
+  --color-card: #070d16;
+  --color-card-foreground: #d6f4ff;
+  --color-popover: #070d16;
+  --color-popover-foreground: #d6f4ff;
+
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 0px;
+
+  --shadow-glow: 0 0 16px rgba(0, 229, 255, 0.35);
+  --shadow-glow-lg: 0 0 40px rgba(0, 229, 255, 0.28);
+
+  --animate-scan: scan 6s linear infinite;
+  --animate-flicker: flicker 4.5s steps(1) infinite;
+  --animate-ticker: ticker 28s linear infinite;
+  --animate-blip: blip 2.2s ease-in-out infinite;
+  --animate-spin-slow: spinSlow 22s linear infinite;
+  --animate-spin-rev: spinRev 30s linear infinite;
+  --animate-sweep: sweep 3.4s ease-in-out infinite;
+  --animate-accordion-down: accordionDown 0.22s ease-out;
+  --animate-accordion-up: accordionUp 0.22s ease-out;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes flicker {
+  0%, 92%, 100% { opacity: 1; }
+  93% { opacity: 0.72; }
+  95% { opacity: 1; }
+  97% { opacity: 0.85; }
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes blip {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+@keyframes sweep {
+  0%, 100% { transform: translateX(-30%); opacity: 0; }
+  50% { transform: translateX(30%); opacity: 1; }
+}
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 1px); }
+}
+@keyframes accordionDown {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordionUp {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* layered HUD field: vignette + tactical grid */
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(0, 128, 255, 0.18), transparent 55%),
+      radial-gradient(circle at 85% 0%, rgba(255, 45, 94, 0.07), transparent 45%),
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-void);
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-deep); }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 229, 255, 0.3);
+    border: 1px solid rgba(0, 229, 255, 0.4);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0, 229, 255, 0.5); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+
+  .text-glow {
+    text-shadow: 0 0 6px rgba(0, 229, 255, 0.65), 0 0 18px rgba(0, 229, 255, 0.3);
+  }
+  .text-glow-red {
+    text-shadow: 0 0 6px rgba(255, 45, 94, 0.7), 0 0 18px rgba(255, 45, 94, 0.35);
+  }
+  .box-glow {
+    box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.35), 0 0 24px rgba(0, 229, 255, 0.18);
+  }
+
+  /* chamfered tactical panel corners */
+  .chamfer {
+    clip-path: polygon(
+      14px 0, 100% 0, 100% calc(100% - 14px),
+      calc(100% - 14px) 100%, 0 100%, 0 14px
+    );
+  }
+  .chamfer-sm {
+    clip-path: polygon(
+      8px 0, 100% 0, 100% calc(100% - 8px),
+      calc(100% - 8px) 100%, 0 100%, 0 8px
+    );
+  }
+
+  /* HUD panel surface */
+  .hud-panel {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(7, 13, 22, 0.92), rgba(3, 6, 10, 0.92));
+    border: 1px solid rgba(0, 229, 255, 0.22);
+  }
+
+  /* corner bracket decorations */
+  .brackets::before,
+  .brackets::after {
+    content: "";
+    position: absolute;
+    width: 16px; height: 16px;
+    border-color: var(--color-cyan);
+    pointer-events: none;
+  }
+  .brackets::before {
+    top: 6px; left: 6px;
+    border-top: 1px solid; border-left: 1px solid;
+  }
+  .brackets::after {
+    bottom: 6px; right: 6px;
+    border-bottom: 1px solid; border-right: 1px solid;
+  }
+
+  /* scanline overlay */
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.18) 3px,
+      rgba(0, 0, 0, 0) 4px
+    );
+    mix-blend-mode: overlay;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .glitch-hover:hover {
+    animation: glitch 0.32s steps(2) 2;
+  }
+
+  .clip-arrow {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+  }
+
+  /* tactical range slider */
+  .hud-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.5), rgba(0, 229, 255, 0.1));
+    outline: none;
+  }
+  .hud-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 16px;
+    background: var(--color-cyan);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+    cursor: pointer;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .hud-range::-moz-range-thumb {
+    width: 12px;
+    height: 16px;
+    border: none;
+    background: var(--color-cyan);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

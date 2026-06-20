@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   CURSOR FOLLOW — SWISS MODERNISM 2.0
+   International Typographic Style, modernised.
+   - Strict 12-column grid, 8px modular spacing
+   - Helvetica/Inter neutral grotesque + Space Mono for data
+   - Paper-white surface, pure-black ink, ONE vibrant accent (signal red)
+   - Zero border radius, hairline 1px rules, no shadows/gradients as decoration
+   - High contrast (WCAG AAA), mathematical hierarchy, asymmetric balance
+   ========================================================================= */
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Surface system — paper & ink */
+  --color-paper: #f4f4f2;   /* warm paper white */
+  --color-paper-2: #eaeae6; /* recessed panel */
+  --color-ink: #0a0a0a;     /* near-black ink */
+  --color-ink-2: #5b5b58;   /* secondary ink */
+  --color-rule: #0a0a0a;    /* hairline rule = ink */
+  --color-rule-soft: #cccac4;
+
+  /* The single vibrant accent — Swiss signal red */
+  --color-signal: #e2231a;
+  --color-signal-ink: #ffffff;
+
+  /* grid tokens */
+  --grid-cols: 12;
+  --grid-gap: 1rem;
+  --unit: 8px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-rule);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    /* faint Swiss baseline grid texture */
+    background-image:
+      linear-gradient(to right, rgba(10, 10, 10, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 10, 10, 0.035) 1px, transparent 1px);
+    background-size: calc(100% / 6) calc(100% / 6);
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-signal-ink);
+  }
+
+  /* Visible, square focus ring — Swiss, no softness */
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Container locked to a clean editorial measure */
+  .swiss-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .swiss-container { padding-inline: 2rem; }
+  }
+
+  /* The strict 12-column grid */
+  .swiss-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+
+  /* Monospace eyebrow / data label */
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Hairline rule */
+  .rule {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  /* A hard square card — no radius, no shadow, just a rule */
+  .swiss-card {
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+  }
+
+  /* Primary signal button */
+  .btn-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-signal);
+    color: var(--color-signal-ink);
+    border: 1px solid var(--color-signal);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 0.875rem 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-signal:hover { transform: translate(-2px, -2px); }
+
+  /* Ink (outline) button */
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 0.875rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .btn-ink:hover { background: var(--color-ink); color: var(--color-paper); }
+}
+
+/* Accordion (radix) height animation */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+.animate-accordion-down { animation: accordion-down 0.22s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.22s ease-out; }
+
+/* Marquee for the spec strip */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-ticker { animation: ticker 26s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .btn-signal:hover { transform: none; }
+}

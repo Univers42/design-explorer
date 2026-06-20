@@ -1,0 +1,220 @@
+@import url('https://db.onlinewebfonts.com/c/440b53b1a1c65037f944ff19259d8014?family=Nokia+Cellphone+FC+Small');
+@import "tailwindcss";
+
+/*
+ * dot. — STYLE: "Feature-Rich Showcase".
+ * Bright, dense, benefit-card-driven SaaS landing. Warm paper surface
+ * (#F3F4ED from spec) layered with white feature cards, vivid feature-icon
+ * accents (one hue per card), trust-blue primary (#0871E7 from spec) and a
+ * contrasting orange CTA. Editorial Instrument Serif display + Inter body,
+ * Nokia bitmap font for the phone-screen typing. Card hover = lift -4px,
+ * alternating section backgrounds, hard offset shadows for tactile depth.
+ */
+:root {
+  --radius: 1.5rem;
+
+  /* paper-warm base surface */
+  --background: #f3f4ed;
+  --foreground: #1a1a1a;
+
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+
+  /* trust blue (spec hero CTA) */
+  --primary: #0871e7;
+  --primary-foreground: #ffffff;
+
+  /* contrasting CTA accent */
+  --accent: #ea580c;
+  --accent-foreground: #ffffff;
+
+  --secondary: #e7eefb;
+  --secondary-foreground: #0b3a78;
+  --muted: #ecede4;
+  --muted-foreground: #5c5f55;
+
+  --destructive: #dc2626;
+  --border: #e3e3d8;
+  --input: #d9dace;
+  --ring: #0871e7;
+
+  /* feature-icon accent palette — one vivid hue per card */
+  --feat-blue: #0871e7;
+  --feat-violet: #7c3aed;
+  --feat-emerald: #059669;
+  --feat-amber: #d97706;
+  --feat-rose: #e11d48;
+  --feat-cyan: #0891b2;
+
+  /* Feature-Rich Showcase design-system variables (from style spec) */
+  --card-padding: 2rem;
+  --card-radius: 1.5rem;
+  --icon-size: 3.25rem;
+  --grid-gap: 1.5rem;
+  --hover-transform: -4px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-feat-blue: var(--feat-blue);
+  --color-feat-violet: var(--feat-violet);
+  --color-feat-emerald: var(--feat-emerald);
+  --color-feat-amber: var(--feat-amber);
+  --color-feat-rose: var(--feat-rose);
+  --color-feat-cyan: var(--feat-cyan);
+
+  --radius-sm: calc(var(--radius) - 0.75rem);
+  --radius-md: calc(var(--radius) - 0.5rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --font-instrument: "Instrument Serif", serif;
+  --font-nokia: "Nokia Cellphone FC Small", monospace;
+
+  --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-accordion-up: accordion-up 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility font-instrument {
+  font-family: "Instrument Serif", serif;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--feat-blue);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* Feature-Rich Showcase card: white surface, tactile hard offset shadow,
+     lifts -4px on hover (per --hover-transform). */
+  .feat-card {
+    background: var(--card);
+    border: 2px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+    border-radius: var(--card-radius);
+    box-shadow: 6px 6px 0 0 rgba(26, 26, 26, 0.05);
+    transition:
+      transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.28s ease;
+  }
+  .feat-card:hover {
+    transform: translateY(var(--hover-transform));
+    box-shadow: 10px 14px 0 0 rgba(26, 26, 26, 0.08);
+    border-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+  }
+
+  /* subtle dotted paper texture nodding to the "dot" brand */
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      rgba(26, 26, 26, 0.07) 1px,
+      transparent 1.4px
+    );
+    background-size: 22px 22px;
+  }
+
+  .tracking-tightest {
+    letter-spacing: -0.04em;
+  }
+
+  .animate-scroll {
+    animation: marquee 34s linear infinite;
+  }
+
+  .glint-top {
+    background: linear-gradient(
+      to bottom,
+      #def0fc 0%,
+      rgba(222, 240, 252, 0) 100%
+    );
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scroll {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

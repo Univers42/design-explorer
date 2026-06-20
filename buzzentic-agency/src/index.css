@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/*
+  BUZZENTIC AGENCY — FLAT DESIGN
+  -------------------------------------------------------------
+  Pure flat: solid color blocks, ZERO gradients, ZERO box-shadows,
+  hard 2px corners, 4-6 saturated colors, icon-heavy, fast 160ms
+  color/opacity transitions. Color (not depth) carries all hierarchy.
+*/
+
+@theme {
+  /* ---- Flat palette: 5 solid saturated hues + ink + paper ---- */
+  --color-ink: #111111;        /* near-black foreground */
+  --color-paper: #ffffff;      /* pure white surface */
+  --color-bone: #f8f8f8;       /* off-white (spec CTA bg) */
+  --color-cloud: #f1f1ee;      /* flat neutral block */
+
+  --color-buzz: #ffe600;       /* signature electric yellow */
+  --color-flame: #ff4d2e;      /* hot coral-red */
+  --color-sky: #2b6fff;        /* electric blue */
+  --color-mint: #00c281;       /* viral green */
+  --color-grape: #7b2ff7;      /* bold violet */
+
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* Flat = tiny, consistent radii only */
+  --radius: 2px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-buzz);
+    color: var(--color-ink);
+  }
+
+  /* Flat focus ring: a hard solid offset outline, no blur */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Visible but flat scrollbar feel */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cloud);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  /* All flat transitions are short and color/opacity-only */
+  .flat-t {
+    transition: background-color 160ms ease, color 160ms ease,
+      opacity 160ms ease, transform 160ms ease;
+  }
+
+  /* Flat marquee */
+  @keyframes flat-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: flat-marquee 22s linear infinite;
+  }
+
+  /* radix accordion height transitions */
+  @keyframes acc-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes acc-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  .animate-accordion-down { animation: acc-down 180ms ease-out; }
+  .animate-accordion-up { animation: acc-up 180ms ease-out; }
+
+  /* corner-accent squares (spec): 4 hard solid squares on a container */
+  .corner-accents::before,
+  .corner-accents::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+  }
+  .corner-accents::before { top: 0; left: 0; box-shadow: none; }
+  .corner-accents::after { top: 0; right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
